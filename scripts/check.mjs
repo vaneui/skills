@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// Checks every skill in plugins/vaneui/skills/: the SKILL.md frontmatter, that SKILL.md stays short
+// enough to load in full, that each `references/...` path SKILL.md names exists, and
+// that every relative Markdown link in the skill resolves to a file.
+
+import fs from "node:fs";
+import path from "node:path";
+
+const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const skillsDir = path.join(repo, "plugins/vaneui/skills");
+const MAX_SKILL_LINES = 500;
+const errors = [];
+
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)],
+  );
+}
+
+for (const name of fs.readdirSync(skillsDir)) {
+  const dir = path.join(skillsDir, name);
+  const skillFile = path.join(dir, "SKILL.md");
+  if (!fs.existsSync(skillFile)) {
+    errors.push(`${name}: no SKILL.md`);
+    continue;
+  }
+  const text = fs.readFileSync(skillFile, "utf8");
+  const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!fm) errors.push(`${name}/SKILL.md: no frontmatter`);
+  else {
+    const fields = Object.fromEntries(
+      fm[1].split("\n").map((l) => /^(\w+):\s*(.*)$/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]]),
+    );
+    if (fields.name !== name) errors.push(`${name}/SKILL.md: name "${fields.name}" must match the folder name`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.name ?? "")) errors.push(`${name}/SKILL.md: name must be kebab-case`);
+    if (!fields.description) errors.push(`${name}/SKILL.md: no description`);
+    else if (fields.description.length > 1024) errors.push(`${name}/SKILL.md: description over 1024 characters`);
+  }
+  const lines = text.split("\n").length;
+  if (lines > MAX_SKILL_LINES) errors.push(`${name}/SKILL.md: ${lines} lines, keep it under ${MAX_SKILL_LINES}`);
+
+  // `references/...` paths named in SKILL.md, and bare guide file names listed after "references/guides/".
+  for (const m of text.matchAll(/`(references\/[^`*<>]+)`/g)) {
+    if (!fs.existsSync(path.join(dir, m[1]))) errors.push(`${name}/SKILL.md: ${m[1]} does not exist`);
+  }
+  const guides = /in `references\/guides\/`:([^\n]*)/.exec(text);
+  for (const m of guides ? guides[1].matchAll(/`([\w-]+\.md)`/g) : []) {
+    if (!fs.existsSync(path.join(dir, "references/guides", m[1]))) errors.push(`${name}/SKILL.md: guide ${m[1]} does not exist`);
+  }
+
+  for (const file of walk(dir).filter((f) => f.endsWith(".md"))) {
+    const body = fs.readFileSync(file, "utf8");
+    for (const m of body.matchAll(/\]\((\.{1,2}\/[^)#\s]+)(#[^)\s]*)?\)/g)) {
+      if (!fs.existsSync(path.resolve(path.dirname(file), m[1]))) {
+        errors.push(`${path.relative(repo, file)}: broken link ${m[1]}`);
+      }
+    }
+  }
+}
+
+if (errors.length) {
+  console.error(errors.join("\n"));
+  process.exit(1);
+}
+console.log("All skills pass.");

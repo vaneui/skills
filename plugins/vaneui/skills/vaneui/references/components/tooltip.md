@@ -1,0 +1,216 @@
+---
+componentKey: tooltip
+importPath: 'import { Tooltip } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/tooltip/Tooltip.tsx
+since: 1.1.0
+---
+
+Tooltip is for hints of a few words, such as a keyboard shortcut or the full text of an abbreviation. The hint renders as a Popup with `role="tooltip"`, so opening it does not move focus. For content the user clicks into, such as a form or a list of links, open a [Popup](./popup.md) on click instead; for a list of actions, use a [Menu](./menu.md).
+
+## Basic usage
+
+Tooltip describes its trigger with a short hint on hover and on keyboard focus. Pass the trigger as the child and the hint as `content`. The hint renders as an ink label: near-black in light mode, near-white in dark mode.
+
+```tsx
+<Tooltip content="Saves without leaving the page">
+  <Button>Save</Button>
+</Tooltip>
+```
+
+The trigger must accept a ref. `Button`, `IconButton`, `Badge`, `Link` and the other element components do.
+
+Tooltip takes [Popup](./popup.md) props directly (size, appearance, variant, shape, placement, `arrow`, `offset`, `className` and the rest), and they style the label. Its own props are `content`, `open`, `defaultOpen`, `onOpenChange`, `openDelay` (default `300`), `closeDelay` (default `100`), `popupProps`, `popupId` and `disabled`.
+
+## Keyboard and pointer
+
+A tooltip that only opens on hover is invisible to keyboard users, so Tooltip opens on focus too. Tab to the second button to see it.
+
+```tsx
+<Row flexWrap>
+  <Tooltip content="Opens on hover">
+    <Button secondary>Hover me</Button>
+  </Tooltip>
+  <Tooltip content="Opens on focus as well">
+    <Button secondary>Tab to me</Button>
+  </Tooltip>
+</Row>
+```
+
+## Sizes
+
+Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`, and the text sits one font step under a Button of the same size. The tooltip does not shrink on phones.
+
+```tsx
+<Row flexWrap>
+  <Tooltip xs content="An xs tooltip">
+    <Button xs>xs</Button>
+  </Tooltip>
+  <Tooltip content="An sm tooltip, the default">
+    <Button>sm</Button>
+  </Tooltip>
+  <Tooltip md content="An md tooltip">
+    <Button md>md</Button>
+  </Tooltip>
+  <Tooltip lg content="An lg tooltip">
+    <Button lg>lg</Button>
+  </Tooltip>
+  <Tooltip xl content="An xl tooltip">
+    <Button xl>xl</Button>
+  </Tooltip>
+</Row>
+```
+
+## Placement
+
+Tooltip opens above its trigger and flips to the other side when there is no room. All twelve `place*` props from Popup work on `Tooltip` directly, and `arrow` adds a pointer. With `arrow`, the gap (`offset`, 4px by default) is measured from the arrow tip, so the tip sits that far from the trigger instead of touching it. Top and bottom tooltips stay on screen when the trigger sits at the edge of the viewport.
+
+```tsx
+<Row flexWrap>
+  <Tooltip content="Above">
+    <Button>Top</Button>
+  </Tooltip>
+  <Tooltip placeBottom content="Below">
+    <Button>Bottom</Button>
+  </Tooltip>
+  <Tooltip placeRight content="To the right">
+    <Button>Right</Button>
+  </Tooltip>
+  <Tooltip placeRight arrow content="Points at its trigger">
+    <Button>Arrow</Button>
+  </Tooltip>
+</Row>
+```
+
+## Long hints
+
+A long hint wraps inside a width cap that grows with size, from 16 to 32rem across `xs` to `xl` and 20rem at the default `sm`, instead of running across the page.
+
+```tsx
+<Tooltip content="Archiving moves the conversation out of your inbox. Replies bring it back, and nothing is deleted.">
+  <Button secondary>Archive</Button>
+</Tooltip>
+```
+
+## Color and shape
+
+Appearance, variant and shape props restyle the label. `secondary` restores the gray look of earlier versions.
+
+```tsx
+<Row flexWrap>
+  <Tooltip content="Ink, the default">
+    <Button>default</Button>
+  </Tooltip>
+  <Tooltip secondary content="Gray">
+    <Button>secondary</Button>
+  </Tooltip>
+  <Tooltip danger content="Deletes the project for everyone">
+    <Button danger>danger</Button>
+  </Tooltip>
+  <Tooltip sharp content="Sharp corners">
+    <Button>sharp</Button>
+  </Tooltip>
+  <Tooltip outline danger border content="Outline danger">
+    <Button>outline danger</Button>
+  </Tooltip>
+</Row>
+```
+
+To change every tooltip in an app, set the default once on [`ThemeProvider`](../guides/using-theme-provider.md):
+
+```tsx
+<ThemeProvider themeDefaults={{ tooltip: { secondary: true } }}>
+  <App />
+</ThemeProvider>
+```
+
+`popupProps` is still supported and is combined with the direct props, which helps when several tooltips share one props object. Pass one value per category (one size, one appearance, and so on) across the two.
+
+## Delays
+
+`openDelay` keeps tooltips from flashing as the pointer crosses the screen. `closeDelay` gives the pointer time to move onto the tooltip itself.
+
+```tsx
+<Row flexWrap>
+  <Tooltip content="Appears at once" openDelay={0}>
+    <Button>No delay</Button>
+  </Tooltip>
+  <Tooltip content="Waits half a second" openDelay={500}>
+    <Button>Slow</Button>
+  </Tooltip>
+</Row>
+```
+
+## Accessibility
+
+A tooltip describes its trigger, so while it is open the trigger carries `aria-describedby` pointing at it. It never gets `aria-haspopup` or `aria-expanded`, because those describe a disclosure, not a description, and there is no `aria-haspopup` value for tooltips.
+
+Keep the content short and non-essential. Anything the user must read to complete a task belongs in the page, not behind a hover.
+
+## Icon-only triggers
+
+A common use is explaining a control that has no visible label.
+
+```tsx
+<Row>
+  <Text sm>API key</Text>
+  <Tooltip content="Rotating the key invalidates the old one immediately">
+    <IconButton secondary aria-label="About API keys">?</IconButton>
+  </Tooltip>
+</Row>
+```
+
+## Tooltip on a Menu or PopupTrigger trigger
+
+A Tooltip can be the trigger of a [Menu](./menu.md) or a `PopupTrigger`. The ref, event handlers and `aria-*` attributes they pass to their trigger go on to the Tooltip's child, so a click opens the popup, it anchors to the button, and the tooltip still describes it on hover and focus. This needs `@vaneui/ui` 1.5.0 or later.
+
+```tsx
+<PopupTrigger popup={<Text sm>Display settings</Text>}>
+  <Tooltip content="Settings">
+    <IconButton aria-label="Settings"><Settings /></IconButton>
+  </Tooltip>
+</PopupTrigger>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`
+- **Placement**: `placeTop`*, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Variant**: `filled`*, `outline`, `ghost`
+- **Align Self**: `alignSelfAuto`, `alignSelfStart`, `alignSelfEnd`, `alignSelfCenter`, `alignSelfStretch`, `alignSelfBaseline`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Clamp Height**: `clampHeight`
+- **Constrain Width**: `constrainWidth`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Gap**: `gap`, `noGap`*
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Justify Self**: `justifySelfAuto`, `justifySelfStart`, `justifySelfEnd`, `justifySelfCenter`, `justifySelfStretch`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
+- **Position**: `relative`, `absolute`, `fixed`*, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`*
+- **Shadow**: `shadow`*, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`, `noTransition`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

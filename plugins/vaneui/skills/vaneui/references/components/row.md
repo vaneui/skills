@@ -1,0 +1,335 @@
+---
+componentKey: row
+importPath: 'import { Row } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/row/Row.tsx
+since: 0.9.0
+---
+
+Row suits content that sits side by side at its natural width: a toolbar, a set of tags, an icon beside its label. When the children should share equal column widths instead, a [Grid](./grid.md) component such as Grid3 sizes them. For a vertical group, use [Col](./col.md), or [Stack](./stack.md) when the group also needs its own padding.
+
+## Basic usage
+
+A horizontal flex container. `Row` defaults to `gap`, `itemsCenter`, `noPadding`, `noBorder`, `noInsetRing`, `outline`, and `sharp`: you don't need to pass these explicitly. Pass `href` to render `Row` as `<a>` instead of `<div>`. A focus-visible outline auto-enables when `href` is set.
+
+```tsx
+<Row>
+  <div className="p-4 bg-gray-100 rounded">Item 1</div>
+  <div className="p-4 bg-gray-100 rounded">Item 2</div>
+  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+</Row>
+```
+
+## Spacing
+
+Use size props (`xs`, `sm`, `md`, `lg`, `xl`) to control the gap amount, or `noGap` to disable.
+
+```tsx
+<Col>
+  <Text fontSemibold>xs</Text>
+  <Row xs>
+    <div className="p-3 bg-gray-100 rounded">Item 1</div>
+    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  </Row>
+  <Text fontSemibold>sm</Text>
+  <Row sm>
+    <div className="p-3 bg-gray-100 rounded">Item 1</div>
+    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  </Row>
+  <Text fontSemibold>md (default)</Text>
+  <Row>
+    <div className="p-3 bg-gray-100 rounded">Item 1</div>
+    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  </Row>
+  <Text fontSemibold>lg</Text>
+  <Row lg>
+    <div className="p-3 bg-gray-100 rounded">Item 1</div>
+    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  </Row>
+  <Text fontSemibold>xl</Text>
+  <Row xl>
+    <div className="p-3 bg-gray-100 rounded">Item 1</div>
+    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  </Row>
+  <Text fontSemibold>noGap</Text>
+  <Row noGap>
+    <div className="p-3 bg-gray-100 rounded">Item 1</div>
+    <div className="p-3 bg-gray-100 rounded">Item 2</div>
+    <div className="p-3 bg-gray-100 rounded">Item 3</div>
+  </Row>
+</Col>
+```
+
+## Justify (main axis)
+
+Control horizontal distribution with `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, or `justifyEvenly`.
+
+```tsx
+<Col>
+  <Text fontSemibold>justifyStart</Text>
+  <Row justifyStart className="border-2 border-dashed border-gray-300 p-2">
+    <div className="p-2 bg-gray-100 rounded">A</div>
+    <div className="p-2 bg-gray-100 rounded">B</div>
+    <div className="p-2 bg-gray-100 rounded">C</div>
+  </Row>
+  <Text fontSemibold>justifyEnd</Text>
+  <Row justifyEnd className="border-2 border-dashed border-gray-300 p-2">
+    <div className="p-2 bg-gray-100 rounded">A</div>
+    <div className="p-2 bg-gray-100 rounded">B</div>
+    <div className="p-2 bg-gray-100 rounded">C</div>
+  </Row>
+  <Text fontSemibold>justifyCenter</Text>
+  <Row justifyCenter className="border-2 border-dashed border-gray-300 p-2">
+    <div className="p-2 bg-gray-100 rounded">A</div>
+    <div className="p-2 bg-gray-100 rounded">B</div>
+    <div className="p-2 bg-gray-100 rounded">C</div>
+  </Row>
+  <Text fontSemibold>justifyBetween</Text>
+  <Row justifyBetween className="border-2 border-dashed border-gray-300 p-2">
+    <div className="p-2 bg-gray-100 rounded">A</div>
+    <div className="p-2 bg-gray-100 rounded">B</div>
+    <div className="p-2 bg-gray-100 rounded">C</div>
+  </Row>
+  <Text fontSemibold>justifyAround</Text>
+  <Row justifyAround className="border-2 border-dashed border-gray-300 p-2">
+    <div className="p-2 bg-gray-100 rounded">A</div>
+    <div className="p-2 bg-gray-100 rounded">B</div>
+    <div className="p-2 bg-gray-100 rounded">C</div>
+  </Row>
+  <Text fontSemibold>justifyEvenly</Text>
+  <Row justifyEvenly className="border-2 border-dashed border-gray-300 p-2">
+    <div className="p-2 bg-gray-100 rounded">A</div>
+    <div className="p-2 bg-gray-100 rounded">B</div>
+    <div className="p-2 bg-gray-100 rounded">C</div>
+  </Row>
+</Col>
+```
+
+## Items (cross axis)
+
+Control vertical alignment with `itemsStart`, `itemsEnd`, `itemsCenter` (default), `itemsBaseline`, or `itemsStretch`.
+
+```tsx
+<Col>
+  <Text fontSemibold>itemsStart</Text>
+  <Row itemsStart className="border-2 border-dashed border-gray-300 p-2 h-24">
+    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <div className="p-6 bg-gray-100 rounded">Tall</div>
+    <div className="p-2 bg-gray-100 rounded">Small</div>
+  </Row>
+  <Text fontSemibold>itemsEnd</Text>
+  <Row itemsEnd className="border-2 border-dashed border-gray-300 p-2 h-24">
+    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <div className="p-6 bg-gray-100 rounded">Tall</div>
+    <div className="p-2 bg-gray-100 rounded">Small</div>
+  </Row>
+  <Text fontSemibold>itemsCenter (default)</Text>
+  <Row className="border-2 border-dashed border-gray-300 p-2 h-24">
+    <div className="p-2 bg-gray-100 rounded">Small</div>
+    <div className="p-6 bg-gray-100 rounded">Tall</div>
+    <div className="p-2 bg-gray-100 rounded">Small</div>
+  </Row>
+  <Text fontSemibold>itemsBaseline</Text>
+  <Row itemsBaseline className="border-2 border-dashed border-gray-300 p-2 h-24">
+    <Text sm>Small text</Text>
+    <Text xl>Large text</Text>
+    <Text>Default</Text>
+  </Row>
+  <Text fontSemibold>itemsStretch</Text>
+  <Row itemsStretch className="border-2 border-dashed border-gray-300 p-2 h-24">
+    <div className="p-2 bg-gray-100 rounded">A</div>
+    <div className="p-2 bg-gray-100 rounded">B</div>
+    <div className="p-2 bg-gray-100 rounded">C</div>
+  </Row>
+</Col>
+```
+
+## Wrap
+
+Use `flexWrap` to allow items to wrap to the next line when they overflow.
+
+```tsx
+<Row flexWrap className="max-w-md border-2 border-dashed border-gray-300 p-2">
+  <div className="p-4 bg-gray-100 rounded">Item 1</div>
+  <div className="p-4 bg-gray-100 rounded">Item 2</div>
+  <div className="p-4 bg-gray-100 rounded">Item 3</div>
+  <div className="p-4 bg-gray-100 rounded">Item 4</div>
+  <div className="p-4 bg-gray-100 rounded">Item 5</div>
+</Row>
+```
+
+## Reverse order
+
+Use `rowReverse` to reverse the visual order of children.
+
+```tsx
+<Row rowReverse className="border-2 border-dashed border-gray-300 p-2">
+  <div className="p-4 bg-gray-100 rounded">First in DOM</div>
+  <div className="p-4 bg-gray-100 rounded">Second</div>
+  <div className="p-4 bg-gray-100 rounded">Last in DOM</div>
+</Row>
+```
+
+## Responsive layout
+
+Use `mobileStack` to stack on mobile, or `tabletStack` to stack on tablet and below.
+
+```tsx
+<Col>
+  <Text fontSemibold>tabletStack (stacks below 1024px)</Text>
+  <Row tabletStack>
+    <Col flex1 className="p-4 bg-primary-100 rounded">
+      <Text fontSemibold>Column 1</Text>
+      <Text>Horizontal on desktop, stacked on tablet and below.</Text>
+    </Col>
+    <Col flex1 className="p-4 bg-primary-100 rounded">
+      <Text fontSemibold>Column 2</Text>
+      <Text>Resize to see the responsive behavior.</Text>
+    </Col>
+  </Row>
+  <Text fontSemibold>mobileStack (stacks below 768px)</Text>
+  <Row mobileStack>
+    <Col flex1 className="p-4 bg-primary-100 rounded">
+      <Text fontSemibold>Column 1</Text>
+      <Text>Horizontal until mobile.</Text>
+    </Col>
+    <Col flex1 className="p-4 bg-primary-100 rounded">
+      <Text fontSemibold>Column 2</Text>
+      <Text>Stacks only on narrow viewports.</Text>
+    </Col>
+  </Row>
+</Col>
+```
+
+Breakpoints are desktop-first and exclusive: `mobileStack` collapses to a column below 768px, `tabletStack` below 1024px, `desktopStack` below 1280px. The boundary pixel itself stays in the row layout. Combining several stack props resolves to the widest, so `mobileStack tabletStack` stacks below 1024px. `*Stack` only affects row-direction components: it emits `flex-col`, so it is a no-op on `Col`, `Stack`, `Container`, and `Section`, which are already columns.
+
+A stacked `Row` keeps its default `itemsCenter`, so stacked children shrink to content width. Add `itemsStretch` for full-width stacked cards.
+
+## Variants
+
+Use `filled` or `outline` with appearance props for styled rows. Row uses `sharp` (no border-radius) by default: pair with `rounded` or `pill` for curved corners.
+
+```tsx
+<Col>
+  <Row filled primary padding rounded>
+    <div className="p-4 bg-white/80 rounded">Filled Primary</div>
+    <div className="p-4 bg-white/80 rounded">Item 2</div>
+  </Row>
+  <Row border success padding rounded>
+    <div className="p-4 rounded">Outline Success</div>
+    <div className="p-4 rounded">Item 2</div>
+  </Row>
+</Col>
+```
+
+## Text alignment
+
+Use `textCenter`, `textLeft`, `textRight`, or `textJustify` to control text alignment within the row.
+
+```tsx
+<Col>
+  <Row textLeft className="border-2 border-dashed border-gray-300 p-4">
+    <Text>Left aligned content in a row.</Text>
+  </Row>
+  <Row textCenter className="border-2 border-dashed border-gray-300 p-4">
+    <Text>Center aligned content in a row.</Text>
+  </Row>
+  <Row textRight className="border-2 border-dashed border-gray-300 p-4">
+    <Text>Right aligned content in a row.</Text>
+  </Row>
+</Col>
+```
+
+## Inside a Card
+
+Row composes naturally inside a Card to lay out header actions, button groups, or any horizontal cluster.
+
+```tsx
+<Card>
+  <Row justifyBetween>
+    <Title>Settings</Title>
+    <Badge success>Active</Badge>
+  </Row>
+  <Text>Configure your preferences below.</Text>
+  <Row justifyEnd>
+    <Button secondary>Cancel</Button>
+    <Button filled>Save</Button>
+  </Row>
+</Card>
+```
+
+## As Link
+
+Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A keyboard focus-visible outline auto-renders so the link is reachable via Tab; opt out with `noFocusVisible`.
+
+```tsx
+<Col>
+  <Row href="#as-link" justifyBetween padding border rounded>
+    <Text fontSemibold>Inbox</Text>
+    <Badge primary filled>12</Badge>
+  </Row>
+  <Row href="#as-link" justifyBetween padding border rounded>
+    <Text fontSemibold>Drafts</Text>
+    <Badge secondary>3</Badge>
+  </Row>
+  <Row href="https://github.com" target="_blank" rel="noopener noreferrer" justifyBetween padding border rounded>
+    <Text fontSemibold>GitHub</Text>
+    <Text sm secondary>External</Text>
+  </Row>
+</Col>
+```
+
+## Next.js Link integration
+
+Use the `tag` prop to render the Row as a Next.js `Link` for client-side navigation.
+
+```tsx
+import Link from 'next/link';
+import { Row, Text, Badge } from '@vaneui/ui';
+
+<Row href="/inbox" tag={Link} justifyBetween padding border rounded>
+  <Text fontSemibold>Inbox</Text>
+  <Badge primary filled>12</Badge>
+</Row>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`*
+- **Shape**: `pill`, `sharp`*, `rounded`
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Strong Border**: `strongBorder`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`*, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`, `noFocusVisible`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`*
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

@@ -1,0 +1,155 @@
+---
+name: vaneui
+description: Build and fix React interfaces with VaneUI (@vaneui/ui), the boolean-prop component library for React and Tailwind CSS v4 (<Button primary lg filled>). Covers setup, layout (Section, Container, Row, Col, Stack, Grid), forms (Field, Input, Select, Checkbox), overlays (Modal, Popup, Menu, Tooltip), ThemeProvider theming and dark mode. Use when a project depends on @vaneui/ui or @vaneui/md, when code imports from them, or when the user asks for UI built with VaneUI.
+---
+
+# VaneUI
+
+VaneUI (`@vaneui/ui`) is a React component library styled with Tailwind CSS v4 and CSS variables. Components are configured with **boolean props** grouped into categories, such as `<Button lg danger filled pill>`. The look comes from those props and from `ThemeProvider`, not from `className`.
+
+## Where to look things up
+
+Read only what the task needs:
+
+- **One component's props and defaults**: `references/components/<name>.md` (for example `button.md`, `icon-button.md`, `navlink.md`). The page shows usage, and its last section lists every prop by category, with `*` on the defaults.
+- **The `vaneui` MCP server**, when its tools are available: `get_component_props`, `search_docs` and `get_doc` answer the same questions.
+- **Patterns and anti-patterns for a whole page**: `references/component-usage.md`. Read it before building a page or refactoring many components.
+- **A Tailwind class you want to replace with a prop**: `references/prop-to-tailwind-mapping.md`.
+- **Guides** in `references/guides/`: `installation.md`, `nextjs.md`, `forms.md`, `theming-overview.md`, `using-theme-provider.md`, `theme-defaults.md`, `extra-classes.md`, `theme-and-override.md`, `dark-mode.md`, `css-variables.md`, `customizing-styles.md`, `variant-inheritance.md`, `common-props.md`, `core-concepts.md`, `usage-basics.md`.
+
+These references describe the latest stable release. Check the installed version in `node_modules/@vaneui/ui/package.json`. If a prop is missing from the installed type definitions (`node_modules/@vaneui/ui/dist`), that version does not have it.
+
+## Setup: exactly one stylesheet
+
+Pick one option. Never import both, because `@vaneui/ui/css` already contains everything in `@vaneui/ui/vars`.
+
+**With the project's own Tailwind v4 build (recommended).** All four lines, in the main CSS file:
+
+```css
+@import "tailwindcss";
+@import "@vaneui/ui/tokens";  /* breakpoints: without it, mobileStack, *Hide, *Show do nothing */
+@import "@vaneui/ui/vars";
+@source "../node_modules/@vaneui/ui";  /* relative to this CSS file */
+```
+
+**Without Tailwind:** `import '@vaneui/ui/css';` once, at the app root. This prebuilt file holds only the classes VaneUI's own components use, so arbitrary Tailwind classes in `className` (`max-w-md`, `p-6`, `z-40`) have no effect. Use the `style` prop for those.
+
+Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Next.js Server Component (such as the root layout) can render them. A `themeOverride` function has to live in a client wrapper.
+
+## How props work
+
+- **One value per category.** If two values of one category are passed (`<Text xs lg>`), a fixed key order decides, not JSX order. Pass one.
+
+  | Category | Values |
+  |---|---|
+  | size | `xs`, `sm`, `md`, `lg`, `xl` |
+  | appearance | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
+  | variant | `filled`, `outline`, `ghost` |
+  | shape | `pill`, `rounded`, `sharp` |
+
+- **Toggles come in pairs:** `gap`/`noGap`, `padding`/`noPadding`, `border`/`noBorder`, `shadow`/`noShadow`, `insetRing`/`noInsetRing`, `margin`/`noMargin`. Turn a default off with its pair (`<Col noGap>`), not with `gap={false}`. Border sides (`borderT`, `borderB`, `borderL`, ...) and margin sides (`marginT`, `marginB`, `marginX`, `marginY`) combine.
+- **Prop names mirror Tailwind classes in camelCase**: `itemsCenter`, `justifyBetween`, `fontSemibold`, `textCenter`, `wFull`, `overflowHidden`, `cursorPointer`, `whitespaceNowrap`.
+- **Size drives font size, padding, gap and corner radius together** through CSS variables. Never size with `text-*`, `p-*` or `gap-*` classes.
+- **Don't pass defaults.** `<Row gap itemsCenter>` and `<Button primary outline sm>` repeat what is already on.
+
+  | Component | Defaults worth knowing |
+  |---|---|
+  | Button, IconButton | `sm`, `primary`, `outline`, `rounded`, `fontSemibold`. A bare `<Button>` is small |
+  | Input, Select, Textarea | `md`, `primary`, `outline`, `wFull` |
+  | Card | `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, column |
+  | Row | horizontal, `itemsCenter`, `gap`, `noPadding` |
+  | Col | vertical, `gap`, `noPadding` |
+  | Stack | vertical, `gap`, `padding`, `flexWrap` |
+  | Section | `wFull`, vertical, `itemsStart`, `padding`, responsive sizing |
+  | Container | `wFull`, vertical, `itemsCenter`, `noPadding` |
+  | Badge | `secondary`, `pill`, `fontSemibold` |
+  | Chip | `secondary`, `rounded` |
+  | Link | link color, `underline` |
+  | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color |
+  | Checkbox, Radio, Switch, Tooltip | `filled` |
+  | NavLink, MenuItem, MenuLabel, Label, Tooltip | `sm` |
+
+- **Every component** takes `className` (merged last, so it wins), `ref`, `tag` (`<Stack tag="nav">`, `<Button tag={Link}>`), and `href`, which renders an `<a>`. Boolean props never reach the DOM. Any other HTML attribute (`onClick`, `type`, `name`, `aria-*`) passes through.
+
+## Choosing components
+
+| Need | Use |
+|---|---|
+| Action | `Button` (`href` makes it a link) |
+| Icon-only action | `IconButton` with an `aria-label` |
+| Sidebar, header or tab navigation | `NavLink` (`active` sets `aria-current="page"`). Add `wFit` in a horizontal row |
+| Link inside text | `Link` (`external` adds `target` and `rel`) |
+| Bordered content block | `Card` with `CardHeader`, `CardBody`, `CardFooter`. `href` makes the whole card a link |
+| Page section, page width | `Section` > `Container` |
+| Horizontal / vertical layout | `Row` / `Col` (no padding) or `Stack` (padded) |
+| Equal columns | `Grid2` to `Grid6` (`divided` draws 1px lines instead of the gap) |
+| Headings, body text | `PageTitle` (h1), `SectionTitle` (h2), `Title` (h3), `Text` (p) |
+| Status label / tag | `Badge` / `Chip` |
+| Inline code, shortcut, highlight | `Code`, `Kbd`, `Mark` |
+| Form field with label, help and error | `Field` around a control, or `<Field type="email" label="Email" />` |
+| Controls | `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` + `RadioGroup`, `Switch` |
+| Message | `Alert` (`role="alert"`, or `polite` for `role="status"`) |
+| Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`) |
+| Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` |
+| Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups |
+| Floating panel | `PopupTrigger` (placement in `popupProps`) or `Popup` with `anchorRef` |
+| Hover hint | `Tooltip` |
+| Table | `Table` with `Thead`, `Tbody`, `Tr`, `Th`, `Td`. An appearance on `Table` reaches its rows |
+| List | `List` + `ListItem` (`listDecimal` for `<ol>`) |
+| Separator, image | `Divider`, `Img` |
+
+## Layout rules
+
+- Structure a page as `Section` > `Container` > `Row` / `Col` / `Stack` > content.
+- Inside a `Card`, use `Col` rather than `Stack`: the Card already pads, and a Stack would add a second inset. A Card whose direct children are `CardHeader` / `CardBody` / `CardFooter` drops its own padding.
+- `Container` and `Section` align children to the cross axis, so a child shrinks to its content. Add `itemsStretch` on the parent or `wFull` on the child to fill the width.
+- **Responsive is desktop-first.** Base styles are for desktop. `mobileStack` / `tabletStack` / `desktopStack` turn a `Row` into a column below 768 / 1024 / 1280px (no effect on components that are already columns). A stacked Row keeps `itemsCenter`, so add `itemsStretch` for full-width children. `mobileHide`, `tabletHide`, `desktopHide` hide below the width; `mobileShow`, `tabletShow`, `desktopShow` show only below it; `mobileWFull` and friends make a component full width below it.
+- Padded surfaces (`Section`, `Card`, `Stack`, `Container`, `Modal`, `Popup`) shrink their padding on tablet and mobile on their own.
+- Text and headings have no margin by default. Add `marginT` / `marginB` / `marginY` for prose rhythm.
+
+## Forms
+
+- Prefer `Field`: it generates the id, points the label at the control, links help and error text with `aria-describedby`, and marks the control invalid when `error` is set. An empty string for `error` means no error.
+- A `Field` renders a control only when it gets one: a `type` (`<Field type="text" label="Name" />`, `type="email"`, `type="password"`), a control boolean (`textarea`, `select`, `checkbox`, `switch`, `radiogroup`), or a control as its child (`<Field label="Name"><Input /></Field>`). `<Field label="Name" name="name" />` renders only the label.
+- A control VaneUI does not ship (a date picker, a masked input) gets the Field's id and ARIA wiring by spreading `useFieldControlProps(props)`.
+- `Button` sets no `type`, so inside a `<form>` every button submits. Pass `type="button"` on every button that does not submit and `type="submit"` on the one that does.
+- `Label` stacks the label above the field. Use `<Label row>` for an inline control such as a Checkbox.
+- `Button` is `sm` and `Input` is `md`. Next to each other, give them the same size (`<Button md>`) so they line up.
+- Mark an invalid control with `invalid` (`<Input invalid />`).
+- In a `Row` of Fields where only some have help or error text, use `<Row itemsStart>`.
+
+## Theming
+
+- `ThemeProvider themeDefaults` changes defaults for every instance. Components with parts use the nested form: `{ button: { main: { filled: true } } }`, `{ card: { main: { shadow: true } } }`. Components without parts use the flat form: `{ badge: { success: true } }`. `IconButton` has its own `iconButton` node, so set both when they should match. A path that matches no theme node does nothing.
+- `extraClasses` adds classes per prop: `{ button: { main: { primary: 'my-class' } } }`.
+- Nested providers merge by default. `mergeStrategy="replace"` starts from the built-in theme.
+- **Dark mode:** `<html data-theme="dark">` themes the whole page, including portaled Modal, Popup and Overlay. Set it in the server-rendered markup or in an inline `<head>` script to avoid a light flash. A `data-theme="dark"` wrapper themes only its subtree and needs a surface such as a `Card` or `<Section primary>`.
+- **Brand colors:** re-declare `--color-*` tokens in CSS (see `references/guides/css-variables.md` and `dark-mode.md`), never hard-coded color classes.
+
+## className is the last resort
+
+Use `className` only for what props do not cover: an exact width or height (`w-64`, `min-h-screen`), z-index, custom positioning, an inline-side margin. A responsive component repeats its padding, gap and font size per breakpoint, so override the whole value (`py-8`, not `pt-8`) when you must.
+
+```tsx
+// Wrong: Tailwind classes doing what props do
+<Row className="flex items-center gap-4">
+<Button className="bg-red-500 text-white rounded-full font-bold">
+<Link href="/docs"><Button>Docs</Button></Link>
+<Card onClick={() => router.push('/page')}>
+
+// Right
+<Row>
+<Button danger filled pill fontBold>
+<Button href="/docs" tag={Link}>Docs</Button>
+<Card href="/page">
+```
+
+Other mistakes to avoid: `Button` for sidebar items (use `NavLink`), `Text tag="a"` (use `Link`), `div` wrappers with flex classes (use `Row` / `Col` / `Stack`), and `<Stack mobileStack>` (already a column).
+
+## Before you finish
+
+1. No Tailwind class that a prop covers (check `references/prop-to-tailwind-mapping.md`).
+2. No prop that repeats a default, and at most one value per category.
+3. Every button inside a `<form>` has a `type`. Every icon-only control has an `aria-label`.
+4. The stylesheet setup has exactly one of the two options.
+5. Run the project's type check and lint, and report their results.

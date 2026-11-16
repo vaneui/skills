@@ -1,0 +1,268 @@
+---
+componentKey: table
+importPath: 'import { Table, Thead, Tbody, Tfoot, Tr, Th, Td, Caption } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/table/Table.tsx
+since: 0.9.0
+---
+
+Use Table for data that readers compare across rows and down columns, such as a price list, a schedule or an order summary. To place cards or tiles in columns, use [Grid](./grid.md); for a single run of items, one per line, use [List](./list.md).
+
+## Basic usage
+
+Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render semibold with muted text, and every cell gets a bottom row rule. `Table` defaults to `md`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data.
+
+```tsx
+<Table>
+  <Thead>
+    <Tr>
+      <Th scope="col">Service</Th>
+      <Th scope="col">Region</Th>
+      <Th scope="col" textRight>Latency</Th>
+    </Tr>
+  </Thead>
+  <Tbody>
+    <Tr>
+      <Td>api-gateway</Td>
+      <Td>europe-west</Td>
+      <Td textRight>42ms</Td>
+    </Tr>
+    <Tr>
+      <Td>auth</Td>
+      <Td>us-east</Td>
+      <Td textRight>88ms</Td>
+    </Tr>
+  </Tbody>
+</Table>
+```
+
+## Sizes
+
+The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm`, `md` (default), `lg`, `xl`.
+
+```tsx
+<Stack>
+  <Table xs>
+    <Thead><Tr><Th scope="col">Size</Th><Th scope="col" textRight>Value</Th></Tr></Thead>
+    <Tbody><Tr><Td>xs table</Td><Td textRight>tightest</Td></Tr></Tbody>
+  </Table>
+  <Table sm>
+    <Thead><Tr><Th scope="col">Size</Th><Th scope="col" textRight>Value</Th></Tr></Thead>
+    <Tbody><Tr><Td>sm table</Td><Td textRight>compact</Td></Tr></Tbody>
+  </Table>
+  <Table>
+    <Thead><Tr><Th scope="col">Size</Th><Th scope="col" textRight>Value</Th></Tr></Thead>
+    <Tbody><Tr><Td>md table</Td><Td textRight>default</Td></Tr></Tbody>
+  </Table>
+  <Table lg>
+    <Thead><Tr><Th scope="col">Size</Th><Th scope="col" textRight>Value</Th></Tr></Thead>
+    <Tbody><Tr><Td>lg table</Td><Td textRight>spacious</Td></Tr></Tbody>
+  </Table>
+  <Table xl>
+    <Thead><Tr><Th scope="col">Size</Th><Th scope="col" textRight>Value</Th></Tr></Thead>
+    <Tbody><Tr><Td>xl table</Td><Td textRight>widest</Td></Tr></Tbody>
+  </Table>
+</Stack>
+```
+
+## Appearances and variants
+
+An appearance on `Table` cascades to its rows and cells. `outline` (the default) colours the borders; `filled` fills the surface instead. A cell with its own appearance, such as `<Td danger>`, keeps it. This needs `@vaneui/ui` 1.6.0 or later: before that, an appearance or variant on the Table did not reach the cells.
+
+```tsx
+<Col>
+  <Table success>
+    <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
+    <Tbody><Tr><Td>outline success</Td><Td textRight>borders take the colour</Td></Tr></Tbody>
+  </Table>
+  <Table filled secondary>
+    <Thead><Tr><Th scope="col">Check</Th><Th scope="col" textRight>Result</Th></Tr></Thead>
+    <Tbody><Tr><Td>filled secondary</Td><Td textRight>surface takes the colour</Td></Tr></Tbody>
+  </Table>
+</Col>
+```
+
+## Per-cell and per-row size
+
+A size on a `Th`, `Td`, or `Tr` overrides the table for that cell or row. Here an `xs` table keeps one `xl` cell and one `lg` row. An explicit `md` cell also holds `md` against a differently sized table.
+
+```tsx
+<Table xs>
+  <Thead><Tr><Th scope="col">Metric</Th><Th scope="col" xl textRight>xl cell</Th></Tr></Thead>
+  <Tbody>
+    <Tr><Td>tiny row</Td><Td xl textRight>large</Td></Tr>
+    <Tr lg><Td>lg row</Td><Td textRight>lg row</Td></Tr>
+  </Tbody>
+</Table>
+```
+
+## Column alignment
+
+Set `textLeft` (default), `textCenter`, or `textRight` per cell. Right-align numeric columns so the digits line up.
+
+```tsx
+<Table>
+  <Thead>
+    <Tr>
+      <Th scope="col">Plan</Th>
+      <Th scope="col" textCenter>Seats</Th>
+      <Th scope="col" textRight>Price</Th>
+    </Tr>
+  </Thead>
+  <Tbody>
+    <Tr><Td>Starter</Td><Td textCenter>3</Td><Td textRight>$0</Td></Tr>
+    <Tr><Td>Team</Td><Td textCenter>25</Td><Td textRight>$99</Td></Tr>
+    <Tr><Td>Business</Td><Td textCenter>100</Td><Td textRight>$499</Td></Tr>
+  </Tbody>
+</Table>
+```
+
+A `Text` inside a right-aligned cell is its own fit-width box, so give it `wFull textRight` to line up with the column.
+
+```tsx
+<Table>
+  <Tbody>
+    <Tr><Td>Trail Runner 2</Td><Td textRight><Text wFull textRight>$89.00</Text></Td></Tr>
+    <Tr><Td>Merino socks (3 pairs)</Td><Td textRight><Text wFull textRight>$48.00</Text></Td></Tr>
+  </Tbody>
+</Table>
+```
+
+Text in a cell wraps between words, never inside one, so a name or a price stays whole in a narrow column.
+
+## Footer row
+
+Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the semibold treatment, so they read well for a total.
+
+```tsx
+<Table>
+  <Thead>
+    <Tr><Th scope="col">Item</Th><Th scope="col" textRight>Amount</Th></Tr>
+  </Thead>
+  <Tbody>
+    <Tr><Td>Compute</Td><Td textRight>$120</Td></Tr>
+    <Tr><Td>Storage</Td><Td textRight>$30</Td></Tr>
+  </Tbody>
+  <Tfoot>
+    <Tr><Th scope="row">Total</Th><Th textRight>$150</Th></Tr>
+  </Tfoot>
+</Table>
+```
+
+## Caption
+
+`Caption` renders a `<caption>` element that titles the table for screen readers. Its text follows the table size and accepts its own size to override.
+
+```tsx
+<Table>
+  <Caption>Monthly active users by region</Caption>
+  <Thead>
+    <Tr><Th scope="col">Region</Th><Th scope="col" textRight>Users</Th></Tr>
+  </Thead>
+  <Tbody>
+    <Tr><Td>Europe</Td><Td textRight>18,400</Td></Tr>
+    <Tr><Td>North America</Td><Td textRight>22,100</Td></Tr>
+  </Tbody>
+</Table>
+```
+
+## Outer border
+
+`Table` has no border by default. Add `border` for an appearance-colored outer border. The table uses collapsed borders, so the corners stay square and there is no shape prop.
+
+```tsx
+<Table border>
+  <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Role</Th></Tr></Thead>
+  <Tbody>
+    <Tr><Td>Ada</Td><Td>Engineer</Td></Tr>
+    <Tr><Td>Grace</Td><Td>Architect</Td></Tr>
+  </Tbody>
+</Table>
+```
+
+## Components in cells
+
+Cells accept any VaneUI component. Drop a `Badge` into a status column.
+
+```tsx
+<Table>
+  <Thead>
+    <Tr><Th scope="col">Service</Th><Th scope="col">Region</Th><Th scope="col">Status</Th></Tr>
+  </Thead>
+  <Tbody>
+    <Tr>
+      <Td>api-gateway</Td>
+      <Td>europe-west</Td>
+      <Td><Badge success filled>Healthy</Badge></Td>
+    </Tr>
+    <Tr>
+      <Td>worker</Td>
+      <Td>us-east</Td>
+      <Td><Badge warning filled>Degraded</Badge></Td>
+    </Tr>
+    <Tr>
+      <Td>scheduler</Td>
+      <Td>us-east</Td>
+      <Td><Badge danger filled>Down</Badge></Td>
+    </Tr>
+  </Tbody>
+</Table>
+```
+
+## Font family
+
+Cells render in the sans font (`fontSans`, the default), whatever font the page around them uses. Pass `fontMono` for machine output such as ids and hashes, or `fontSerif` / `fontHeading`.
+
+```tsx
+<Table fontMono sm>
+  <Thead><Tr><Th scope="col">Commit</Th><Th scope="col">Message</Th></Tr></Thead>
+  <Tbody>
+    <Tr><Td>6aba224</Td><Td>fix: make components consistent</Td></Tr>
+    <Tr><Td>899e2fd</Td><Td>chore: release 1.4.3</Td></Tr>
+  </Tbody>
+</Table>
+```
+
+## Wide tables on small screens
+
+A table never shrinks below its content. Wrap a wide one in `<Col overflowXAuto relative>` so it scrolls inside its own box instead of widening the page; `relative` keeps positioned children (a visually hidden header label, for example) inside the scroll box.
+
+```tsx
+<Col overflowXAuto relative>
+  <Table>
+    <Thead><Tr><Th scope="col">Service</Th><Th scope="col">Region</Th><Th scope="col">Owner</Th><Th scope="col" textRight>p95 latency</Th></Tr></Thead>
+    <Tbody><Tr><Td>api-gateway</Td><Td>europe-west</Td><Td>platform-team</Td><Td textRight>42ms</Td></Tr></Tbody>
+  </Table>
+</Col>
+```
+
+## Customizing
+
+Set table defaults with `ThemeProvider`'s `themeDefaults`. The `table` node has a slot for each part: `main`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`, and `caption`.
+
+```tsx
+<ThemeProvider themeDefaults={{
+  table: { main: { sm: true } },
+}}>
+  <Table>
+    <Thead><Tr><Th scope="col">Compact by default</Th></Tr></Thead>
+    <Tbody><Tr><Td>Set the size once on the provider</Td></Tr></Tbody>
+  </Table>
+</ThemeProvider>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`

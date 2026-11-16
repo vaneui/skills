@@ -1,0 +1,319 @@
+---
+componentKey: menu
+propsTables: Menu=menu.popup, MenuItem=menu.item, MenuLabel=menu.label
+importPath: 'import { Menu } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/menu/Menu.tsx
+since: 0.9.0
+---
+
+Menu holds actions that apply to one object or view, such as edit, duplicate or share. The dropdown is a Popup with `role="menu"`, each MenuItem is a `<button>` with `role="menuitem"` by default, and the trigger gets `aria-haspopup="menu"` and `aria-expanded`. To pick a value that a form submits, use [Select](./select.md); for navigation that stays visible in a sidebar or header, use [NavLink](./navlink.md).
+
+## Basic usage
+
+A dropdown menu triggered by a button. Pass the trigger as a React element via the `trigger` prop; children are the menu contents. Includes full keyboard navigation (Arrow keys, Enter, Escape, Tab) and focus management with a keyboard-visible outline on each item. Focus returns to the trigger when the menu closes. Escape closes only the topmost layer: a submenu before its parent menu, and a menu inside a `Modal` before the dialog. Moving the pointer to another item closes a submenu that is open.
+
+The popup takes its accessible name from the trigger through `aria-labelledby`, and a trigger without an `id` gets a generated one. An `aria-label` or `aria-labelledby` you set on the menu is kept. The item focused last is the menu's one tab stop, and hovering an item focuses it. These need `@vaneui/ui` 1.6.0 or later.
+
+```tsx
+<Menu trigger={<Button>Actions</Button>}>
+  <MenuItem>Edit</MenuItem>
+  <MenuItem>Duplicate</MenuItem>
+  <MenuItem>Share</MenuItem>
+</Menu>
+```
+
+## Labels and dividers
+
+Use `MenuLabel` for section headings and `Divider` for visual separators between groups. `Divider` automatically picks up the Menu's size via the menu-divider sub-theme.
+
+```tsx
+<Menu trigger={<Button>Account</Button>}>
+  <MenuLabel>Account</MenuLabel>
+  <MenuItem>Profile</MenuItem>
+  <MenuItem>Settings</MenuItem>
+  <Divider />
+  <MenuLabel>Workspace</MenuLabel>
+  <MenuItem>Members</MenuItem>
+  <MenuItem>Billing</MenuItem>
+  <Divider />
+  <MenuItem>Sign out</MenuItem>
+</Menu>
+```
+
+## Items with icons
+
+Place SVG icons directly inside `MenuItem`. They are automatically flex-aligned and pointer-events-disabled so clicks pass through to the item.
+
+```tsx
+<Menu trigger={<Button>File</Button>}>
+  <MenuItem><Edit size={14} /> Edit</MenuItem>
+  <MenuItem><Copy size={14} /> Duplicate</MenuItem>
+  <Divider />
+  <MenuItem danger><Trash2 size={14} /> Delete</MenuItem>
+</Menu>
+```
+
+## Destructive item
+
+Use the `danger` appearance prop on a `MenuItem` to flag a destructive action. Combine with a `Divider` to visually separate it from safe actions.
+
+```tsx
+<Menu trigger={<Button>Manage</Button>}>
+  <MenuItem>Rename</MenuItem>
+  <MenuItem>Archive</MenuItem>
+  <Divider />
+  <MenuItem danger>Delete permanently</MenuItem>
+</Menu>
+```
+
+## Item appearances
+
+Any appearance prop works on `MenuItem` for semantic coloring of individual actions.
+
+```tsx
+<Menu trigger={<Button>Review</Button>}>
+  <MenuItem success>Approve</MenuItem>
+  <MenuItem warning>Request changes</MenuItem>
+  <MenuItem danger>Reject</MenuItem>
+</Menu>
+```
+
+## Disabled items
+
+Set `disabled` on a `MenuItem` to prevent interaction. Disabled items are skipped during keyboard navigation and announced via `aria-disabled`.
+
+```tsx
+<Menu trigger={<Button>Edit</Button>}>
+  <MenuItem>Undo</MenuItem>
+  <MenuItem disabled>Redo</MenuItem>
+  <Divider />
+  <MenuItem>Cut</MenuItem>
+  <MenuItem>Copy</MenuItem>
+  <MenuItem disabled>Paste</MenuItem>
+</Menu>
+```
+
+## Items as links
+
+Pass `href` to render a `MenuItem` as an anchor tag. For client-side navigation in a Next.js app, also pass `tag={Link}`.
+
+```tsx
+<Menu trigger={<Button>Navigate</Button>}>
+  <MenuItem href="/settings">Settings</MenuItem>
+  <MenuItem href="/profile">Profile</MenuItem>
+  <Divider />
+  <MenuItem href="https://github.com" target="_blank">GitHub</MenuItem>
+</Menu>
+```
+
+## Selected items
+
+A `MenuItem` with `aria-selected="true"` takes the hover fill, the same rule NavLink follows, so an item stays highlighted while the pointer and focus are elsewhere. The rule needs `@vaneui/ui` 1.4.5 or later.
+
+MenuItem renders `role="menuitem"` by default, and ARIA defines no selected state for a menu item, so assistive technology may ignore `aria-selected` there. Treat the fill as a visual highlight only. For a list of options with one selected, such as search results under a search box, use NavLink with `role="option"` inside a `role="listbox"` container, where `aria-selected` is announced.
+
+## Checkable items
+
+A `MenuItem` keeps a `role` you pass, so `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked` makes a checkable item, and assistive technology announces the checked state. Keep your own state, show the mark yourself, and set `closeMenuOnClick={false}` to keep the menu open while the user toggles. This needs `@vaneui/ui` 1.5.0 or later.
+
+```tsx
+const [grid, setGrid] = useState(true);
+const [density, setDensity] = useState('comfortable');
+const mark = (on: boolean) => <Check size={14} style={{ visibility: on ? 'visible' : 'hidden' }} />;
+
+return (
+  <Menu trigger={<Button>View</Button>}>
+    <MenuItem role="menuitemcheckbox" aria-checked={grid} closeMenuOnClick={false} onClick={() => setGrid(!grid)}>
+      {mark(grid)} Show grid
+    </MenuItem>
+    <Divider />
+    <MenuItem role="menuitemradio" aria-checked={density === 'comfortable'} closeMenuOnClick={false} onClick={() => setDensity('comfortable')}>
+      {mark(density === 'comfortable')} Comfortable
+    </MenuItem>
+    <MenuItem role="menuitemradio" aria-checked={density === 'compact'} closeMenuOnClick={false} onClick={() => setDensity('compact')}>
+      {mark(density === 'compact')} Compact
+    </MenuItem>
+  </Menu>
+);
+```
+
+## Shape, variant and appearance
+
+The props you set on `Menu` reach the dropdown frame, so the popup takes the shape, variant and appearance rather than the trigger.
+
+```tsx
+<Row flexWrap>
+  <Menu trigger={<Button>rounded, the default</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu sharp trigger={<Button>sharp</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu filled secondary trigger={<Button>filled secondary</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+  <Menu border info trigger={<Button>info border</Button>}>
+    <MenuItem>Edit</MenuItem>
+    <MenuItem>Duplicate</MenuItem>
+  </Menu>
+</Row>
+```
+
+## Sizes
+
+Set a size on `Menu` (e.g. `<Menu lg>`) and the dropdown popup, every `MenuItem`, `MenuLabel`, and nested `Divider` scale together automatically. No need to repeat the size on every child. Items render with larger font-size and padding, the popup frame lifts its inner padding, and dividers match. Individual children can still override with their own size prop.
+
+```tsx
+<Row flexWrap>
+  <Menu xs trigger={<Button xs>xs</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu sm trigger={<Button sm>sm</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu md trigger={<Button md>md</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu lg trigger={<Button lg>lg</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+  <Menu xl trigger={<Button xl>xl</Button>}>
+    <MenuLabel>Actions</MenuLabel>
+    <MenuItem>Edit</MenuItem>
+    <Divider />
+    <MenuItem danger>Delete</MenuItem>
+  </Menu>
+</Row>
+```
+
+## Controlled state
+
+Pass `open` and `onOpenChange` to drive the menu from outside state. Useful when you need to open the menu programmatically or react to its state.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <Menu
+    open={open}
+    onOpenChange={setOpen}
+    trigger={<Button>Menu ({open ? "open" : "closed"})</Button>}
+  >
+    <MenuItem onClick={() => console.log("Edit")}>Edit</MenuItem>
+    <MenuItem closeMenuOnClick={false}>Stay open on click</MenuItem>
+    <MenuItem>Close on click (default)</MenuItem>
+  </Menu>
+);
+```
+
+## Tooltip on the trigger
+
+To label an icon-only trigger, wrap it in a [Tooltip](./tooltip.md) and pass the Tooltip as the `trigger`. The menu's ref, click handler and `aria-haspopup` and `aria-expanded` attributes go to the button inside, so the menu opens on click and anchors to it, while the tooltip shows on hover and focus. This needs `@vaneui/ui` 1.5.0 or later.
+
+```tsx
+<Menu trigger={
+  <Tooltip content="Options">
+    <IconButton aria-label="Options"><Settings /></IconButton>
+  </Tooltip>
+}>
+  <MenuItem>Edit</MenuItem>
+  <MenuItem>Duplicate</MenuItem>
+  <Divider />
+  <MenuItem danger>Delete</MenuItem>
+</Menu>
+```
+
+## Menus with more items than fit on screen
+
+A menu that is taller than the space on screen scrolls inside its popup. Add `clampHeight` to cap the scrolling area at a maximum height that follows the menu's size. Scrolling needs `@vaneui/ui` 1.6.0 or later: before that, the last items ran off the screen.
+
+```tsx
+<Menu clampHeight trigger={<Button>City</Button>}>
+  {['Honolulu', 'Anchorage', 'Los Angeles', 'Denver', 'Chicago', 'New York', 'Halifax', 'London', 'Berlin', 'Athens', 'Dubai', 'Karachi', 'Dhaka', 'Bangkok', 'Shanghai', 'Tokyo', 'Sydney', 'Auckland'].map((city) => (
+    <MenuItem key={city}>{city}</MenuItem>
+  ))}
+</Menu>
+```
+
+## Advanced props
+
+Menu supports additional configuration for fine-tuning behavior:
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `open` |   | Controlled open state |
+| `defaultOpen` | `false` | Initial open state (uncontrolled) |
+| `onOpenChange` |   | Called when open state changes |
+| `onClose` |   | Called when the menu closes |
+| `closeOnItemClick` | `true` | Close menu when any item is clicked |
+| `loop` | `true` | Loop keyboard navigation from last to first |
+| `disabled` | `false` | Prevent menu from opening |
+| `transitionDuration` | `150` | Animation duration in ms |
+
+`MenuItem` also accepts:
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `closeMenuOnClick` | inherits | Override the menu-level `closeOnItemClick` for this item |
+| `href` |   | Render as anchor tag |
+| `disabled` | `false` | Prevent interaction |
+| `focusVisible` | `true` | Render a keyboard focus-visible outline |
+| `noFocusVisible` |   | Disable the keyboard focus-visible outline |
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Text Align**: `textLeft`*, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Cursor**: `cursorPointer`*, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`*
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

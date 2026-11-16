@@ -1,0 +1,219 @@
+---
+componentKey: label
+importPath: 'import { Label } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/label/Label.tsx
+since: 0.9.0
+---
+
+Label gives a form control its visible name and renders a native `<label>` element. It links no help text or error message to the control; [Field](./field.md) adds both. Text that names no control, such as a hint under a heading, belongs in [Text](./text.md).
+
+## Basic usage
+
+A `Label` defaults to `sm` size and `inheritAppearance` appearance, so it picks up text color from its surroundings.
+
+```tsx
+<Label>Email address</Label>
+```
+
+## Sizes
+
+Labels come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Nested `Input` and `Checkbox` controls inherit the size.
+
+```tsx
+<Col>
+  <Label xs>xs label <Input placeholder="xs input" /></Label>
+  <Label>sm label (default) <Input placeholder="sm input" /></Label>
+  <Label md>md label <Input placeholder="md input" /></Label>
+  <Label lg>lg label <Input placeholder="lg input" /></Label>
+  <Label xl>xl label <Input placeholder="xl input" /></Label>
+</Col>
+```
+
+## Appearances
+
+Labels default to `inheritAppearance`: they take their color from the surrounding text. Set an explicit appearance to override.
+
+```tsx
+<Row flexWrap>
+  <Label>inheritAppearance label (default)</Label>
+  <Label primary>primary label</Label>
+  <Label accent>accent label</Label>
+  <Label secondary>secondary label</Label>
+  <Label tertiary>tertiary label</Label>
+  <Label success>success label</Label>
+  <Label danger>danger label</Label>
+  <Label warning>warning label</Label>
+  <Label info>info label</Label>
+</Row>
+```
+
+## Variants
+
+Label never paints a surface, so the variant only picks which colour of the appearance the text is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a label sitting on a filled surface of the same appearance. For a filled pill beside a field, reach for `Badge` or `Chip` instead.
+
+```tsx
+<Col>
+  <Row flexWrap>
+    <Label success>outline success</Label>
+    <Label danger>outline danger</Label>
+  </Row>
+  <Card success filled wFit>
+    <Label success filled>filled success, on a matching filled Card</Label>
+  </Card>
+</Col>
+```
+
+## Disabled
+
+`disabled` dims the label, and a Label containing a disabled control dims with it, so you only have to disable the field itself.
+
+```tsx
+<Col>
+  <Label disabled>Explicitly disabled label</Label>
+  <Label>
+    Email
+    <Input disabled placeholder="you@example.com" />
+  </Label>
+  <Label row itemsCenter>
+    <Checkbox disabled />
+    Subscribe to product updates
+  </Label>
+</Col>
+```
+
+The dimming applies once: a disabled control inside a dimmed Label is not faded a second time.
+
+## With Input
+
+Wrap an `Input` inside a `Label` to make the label clickable and associate them implicitly. No `htmlFor`/`id` wiring required.
+
+```tsx
+<Col noGap>
+  <Label>
+    Email
+    <Input placeholder="you@example.com" />
+  </Label>
+</Col>
+```
+
+## With Checkbox
+
+Place a `Checkbox` inside a `Label` so the label text expands the toggle's hit area. `Label` defaults to a stacked column layout, so add `row itemsCenter` to sit the checkbox inline with its text.
+
+```tsx
+<Label row itemsCenter>
+  <Checkbox />
+  Subscribe to product updates
+</Label>
+```
+
+## htmlFor association
+
+When the control lives outside the label, use the standard `htmlFor` attribute pointing at the input's `id`.
+
+```tsx
+<Col noGap>
+  <Label htmlFor="username">Username</Label>
+  <Input id="username" placeholder="Choose a username" />
+</Col>
+```
+
+## Font weights
+
+The default weight is `fontMedium`. Override with any weight prop from `fontThin` to `fontBlack`.
+
+```tsx
+<Col>
+  <Label fontThin>thin weight</Label>
+  <Label fontExtralight>extralight weight</Label>
+  <Label fontLight>light weight</Label>
+  <Label fontNormal>normal weight</Label>
+  <Label>medium weight (default)</Label>
+  <Label fontSemibold>semibold weight</Label>
+  <Label fontBold>bold weight</Label>
+  <Label fontExtrabold>extrabold weight</Label>
+  <Label fontBlack>black weight</Label>
+</Col>
+```
+
+## Text decorations
+
+Apply text decorations as needed.
+
+```tsx
+<Row flexWrap>
+  <Label underline>underline text</Label>
+  <Label lineThrough>lineThrough text</Label>
+  <Label overline>overline text</Label>
+</Row>
+```
+
+## Size propagation
+
+When an `Input` or `Checkbox` is nested inside a `Label`, it automatically picks up the label's size. Set it once and everything scales together. Pass a size on the child to opt out for that one element.
+
+```tsx
+<Col>
+  <Label xl row itemsCenter>
+    <Checkbox />
+    Extra-large checkbox option
+  </Label>
+  <Label lg row itemsCenter>
+    <Checkbox xs />
+    Explicit <Code>xs</Code> checkbox overrides the <Code>lg</Code> label
+  </Label>
+</Col>
+```
+
+## Required and status
+
+Use appearances to indicate field status: `danger` for errors, `success` for valid, `secondary` for hints.
+
+```tsx
+<Col>
+  <Field label={<>Username <Text tag="span" danger inheritSize>*</Text></>}>
+    <Input placeholder="Choose a username" required />
+  </Field>
+  <Label success fontSemibold>
+    Email verified
+    <Input placeholder="verified@example.com" />
+  </Label>
+  <Text sm secondary>All fields marked with * are required.</Text>
+</Col>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`*
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`*, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`, `cursorDefault`*, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`*, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

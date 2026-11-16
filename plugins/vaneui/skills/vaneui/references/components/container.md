@@ -1,0 +1,182 @@
+---
+componentKey: container
+importPath: 'import { Container } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/container/Container.tsx
+since: 0.9.0
+---
+
+Container sets the width of a page's content column: it renders a `<div>` that fills its parent's width until it reaches the max-width set by its size. The full-width background behind it and the vertical spacing around it belong to a [Section](./section.md) wrapped around the Container. For a bordered box around a single piece of content, use [Card](./card.md).
+
+## Basic usage
+
+A centered, full-width wrapper that caps content at a readable max-width. `md`, `wFull`, `flex`, `column`, `itemsCenter`, `gap`, `noPadding`, `outline`, and `sharp` are defaults.
+
+```tsx
+<Container border>
+  <Title>Page Content</Title>
+  <Text>Container centers content and constrains width for optimal readability.</Text>
+</Container>
+```
+
+## Sizes
+
+Sizes (`xs`, `sm`, `md` default, `lg`, `xl`) control the max-width: `max-w-3xl` through `max-w-7xl`. Resize the viewport to see narrower containers stop growing before wider ones do.
+
+```tsx
+<Col>
+  <Container xs border>
+    <Text fontSemibold>xs: max-w-3xl</Text>
+  </Container>
+  <Container sm border>
+    <Text fontSemibold>sm: max-w-4xl</Text>
+  </Container>
+  <Container border>
+    <Text fontSemibold>md (default): max-w-5xl</Text>
+  </Container>
+  <Container lg border>
+    <Text fontSemibold>lg: max-w-6xl</Text>
+  </Container>
+  <Container xl border>
+    <Text fontSemibold>xl: max-w-7xl</Text>
+  </Container>
+</Col>
+```
+
+## Padding
+
+Container defaults to `noPadding`: the parent Section usually owns vertical rhythm. Pass `padding` to opt in to size-driven internal padding.
+
+```tsx
+<Col>
+  <Container border>
+    <Text fontSemibold>noPadding (default)</Text>
+    <Text>Edges sit flush with the container box.</Text>
+  </Container>
+  <Container padding border>
+    <Text fontSemibold>padding</Text>
+    <Text>Internal padding scales with the size prop.</Text>
+  </Container>
+</Col>
+```
+
+## Appearances
+
+Containers support color appearances: `primary`, `secondary`, `success`, `danger`, etc.
+
+```tsx
+<Col>
+  <Container primary border>
+    <Text fontSemibold>Primary Container</Text>
+    <Text>Highlighted content area</Text>
+  </Container>
+  <Container success border>
+    <Text fontSemibold>Success Container</Text>
+    <Text>Positive feedback area</Text>
+  </Container>
+</Col>
+```
+
+## Variants
+
+Use `filled` for solid backgrounds. `outline` is the default. Add `shadow` for elevation.
+
+```tsx
+<Col>
+  <Container filled primary padding>
+    <Title filled primary>Filled Container</Title>
+    <Text filled primary>Solid background with primary color</Text>
+  </Container>
+  <Container secondary border padding>
+    <Title secondary>Outline Container (default)</Title>
+    <Text secondary>Border only styling</Text>
+  </Container>
+  <Container shadow padding>
+    <Title>Shadow Container</Title>
+    <Text>Elevated with drop shadow</Text>
+  </Container>
+</Col>
+```
+
+## Shapes
+
+Containers support different border radius styles. `sharp` is the default (no radius).
+
+```tsx
+<Col>
+  <Container border>
+    <Text fontSemibold>Sharp (default)</Text>
+  </Container>
+  <Container rounded border>
+    <Text fontSemibold>Rounded corners</Text>
+  </Container>
+  <Container pill border padding>
+    <Text fontSemibold>Pill shape</Text>
+  </Container>
+</Col>
+```
+
+## Responsive breakpoints
+
+Container is a flex column by default. Use `row` to flow horizontally on desktop and `mobileStack` / `tabletStack` to stack on smaller screens.
+
+```tsx
+<Container row tabletStack border padding>
+  <Col>
+    <Title>Left Content</Title>
+    <Text>Switches to stacked layout on tablets and below.</Text>
+  </Col>
+  <Col>
+    <Title>Right Content</Title>
+    <Text>Resize your browser to see the responsive behavior.</Text>
+  </Col>
+</Container>
+```
+
+## Page layout pattern
+
+The canonical page layout: a Section owns vertical padding and full-width background, the Container nested inside caps reading width and centers the content.
+
+```tsx
+<Section secondary>
+  <Container>
+    <PageTitle>Getting Started</PageTitle>
+    <Text>The Section handles the full-bleed background and outer padding. The Container constrains the inner content to a comfortable reading width.</Text>
+  </Container>
+</Section>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`*
+- **Shape**: `pill`, `sharp`*, `rounded`
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Strong Border**: `strongBorder`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`*
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

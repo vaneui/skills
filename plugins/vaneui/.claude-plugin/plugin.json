@@ -1,0 +1,13 @@
+{
+  "name": "vaneui",
+  "displayName": "VaneUI",
+  "description": "Writes React UI with VaneUI (@vaneui/ui): the boolean-prop API, layout, forms, theming and dark mode, plus the VaneUI docs MCP server",
+  "author": {
+    "name": "VaneUI",
+    "url": "https://vaneui.com"
+  },
+  "homepage": "https://vaneui.com/docs/getting-started/ai-assistants",
+  "repository": "https://github.com/vaneui/skills",
+  "license": "MIT",
+  "keywords": ["vaneui", "react", "tailwind", "ui", "components", "design-system"]
+}

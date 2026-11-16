@@ -1,0 +1,128 @@
+---
+componentKey: textarea
+importPath: 'import { Textarea } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/textarea/Textarea.tsx
+since: 1.1.0
+---
+
+Textarea is for comments, descriptions and other free-form text; a name, an email address or a number belongs in a single-line [Input](./input.md). A Textarea inside a [Label](./label.md) or a [Field](./field.md) takes its size from that parent unless it sets its own.
+
+## Basic usage
+
+Textarea is an Input that wraps lines. It shares the Input size ramp and appearance props, and renders a real `<textarea>`, so every native attribute works.
+
+```tsx
+<Textarea placeholder="What changed in this release?" rows={4}/>
+```
+
+It resizes vertically by default and has a minimum height of three lines, so an empty textarea never collapses to a single row.
+
+## Sizes
+
+```tsx
+<Col>
+  <Textarea xs placeholder="xs"/>
+  <Textarea sm placeholder="sm"/>
+  <Textarea placeholder="md (default)"/>
+  <Textarea lg placeholder="lg"/>
+  <Textarea xl placeholder="xl"/>
+</Col>
+```
+
+## Variants
+
+Textarea is `outline` by default. Use `filled` for a solid background, and the appearance props for status colour.
+
+```tsx
+<Col>
+  <Row flexWrap itemsStretch>
+    <Textarea className="w-56" placeholder="Outline (default)"/>
+    <Textarea className="w-56" success placeholder="Outline success"/>
+    <Textarea className="w-56" danger placeholder="Outline danger"/>
+  </Row>
+  <Row flexWrap itemsStretch>
+    <Textarea className="w-56" filled placeholder="Filled"/>
+    <Textarea className="w-56" filled success placeholder="Filled success"/>
+    <Textarea className="w-56" filled danger placeholder="Filled danger"/>
+  </Row>
+</Col>
+```
+
+## Shapes
+
+```tsx
+<Col>
+  <Textarea rows={2} placeholder="Rounded, the default"/>
+  <Textarea sharp rows={2} placeholder="Sharp"/>
+  <Textarea pill rows={2} placeholder="Pill"/>
+</Col>
+```
+
+## States
+
+`invalid` paints a danger border and ring and emits `aria-invalid="true"`. Unlike `Input`, a Textarea shows no overlaid alert icon: a single-line field has one obvious place to put one, a box that grows does not. The border is therefore the only *visual* cue on its own, so pair `invalid` with a `Field` and let the `error` message carry the reason. It renders in danger text below the box and is linked with `aria-describedby`.
+
+Note that the value itself never turns red. Colouring what the user typed hurts readability and says nothing about what is wrong.
+
+```tsx
+<Col>
+  <Textarea placeholder="Default"/>
+  <Field error="Tell us at least a sentence about what changed.">
+    <Textarea defaultValue="Too short"/>
+  </Field>
+  <Textarea disabled defaultValue="Disabled"/>
+  <Textarea readOnly defaultValue="Read only"/>
+</Col>
+```
+
+## With a label and help text
+
+```tsx
+<Field label="Release notes" description="Markdown is supported.">
+  <Textarea rows={3} placeholder="What changed?"/>
+</Field>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`*, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Read Only**: `readOnly`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Validity**: `invalid`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Gap**: `gap`, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`*, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

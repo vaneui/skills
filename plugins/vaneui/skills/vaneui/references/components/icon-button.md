@@ -1,0 +1,222 @@
+---
+componentKey: iconButton
+importPath: 'import { IconButton } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/iconButton/IconButton.tsx
+since: 0.9.0
+---
+
+IconButton is for a toolbar action or a dismiss control that has no room for a text label. It renders a `<button>` with the same `sm` default size as [Button](./button.md), so it lines up with a Button placed beside it. When the action needs visible text, use Button; for a glyph that does nothing on click, use [Icon](./icon.md). Like Button, IconButton sets no `type`, so inside a `<form>` it submits the form unless it has `type="button"` (see [Forms](../guides/forms.md)).
+
+## Basic usage
+
+Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a semantic color from the active theme.
+
+```tsx
+<Row flexWrap>
+  <IconButton aria-label="Favorite"><Star /></IconButton>
+  <IconButton secondary aria-label="Like"><Heart /></IconButton>
+  <IconButton success aria-label="Confirm"><Check /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton warning aria-label="Notifications"><Bell /></IconButton>
+  <IconButton info aria-label="Show info"><Info /></IconButton>
+</Row>
+```
+
+## Accessibility
+
+An icon-only button has no visible text, so assistive technology has nothing to announce. Give every `IconButton` an accessible name with `aria-label`. A development build logs a console warning for an IconButton that has no `aria-label`, `aria-labelledby` or `title`.
+
+```tsx
+<Row flexWrap>
+  <IconButton aria-label="Add to favorites"><Star /></IconButton>
+  <IconButton secondary aria-label="Like"><Heart /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+</Row>
+```
+
+## Sizes
+
+IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives the button's dimensions, padding, and border-radius; the aspect ratio stays square at every size.
+
+```tsx
+<Row flexWrap itemsEnd>
+  <Col itemsCenter>
+    <IconButton xs aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>xs</Text>
+  </Col>
+  <Col itemsCenter>
+    <IconButton sm aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>sm</Text>
+  </Col>
+  <Col itemsCenter>
+    <IconButton md aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>md</Text>
+  </Col>
+  <Col itemsCenter>
+    <IconButton lg aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>lg</Text>
+  </Col>
+  <Col itemsCenter>
+    <IconButton xl aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>xl</Text>
+  </Col>
+</Row>
+```
+
+## Variants
+
+IconButton renders as `outline` (default) or `filled`.
+
+```tsx
+<Col>
+  <Row flexWrap>
+    <IconButton aria-label="Favorite"><Star /></IconButton>
+    <IconButton secondary aria-label="Like"><Heart /></IconButton>
+    <IconButton success aria-label="Confirm"><Check /></IconButton>
+    <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton warning aria-label="Notifications"><Bell /></IconButton>
+    <IconButton info aria-label="Show info"><Info /></IconButton>
+  </Row>
+  <Row flexWrap>
+    <IconButton filled aria-label="Favorite"><Star /></IconButton>
+    <IconButton filled secondary aria-label="Like"><Heart /></IconButton>
+    <IconButton filled success aria-label="Confirm"><Check /></IconButton>
+    <IconButton filled danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton filled warning aria-label="Notifications"><Bell /></IconButton>
+    <IconButton filled info aria-label="Show info"><Info /></IconButton>
+  </Row>
+</Col>
+```
+
+## Shapes
+
+IconButton supports `rounded` (default), `pill`, and `sharp`. `pill` is especially well suited to icon-only buttons.
+
+```tsx
+<Row flexWrap>
+  <Col itemsCenter>
+    <IconButton filled aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>rounded</Text>
+  </Col>
+  <Col itemsCenter>
+    <IconButton pill filled aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>pill</Text>
+  </Col>
+  <Col itemsCenter>
+    <IconButton sharp filled aria-label="Favorite"><Star /></IconButton>
+    <Text sm secondary>sharp</Text>
+  </Col>
+</Row>
+```
+
+## As Link and disabled
+
+Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` to prevent interaction.
+
+```tsx
+<Row flexWrap>
+  <IconButton
+    href="https://github.com"
+    target="_blank"
+    aria-label="GitHub (opens in a new tab)"
+  >
+    <ExternalLink />
+  </IconButton>
+  <IconButton filled success href="#" aria-label="Open link">
+    <ExternalLink />
+  </IconButton>
+  <IconButton disabled aria-label="Favorite"><Star /></IconButton>
+  <IconButton filled danger disabled aria-label="Delete"><Trash2 /></IconButton>
+</Row>
+```
+
+## Next.js Link integration
+
+Use the `tag` prop to render the IconButton as a Next.js `Link` for client-side navigation.
+
+```tsx
+import Link from 'next/link';
+import { IconButton } from '@vaneui/ui';
+import { Settings } from 'react-feather';
+
+<IconButton href="/settings" tag={Link} aria-label="Settings"><Settings /></IconButton>
+```
+
+## Loading state
+
+Set `loading` to replace the icon with a spinner and auto-disable the button.
+
+```tsx
+<Row flexWrap itemsCenter>
+  <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
+  <IconButton loading filled danger aria-label="Deleting"><Trash2 /></IconButton>
+  <IconButton loading lg aria-label="Saving"><Star /></IconButton>
+</Row>
+```
+
+The ring is the `Spinner` component, sized from the button and coloured by the button's own text colour, so it reads correctly on every variant. Keep the `aria-label` describing the action: the button carries `aria-busy` while it spins, and the Spinner itself is decorative here.
+
+```tsx
+const [loading, setLoading] = useState(false);
+
+return (
+  <IconButton loading={loading} onClick={() => setLoading(true)} aria-label="Favorite">
+    <Star />
+  </IconButton>
+);
+```
+
+## Customizing
+
+Set app-wide IconButton defaults with `ThemeProvider`'s `themeDefaults`:
+
+```tsx
+<ThemeProvider themeDefaults={{
+  iconButton: { secondary: true, pill: true, lg: true },
+}}>
+  <IconButton aria-label="Favorite"><Star /></IconButton>
+</ThemeProvider>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Cursor**: `cursorPointer`*, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`*, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Gap**: `gap`, `noGap`
+- **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`*, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`*, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

@@ -1,0 +1,58 @@
+name: Sync the Skill References
+
+# Rebuilds plugins/vaneui/skills/vaneui/references/ from the docs corpus of the VaneUI MCP server
+# (vaneui/mcp, resources/ on main). That corpus follows the latest stable @vaneui/ui
+# release and the deployed docs, so the skill describes what `npm install @vaneui/ui`
+# gives. When the references changed and the checks pass, it commits them to main.
+on:
+  # After the corpus sync in vaneui/mcp (04:23 UTC), off the top of the hour.
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-references
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Checkout vaneui/mcp
+        uses: actions/checkout@v4
+        with:
+          repository: vaneui/mcp
+          ref: main
+          path: .mcp-source
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Rebuild the references
+        run: node scripts/sync-references.mjs .mcp-source/resources
+
+      - name: Check the skills
+        run: node scripts/check.mjs
+
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- plugins; then
+            echo "References are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugins
+          git commit -m "chore: sync the skill references from vaneui/mcp@$(git -C .mcp-source rev-parse --short HEAD)"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

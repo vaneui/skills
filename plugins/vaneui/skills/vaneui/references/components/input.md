@@ -1,0 +1,180 @@
+---
+componentKey: input
+importPath: 'import { Input } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/input/Input.tsx
+since: 0.9.0
+---
+
+Input takes a single-line value, such as a name, an email address or a search query, and renders a native `<input>`. With `invalid` set, it adds `aria-invalid="true"` and a trailing alert icon that screen readers skip. Text that runs over several lines needs a [Textarea](./textarea.md), and a [Field](./field.md) around an Input links its label, help text and error message.
+
+## Basic usage
+
+Input renders a styled text field for entering text, numbers, and other data. It defaults to `md`, `primary`, `outline`, and `rounded`, with `insetRing` and `focusVisible`. Input is `wFull` by default, so it spans its container. Constrain the width with a sized parent or `className="w-64"`.
+
+```tsx
+<Input placeholder="Enter text..." />
+```
+
+## Sizes
+
+Inputs come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. At the same size an Input is as tall as a `Button` and has the same corner radius. Button defaults to `sm` and Input to `md`, so give a button beside a field the field's size.
+
+```tsx
+<Row>
+  <Input placeholder="you@company.com" />
+  <Button md filled>Subscribe</Button>
+</Row>
+```
+
+```tsx
+<Col>
+  <Input xs placeholder="Extra small" />
+  <Input sm placeholder="Small" />
+  <Input placeholder="Medium (default)" />
+  <Input lg placeholder="Large" />
+  <Input xl placeholder="Extra large" />
+</Col>
+```
+
+## Variants
+
+Inputs are `outline` by default. Use `filled` for solid backgrounds.
+
+```tsx
+<Col>
+  <Row flexWrap>
+    <Input placeholder="Outline (default)" />
+    <Input success placeholder="Outline success" />
+    <Input danger placeholder="Outline danger" />
+  </Row>
+  <Row flexWrap>
+    <Input filled placeholder="Filled" />
+    <Input filled success placeholder="Filled success" />
+    <Input filled danger placeholder="Filled danger" />
+  </Row>
+</Col>
+```
+
+## Shapes
+
+Inputs support border radius styles: `rounded` (default), `pill`, and `sharp`.
+
+```tsx
+<Row flexWrap>
+  <Input placeholder="Rounded (default)" />
+  <Input pill placeholder="Pill shape" />
+  <Input sharp placeholder="Sharp corners" />
+</Row>
+```
+
+## Types
+
+The `type` HTML attribute passes through to the underlying `<input>` element.
+
+```tsx
+<Col>
+  <Input type="text" placeholder="Text input" />
+  <Input type="email" placeholder="Email input" />
+  <Input type="password" placeholder="Password input" />
+  <Input type="number" placeholder="Number input" />
+  <Input type="search" placeholder="Search input" />
+</Col>
+```
+
+## With labels
+
+Pair inputs with labels for accessibility and better UX. When the `Input` is nested inside a `Label`, it inherits the Label's size. Set it once on the Label.
+
+```tsx
+<Col>
+  <Label>
+    Full Name
+    <Input type="text" placeholder="Enter your full name" />
+  </Label>
+  <Label lg>
+    Email Address (large)
+    <Input type="email" placeholder="Enter your email" />
+  </Label>
+</Col>
+```
+
+## States
+
+Different input states: disabled, readonly, and validation feedback. Use appearance props (`success`, `danger`) for visual feedback, or the `invalid` validity prop for form validation state. `invalid` layers a danger border and ring over the current appearance.
+
+```tsx
+<Input placeholder="Normal input" />
+<Input disabled placeholder="Disabled input" />
+<Input success placeholder="Success state" />
+<Input danger placeholder="Error state" />
+<Input invalid placeholder="Validation error" />
+```
+
+```tsx
+<Col>
+  <Input placeholder="Normal input" />
+  <Input disabled placeholder="Disabled input" />
+  <Input success placeholder="Success state" />
+  <Input danger placeholder="Error state" />
+  <Input invalid placeholder="Validation error (validity)" />
+</Col>
+```
+
+Input renders a wrapper `<span>` around the `<input>`. While the input is valid the wrapper is `display: contents`, so it adds no box, and `ref`, `className` and `style` go to the `<input>`. The `<input>` stays the same node when `invalid` changes, so the field keeps focus and its text while it is validated as the user types. Before `@vaneui/ui` 1.6.0 the wrapper was rendered only while the input was invalid. A selector that expects the `<input>` as a direct child of its parent, such as `.form > input`, does not match.
+
+## Customizing
+
+Set app-wide Input defaults with `ThemeProvider`'s `themeDefaults` and add a focus-ring colour with `extraClasses`:
+
+```tsx
+<ThemeProvider
+  themeDefaults={{ input: { lg: true, filled: true } }}
+  extraClasses={{ input: { primary: 'focus:ring-2 focus:ring-blue-500/40' } }}
+>
+  <Input placeholder="Email" />
+</ThemeProvider>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`*, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Read Only**: `readOnly`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Validity**: `invalid`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Gap**: `gap`, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`*, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

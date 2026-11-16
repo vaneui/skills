@@ -1,0 +1,244 @@
+---
+componentKey: chip
+importPath: 'import { Chip } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/chip/Chip.tsx
+since: 0.9.0
+---
+
+Chip is for values a reader scans as a group, such as the tags on an article or the filters applied to a list. It renders a `<span>`, or an `<a>` when `href` is set, and its label does not wrap. For a count or status indicator, use a [Badge](./badge.md). When clicking the token should run an action rather than follow a link, use a [Button](./button.md), which renders a native `<button>`.
+
+## Basic usage
+
+Chip is a compact token for tags or attributes, and each `appearance` prop maps to a semantic color from the active theme.
+
+```tsx
+<Row flexWrap>
+  <Chip primary>primary</Chip>
+  <Chip accent>accent</Chip>
+  <Chip>secondary</Chip>
+  <Chip tertiary>tertiary</Chip>
+  <Chip success>success</Chip>
+  <Chip danger>danger</Chip>
+  <Chip warning>warning</Chip>
+  <Chip info>info</Chip>
+  <Chip inheritAppearance>inheritAppearance</Chip>
+</Row>
+```
+
+## Sizes
+
+Chips come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables.
+
+```tsx
+<Row flexWrap>
+  <Chip xs>xs</Chip>
+  <Chip sm>sm</Chip>
+  <Chip>md</Chip>
+  <Chip lg>lg</Chip>
+  <Chip xl>xl</Chip>
+</Row>
+```
+
+## Variants
+
+Chips can be styled as `filled`, `outline` (default), or `ghost`.
+
+```tsx
+<Col>
+  <Row flexWrap>
+    <Chip filled primary>primary</Chip>
+    <Chip filled accent>accent</Chip>
+    <Chip filled>secondary</Chip>
+  </Row>
+  <Row flexWrap>
+    <Chip primary>primary</Chip>
+    <Chip accent>accent</Chip>
+    <Chip>secondary</Chip>
+  </Row>
+  <Row flexWrap>
+    <Chip ghost primary>primary</Chip>
+    <Chip ghost accent>accent</Chip>
+    <Chip ghost>secondary</Chip>
+  </Row>
+</Col>
+```
+
+## Shapes
+
+Chips support three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+
+```tsx
+<Row flexWrap>
+  <Chip>rounded</Chip>
+  <Chip pill>pill</Chip>
+  <Chip sharp>sharp</Chip>
+</Row>
+```
+
+## Font family
+
+Chips default to `fontSans`. Override with `fontMono` for code-adjacent tokens or `fontSerif` when the surrounding copy calls for it.
+
+```tsx
+<Row flexWrap>
+  <Chip fontMono>v1.4.2</Chip>
+  <Chip>Active user</Chip>
+  <Chip fontSerif>Editorial</Chip>
+</Row>
+```
+
+## With icon
+
+Drop an icon directly inside the chip. `gap` is on by default, so spacing is automatic.
+
+```tsx
+<Row flexWrap>
+  <Chip info><Heart/> Favorite</Chip>
+  <Chip success><CheckSquare/> Verified</Chip>
+  <Chip danger><X/> Blocked</Chip>
+</Row>
+```
+
+## Tag lists
+
+The canonical chip pattern: a wrapping row of tokens that label or categorize content. Chip is presentational, so for clickable tags give it an `href` (see As Link) or wire your own `onClick` (see Clickable chips).
+
+```tsx
+<Card>
+  <Title>Article tags</Title>
+  <Row flexWrap>
+    <Chip>typescript</Chip>
+    <Chip>react</Chip>
+    <Chip>tailwind</Chip>
+    <Chip>design-systems</Chip>
+    <Chip>accessibility</Chip>
+  </Row>
+</Card>
+```
+
+## Removable chips
+
+Chip is presentational, so wire removal yourself: compose an `IconButton` as the close control and drop the tag from your own state. The trailing `IconButton` owns the click target and carries an accessible label, and adds no height to the chip.
+
+```tsx
+const [tags, setTags] = React.useState(['typescript', 'react', 'tailwind']);
+return (
+  <Row flexWrap>
+    {tags.map(tag => (
+      <Chip key={tag}>
+        {tag}
+        <IconButton xs ghost aria-label={`Remove ${tag}`} onClick={() => setTags(tags.filter(t => t !== tag))}>
+          <X/>
+        </IconButton>
+      </Chip>
+    ))}
+    {tags.length === 0 && <Text secondary>All tags removed.</Text>}
+  </Row>
+);
+```
+
+## As Link
+
+Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `tag="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
+
+```tsx
+<Row flexWrap>
+  <Chip href="#">typescript</Chip>
+  <Chip href="#" info>react</Chip>
+  <Chip href="#" accent>tailwind</Chip>
+</Row>
+```
+
+## Clickable chips
+
+A Chip with `onClick` and no `href` stays a `<span>` but gets `role="button"`, a tab stop, and activation with Enter and Space. A `disabled` one stays focusable with `aria-disabled` and does nothing when activated. A `role` or `tabIndex` you pass wins. This needs `@vaneui/ui` 1.5.0 or later.
+
+```tsx
+const [selected, setSelected] = useState(['react']);
+const toggle = (tag: string) =>
+  setSelected(selected.includes(tag) ? selected.filter(t => t !== tag) : [...selected, tag]);
+
+return (
+  <Row flexWrap>
+    {['typescript', 'react', 'tailwind'].map(tag => (
+      <Chip
+        key={tag}
+        filled={selected.includes(tag)}
+        aria-pressed={selected.includes(tag)}
+        onClick={() => toggle(tag)}
+      >
+        {tag}
+      </Chip>
+    ))}
+    <Chip disabled onClick={() => {}}>archived</Chip>
+  </Row>
+);
+```
+
+## Customizing
+
+Set app-wide Chip defaults with `ThemeProvider`'s `themeDefaults`:
+
+```tsx
+<ThemeProvider themeDefaults={{
+  chip: { info: true, filled: true, pill: true },
+}}>
+  <Chip>v2.0</Chip>
+</ThemeProvider>
+```
+
+Add prop-conditional classes with `extraClasses`, applied whenever the matching boolean prop is active:
+
+```tsx
+<ThemeProvider extraClasses={{
+  chip: {
+    danger: 'animate-pulse',
+    success: 'shadow-sm',
+  },
+}}>
+  <Chip danger>blocked</Chip>
+</ThemeProvider>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`*, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`*, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`, `noFocusVisible`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`*, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`*, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

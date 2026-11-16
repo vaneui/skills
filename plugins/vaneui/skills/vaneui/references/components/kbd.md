@@ -1,0 +1,185 @@
+---
+componentKey: kbd
+importPath: 'import { Kbd } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/kbd/Kbd.tsx
+since: 0.9.0
+---
+
+Use Kbd for the keys a reader presses and [Code](./code.md) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. Its keycap edge comes from a bottom border twice as thick as the other three sides.
+
+## Basic usage
+
+Display keyboard keys with the `Kbd` component. Kbd defaults to a monospace font, a border, and `md` size.
+
+```tsx
+<Row flexWrap>
+  <Kbd>Ctrl</Kbd>
+  <Kbd>Shift</Kbd>
+  <Kbd>Enter</Kbd>
+  <Kbd>Esc</Kbd>
+  <Kbd>Tab</Kbd>
+</Row>
+```
+
+## Sizes
+
+Kbd elements in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+
+```tsx
+<Row flexWrap itemsEnd>
+  <Col itemsCenter>
+    <Kbd xs>Ctrl</Kbd>
+    <Text sm secondary>xs</Text>
+  </Col>
+  <Col itemsCenter>
+    <Kbd sm>Ctrl</Kbd>
+    <Text sm secondary>sm</Text>
+  </Col>
+  <Col itemsCenter>
+    <Kbd>Ctrl</Kbd>
+    <Text sm secondary>md</Text>
+  </Col>
+  <Col itemsCenter>
+    <Kbd lg>Ctrl</Kbd>
+    <Text sm secondary>lg</Text>
+  </Col>
+  <Col itemsCenter>
+    <Kbd xl>Ctrl</Kbd>
+    <Text sm secondary>xl</Text>
+  </Col>
+</Row>
+```
+
+## Appearances
+
+Different color appearances for keyboard keys.
+
+```tsx
+<Row flexWrap>
+  <Kbd primary>Ctrl</Kbd>
+  <Kbd accent>Alt</Kbd>
+  <Kbd secondary>Tab</Kbd>
+  <Kbd tertiary>Esc</Kbd>
+  <Kbd success>Enter</Kbd>
+  <Kbd danger>Del</Kbd>
+  <Kbd warning>Fn</Kbd>
+  <Kbd info>F5</Kbd>
+</Row>
+```
+
+## Shapes
+
+```tsx
+<Row itemsCenter flexWrap>
+  <Kbd>rounded, the default</Kbd>
+  <Kbd sharp>sharp</Kbd>
+  <Kbd pill>pill</Kbd>
+</Row>
+```
+
+## Variants
+
+Kbd is `outline` by default, which is what gives it the raised key edge. `filled` trades that for a solid block.
+
+```tsx
+<Row itemsCenter flexWrap>
+  <Kbd>outline, the default</Kbd>
+  <Kbd filled>filled</Kbd>
+  <Kbd ghost>ghost</Kbd>
+</Row>
+```
+
+## Key combinations
+
+Combine multiple `Kbd` elements to show keyboard shortcuts.
+
+```tsx
+<Col>
+  <Text><Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> to copy</Text>
+  <Text><Kbd>Ctrl</Kbd> + <Kbd>V</Kbd> to paste</Text>
+  <Text><Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>P</Kbd> for the command palette</Text>
+  <Text><Kbd>Alt</Kbd> + <Kbd>Tab</Kbd> to switch windows</Text>
+</Col>
+```
+
+## In text context
+
+Kbd elements blend naturally within text content.
+
+```tsx
+<Col>
+  <Text>Press <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> to save your work.</Text>
+  <Text>Use <Kbd sm>Esc</Kbd> to close the dialog.</Text>
+  <Text>Hit <Kbd info>F5</Kbd> to refresh the page.</Text>
+</Col>
+```
+
+## In heading context
+
+Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its keycap look at body, subheading, section heading, and page title sizes.
+
+```tsx
+<Col>
+  <Text>Press <Kbd>Ctrl</Kbd> + <Kbd>S</Kbd> to save.</Text>
+  <Title>Subheading: hit <Kbd>Esc</Kbd> to close.</Title>
+  <SectionTitle>Section: use <Kbd>Tab</Kbd> to focus</SectionTitle>
+  <PageTitle><Kbd>⌘</Kbd> + <Kbd>K</Kbd></PageTitle>
+</Col>
+```
+
+## Shortcut table
+
+Display a set of keyboard shortcuts in a structured layout.
+
+```tsx
+<Col>
+  <Row justifyBetween><Text>Undo</Text><Text><Kbd>Ctrl</Kbd> + <Kbd>Z</Kbd></Text></Row>
+  <Row justifyBetween><Text>Redo</Text><Text><Kbd>Ctrl</Kbd> + <Kbd>Shift</Kbd> + <Kbd>Z</Kbd></Text></Row>
+  <Row justifyBetween><Text>Find</Text><Text><Kbd>Ctrl</Kbd> + <Kbd>F</Kbd></Text></Row>
+  <Row justifyBetween><Text>Save</Text><Text><Kbd>Ctrl</Kbd> + <Kbd>S</Kbd></Text></Row>
+  <Row justifyBetween><Text>Select all</Text><Text><Kbd>Ctrl</Kbd> + <Kbd>A</Kbd></Text></Row>
+</Col>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`, `fontSerif`, `fontMono`*, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`*, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Border**: `border`*, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`*, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`, `noFocusVisible`
+- **Gap**: `gap`, `noGap`
+- **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`*, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

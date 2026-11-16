@@ -1,0 +1,281 @@
+---
+componentKey: overlay
+importPath: 'import { Overlay } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/overlay/Overlay.tsx
+since: 0.9.0
+---
+
+Use Overlay for a dimmed or transparent backdrop that needs no dialog role. It renders a plain `<div>` with the layout defaults `fixed`, `flex`, `itemsCenter` and `justifyCenter`. For a dialog, use [Modal](./modal.md), which provides its own backdrop with the same layout defaults; for a panel attached to a trigger, use a [Popup](./popup.md).
+
+## Basic usage
+
+A fullscreen semi-transparent backdrop. Click the overlay background to dismiss.
+
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)}>
+      <Text>Click the background to close</Text>
+    </Overlay>
+  </>
+);
+```
+
+## Overlay with content
+
+Place content inside the overlay. Click handlers on the overlay only fire when the event target is the overlay itself, so children receive their own clicks without dismissing the overlay.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)}>
+      <Card>
+        <Text>Overlay content here</Text>
+        <Button onClick={() => setOpen(false)}>Close</Button>
+      </Card>
+    </Overlay>
+  </>
+);
+```
+
+## Blur effect
+
+Add `backdropBlur` for a backdrop-filter blur behind the overlay. Blur intensity follows the `--overlay-blur` CSS variable.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Blur Overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)} backdropBlur>
+      <Card>
+        <Text>Blurred background</Text>
+      </Card>
+    </Overlay>
+  </>
+);
+```
+
+## Custom backdrop color
+
+The backdrop paints the `--overlay-bg` scrim by default. Pass a `className` with a background utility to override it, or `transparent` to drop the scrim entirely.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Tinted Overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)} className="bg-red-500/40">
+      <Card>
+        <Text>Tinted overlay</Text>
+      </Card>
+    </Overlay>
+  </>
+);
+```
+
+Use `className` for gradients or backgrounds the appearance system doesn't cover:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Gradient Overlay</Button>
+    <Overlay
+      open={open}
+      onClose={() => setOpen(false)}
+      className="bg-gradient-to-br from-black/80 to-transparent"
+    >
+      <Card>
+        <Text>Custom gradient backdrop</Text>
+      </Card>
+    </Overlay>
+  </>
+);
+```
+
+## Non-dismissible Overlay
+
+Use `pointerEventsNone` for loading states where the overlay should pass clicks through and never close on its own. Useful for full-screen spinners that sit above the page.
+
+```tsx
+const [loading, setLoading] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setLoading(!loading)}>Toggle Loading</Button>
+    <Overlay open={loading} pointerEventsNone>
+      <Text>Loading...</Text>
+    </Overlay>
+  </>
+);
+```
+
+## Transparent Overlay
+
+Use `transparent` to create an invisible backdrop that still captures clicks. Useful for click-away dismissal without visually dimming the page.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Transparent Overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)} transparent>
+      <Card>
+        <Text>Content on a transparent overlay</Text>
+        <Button onClick={() => setOpen(false)}>Close</Button>
+      </Card>
+    </Overlay>
+  </>
+);
+```
+
+## Foundation for Modal
+
+`Modal` layers a dialog surface over its own portal-rendered backdrop, which handles portaling, backdrop click, and stacking (the same mechanics as `Overlay`). For accessible dialogs with focus trap, scroll lock, and ARIA wiring, prefer `Modal`. Reach for `Overlay` directly when you need a custom backdrop layer (lightbox, loading shade, drawer scrim) without dialog semantics.
+
+```tsx
+{/* High-level: use Modal for dialogs */}
+<Modal open={open} onClose={() => setOpen(false)} aria-label="Details">
+  <Text>Accessible dialog with focus trap</Text>
+</Modal>
+
+{/* Low-level: use Overlay for custom backdrops */}
+<Overlay open={open} onClose={() => setOpen(false)} backdropBlur>
+  <Img src="/photo.jpg" className="max-h-[90vh]" />
+</Overlay>
+```
+
+## Portal target
+
+Overlay renders into `document.body` by default via React portal. Set `portal={false}` to render in-place, useful when the overlay must be scoped to a positioned ancestor (e.g., scrim over a single card instead of the whole viewport).
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <Card relative className="h-64">
+    <Text>Parent card</Text>
+    <Button onClick={() => setOpen(true)}>Show scoped overlay</Button>
+    <Overlay open={open} onClose={() => setOpen(false)} portal={false} absolute>
+      <Text>Scoped to this card</Text>
+    </Overlay>
+  </Card>
+);
+```
+
+When `portal={false}` and `absolute` is set, the overlay anchors to the nearest `relative`/`absolute` ancestor instead of the viewport.
+
+## Z-index / stacking
+
+Overlay reads its `z-index` from a managed stacking context (`--z-index`), so multiple overlays stack in mount order automatically. Override per instance with an inline `style={{ zIndex: 9999 }}` when you need to layer above a specific element (toasts, page chrome). A class that sets `--z-index` loses to the managed inline value.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Overlay
+      open={open}
+      onClose={() => setOpen(false)}
+      style={{ zIndex: 9999 }}
+    >
+      <Card>
+        <Text>Above everything</Text>
+      </Card>
+    </Overlay>
+  </>
+);
+```
+
+## Custom animation duration
+
+Control how the overlay transitions in and out. Use `transitionDuration` to set a custom duration in milliseconds (default `200`), or `noAnimation` to disable transitions entirely for an instant open/close.
+
+```tsx
+const [openSlow, setOpenSlow] = useState(false);
+const [openInstant, setOpenInstant] = useState(false);
+
+return (
+  <>
+    <Row>
+      <Button onClick={() => setOpenSlow(true)}>Slow fade (500ms)</Button>
+      <Button onClick={() => setOpenInstant(true)}>Instant</Button>
+    </Row>
+
+    {/* Slow fade - 500ms */}
+    <Overlay open={openSlow} onClose={() => setOpenSlow(false)} transitionDuration={500}>
+      <Card>Slow transition content</Card>
+    </Overlay>
+
+    {/* Instant - no animation */}
+    <Overlay open={openInstant} onClose={() => setOpenInstant(false)} noAnimation>
+      <Card>Instant content</Card>
+    </Overlay>
+  </>
+);
+```
+
+## Lifecycle and mounting
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `open` | `true` | Whether the overlay is visible |
+| `onClose` | - | Called when the overlay is dismissed (backdrop click or `Escape`) |
+| `portal` | `true` | Render into `document.body` via React portal |
+| `keepMounted` | `false` | Keep DOM mounted when closed (useful for transition state preservation) |
+| `noAnimation` | `false` | Disable enter/exit transitions |
+| `transitionDuration` | `200` | Animation duration in ms |
+| `onEnterComplete` | - | Called when enter transition completes |
+| `onExitComplete` | - | Called when exit transition completes |
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Show Overlay</Button>
+    <Overlay
+      open={open}
+      onClose={() => setOpen(false)}
+      keepMounted
+      transitionDuration={300}
+      onExitComplete={() => console.log('overlay closed')}
+    >
+      <Card>Persistent DOM, custom timing</Card>
+    </Overlay>
+  </>
+);
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Size**: `xs`, `sm`, `md`, `lg`, `xl`
+- **Blur**: `backdropBlur`, `noBackdropBlur`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`*, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
+- **Position**: `relative`, `absolute`, `fixed`*, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`

@@ -1,0 +1,207 @@
+---
+componentKey: title
+importPath: 'import { Title } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/title/Title.tsx
+since: 0.9.0
+---
+
+Title is the third level of the heading set, used for card headings, dialog titles and subsection headings. A [Modal](./modal.md) given a plain-text `title` renders it as a Title. Passing `href` swaps the `<h3>` for an `<a>` and drops the heading semantics, so to link a heading, nest a Link inside it instead. The levels above are [SectionTitle](./section-title.md) (`<h2>`) and [PageTitle](./page-title.md) (`<h1>`).
+
+## Basic usage
+
+Title renders an `<h3>` heading for subsection headings. It defaults to `fontSemibold` weight, `fontHeading` font family, and left-aligned text.
+
+```tsx
+<Title>Subsection Heading</Title>
+```
+
+## Sizes
+
+Titles come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+
+```tsx
+<Col>
+  <Title xs>Extra Small Title</Title>
+  <Title sm>Small Title</Title>
+  <Title>Medium Title (default)</Title>
+  <Title lg>Large Title</Title>
+  <Title xl>Extra Large Title</Title>
+</Col>
+```
+
+## Appearances
+
+By default, Title uses the `inheritAppearance` appearance: it inherits color from its parent. Use explicit appearances like `primary`, `secondary`, `success`, `danger`, `warning`, `info` to override.
+
+```tsx
+<Col>
+  <Title primary>Primary Title</Title>
+  <Title secondary>Secondary Title</Title>
+  <Title success>Success Title</Title>
+  <Title warning>Warning Title</Title>
+  <Title danger>Danger Title</Title>
+  <Title info>Info Title</Title>
+</Col>
+```
+
+## Variants
+
+Headings never paint a background, so the variant only picks which colour of the appearance the heading is painted in. `outline`, the default, uses the appearance's own colour. `filled` uses the "on this fill" colour, for a heading sitting on a filled surface of the same appearance.
+
+```tsx
+<Col>
+  <Title info>outline info, on the page surface</Title>
+  <Title danger>outline danger, on the page surface</Title>
+  <Card info filled>
+    <Title info filled>filled info, on a matching filled Card</Title>
+  </Card>
+  <Card danger filled>
+    <Title danger filled>filled danger, on a matching filled Card</Title>
+  </Card>
+</Col>
+```
+
+## Title vs PageTitle vs SectionTitle
+
+Three heading components for a clean semantic hierarchy. Use them together so the document outline matches the visual hierarchy.
+
+```tsx
+<Col>
+  <PageTitle>Page Heading (h1)</PageTitle>
+  <SectionTitle>Section Heading (h2)</SectionTitle>
+  <Title>Subsection Heading (h3)</Title>
+</Col>
+```
+
+## Font weights
+
+Title is `fontSemibold` by default. Override with any weight prop: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`.
+
+```tsx
+<Col>
+  <Title fontLight>Light Title</Title>
+  <Title fontNormal>Normal Title</Title>
+  <Title fontMedium>Medium Title</Title>
+  <Title>Semibold Title (default)</Title>
+  <Title fontBold>Bold Title</Title>
+  <Title fontBlack>Black Title</Title>
+</Col>
+```
+
+## Font families
+
+Switch between `fontSans`, `fontSerif`, and `fontMono` font families.
+
+```tsx
+<Col>
+  <Title fontSans>Sans-serif Title</Title>
+  <Title fontSerif>Serif Title</Title>
+  <Title fontMono>Monospace Title</Title>
+</Col>
+```
+
+## Italic
+
+Use the `italic` prop for italic emphasis.
+
+```tsx
+<Title italic>Italic Title</Title>
+```
+
+## Uppercase
+
+Use the `uppercase` prop to render the title in all caps.
+
+```tsx
+<Title uppercase>Uppercase Title</Title>
+```
+
+## Text alignment
+
+Title is left-aligned by default. Use `textCenter`, `textRight`, or `textJustify` to change alignment.
+
+```tsx
+<Card>
+  <Title wFull>Left Aligned (default)</Title>
+  <Title wFull textCenter>Center Aligned</Title>
+  <Title wFull textRight>Right Aligned</Title>
+</Card>
+```
+
+## Custom HTML tag
+
+Override the rendered tag with the `tag` prop when the visual style of Title is wanted but a different semantic level is required.
+
+```tsx
+<Col>
+  <Title tag="h1">Rendered as h1</Title>
+  <Title tag="h2">Rendered as h2</Title>
+  <Title>Rendered as h3 (default)</Title>
+  <Title tag="h4">Rendered as h4</Title>
+</Col>
+```
+
+## Title with Badge context
+
+Titles pair naturally with badges, chips, and other inline components.
+
+```tsx
+<Col>
+  <Row>
+    <Title>Release Notes</Title>
+    <Badge sm success>New</Badge>
+  </Row>
+  <Row>
+    <Title>Deprecated API</Title>
+    <Badge sm danger>Removed</Badge>
+  </Row>
+</Col>
+```
+
+## Title in context
+
+Titles work well with other typography components in cards and sections.
+
+```tsx
+<Card>
+  <Title lg primary fontBold>Product Features</Title>
+  <Text secondary>Everything you need to build modern applications.</Text>
+  <Title sm>Performance</Title>
+  <Text>Optimized for speed and efficiency.</Text>
+  <Title sm>Accessibility</Title>
+  <Text>Built with ARIA best practices.</Text>
+</Card>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`*
+- **Font Family**: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`*
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`*, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Inherit Color**: `inheritColor`, `noInheritColor`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Letter Spacing**: `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`*, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`

@@ -1,0 +1,502 @@
+---
+componentKey: modal
+importPath: 'import { Modal } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/modal/Modal.tsx
+since: 0.9.0
+---
+
+Use Modal when the user has to finish or dismiss a task before returning to the page, such as a confirmation, a short form or a detail view. While it is open, the rest of the page gets `inert` and `aria-hidden`. A panel that leaves the page usable belongs in a [Popup](./popup.md), and a message that needs no response in an [Alert](./alert.md).
+
+## Basic usage
+
+A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. This one has no header, so `aria-label` gives the dialog its accessible name.
+
+Modal content defaults: `md`, `primary`, `outline`, `rounded`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Open Modal</Button>
+    <Modal open={open} onClose={() => setOpen(false)} aria-label="Confirm action">
+      <Stack>
+        <Text fontBold>Confirm Action</Text>
+        <Text>Are you sure?</Text>
+        <Row justifyEnd>
+          <Button onClick={() => setOpen(false)}>Cancel</Button>
+          <Button primary filled onClick={() => setOpen(false)}>Confirm</Button>
+        </Row>
+      </Stack>
+    </Modal>
+  </>
+);
+```
+
+## Compound Modal
+
+Use `ModalHeader`, `ModalBody`, `ModalFooter`, and `ModalCloseButton` for full control over layout. When a `ModalHeader`, `ModalBody`, or `ModalFooter` is a direct child, Modal renders the children as-is without auto-wrapping. Each sub-component carries its own layout defaults:
+
+- `ModalHeader`: `flex row`, `itemsCenter`, `justifyBetween`, `gap`, `padding`
+- `ModalBody`: `flex column`, `gap`, `padding`, `overflowAuto`
+- `ModalFooter`: `flex row`, `itemsCenter`, `justifyEnd`, `gap`, `padding`
+- `ModalCloseButton`: `sm`, `secondary`, `outline`, `transparent`, `noShadow`, `noInsetRing`
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Edit Profile</Button>
+    <Modal open={open} onClose={() => setOpen(false)}>
+      <ModalHeader>
+        <Title>Edit Profile</Title>
+        <ModalCloseButton />
+      </ModalHeader>
+      <ModalBody>
+        <Stack>
+          <Label>Name</Label>
+          <Input placeholder="Enter your name" />
+          <Label>Email</Label>
+          <Input placeholder="Enter your email" />
+        </Stack>
+      </ModalBody>
+      <ModalFooter>
+        <Button sm onClick={() => setOpen(false)}>Cancel</Button>
+        <Button sm primary filled onClick={() => setOpen(false)}>Save</Button>
+      </ModalFooter>
+    </Modal>
+  </>
+);
+```
+
+## Customizing the close button
+
+`ModalCloseButton` takes the props of [Button](./button.md) except `href`, `tag` and `loading`. A prop you pass wins over its defaults, so `<ModalCloseButton lg />` or `<ModalCloseButton danger />` changes the × button. With children it renders a labelled button with Button's own look, such as a Cancel button in the footer. This needs `@vaneui/ui` 1.5.0 or later.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Rename project</Button>
+    <Modal open={open} onClose={() => setOpen(false)}>
+      <ModalHeader>
+        <Title>Rename project</Title>
+        <ModalCloseButton lg />
+      </ModalHeader>
+      <ModalBody>
+        <Input placeholder="Project name" />
+      </ModalBody>
+      <ModalFooter>
+        <ModalCloseButton secondary>Cancel</ModalCloseButton>
+        <Button filled onClick={() => setOpen(false)}>Save</Button>
+      </ModalFooter>
+    </Modal>
+  </>
+);
+```
+
+A passed `onClick` runs before the modal closes, and `event.preventDefault()` in it keeps the modal open:
+
+```tsx
+<ModalCloseButton
+  onClick={(event) => {
+    if (hasUnsavedChanges) event.preventDefault();
+  }}
+/>
+```
+
+## Convenience props
+
+Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Open Confirmation</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      title="Quick Confirmation"
+      footer={
+        <Row justifyEnd>
+          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
+          <Button sm primary filled onClick={() => setOpen(false)}>Confirm</Button>
+        </Row>
+      }
+    >
+      <Text>Are you sure you want to proceed?</Text>
+    </Modal>
+  </>
+);
+```
+
+## Confirmation dialog
+
+A common pattern is a destructive action that requires explicit confirmation. Disable `closeOnOverlayClick` so users can't dismiss accidentally by clicking outside.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button danger filled onClick={() => setOpen(true)}>Delete Account</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      closeOnOverlayClick={false}
+      title="Delete account?"
+      footer={
+        <Row justifyEnd>
+          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
+          <Button sm danger filled onClick={() => setOpen(false)}>Delete</Button>
+        </Row>
+      }
+    >
+      <Text>This action is permanent and cannot be undone.</Text>
+    </Modal>
+  </>
+);
+```
+
+## Form Modal
+
+Modals can host forms. Focus trapping keeps `Tab` / `Shift+Tab` navigation inside the modal, and pressing `Escape` closes it (unless disabled). Use `initialFocus` to direct keyboard focus to a specific field on open.
+
+```tsx
+const [open, setOpen] = useState(false);
+const nameRef = useRef(null);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Edit Profile</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      initialFocus={nameRef}
+      title="Edit Profile"
+      footer={
+        <Row justifyEnd>
+          <Button sm onClick={() => setOpen(false)}>Cancel</Button>
+          <Button sm primary filled onClick={() => setOpen(false)}>Save</Button>
+        </Row>
+      }
+    >
+      <Stack>
+        <Label>Name</Label>
+        <Input ref={nameRef} placeholder="Enter your name" />
+        <Label>Email</Label>
+        <Input type="email" placeholder="you@example.com" />
+        <Label row><Checkbox />Send me email updates</Label>
+      </Stack>
+    </Modal>
+  </>
+);
+```
+
+## Shape, variant and appearance
+
+These apply to the modal panel, not the backdrop. Modal is `rounded`, `outline` and `primary` by default.
+
+```tsx
+const [shape, setShape] = useState('');
+const close = () => setShape('');
+
+return (
+  <>
+    <Row flexWrap>
+      <Button onClick={() => setShape('sharp')}>sharp</Button>
+      <Button onClick={() => setShape('pill')}>pill</Button>
+      <Button onClick={() => setShape('filled')}>filled secondary</Button>
+      <Button onClick={() => setShape('danger')}>danger border</Button>
+    </Row>
+    <Modal sharp aria-label="Sharp modal" open={shape === 'sharp'} onClose={close}>
+      <ModalBody><Text>Sharp corners</Text></ModalBody>
+    </Modal>
+    <Modal pill aria-label="Pill modal" open={shape === 'pill'} onClose={close}>
+      <ModalBody><Text>Pill corners</Text></ModalBody>
+    </Modal>
+    <Modal
+      filled
+      secondary
+      aria-label="Filled secondary modal"
+      open={shape === 'filled'}
+      onClose={close}
+    >
+      <ModalBody><Text>Filled secondary panel</Text></ModalBody>
+    </Modal>
+    <Modal
+      danger
+      border
+      aria-label="Danger border modal"
+      open={shape === 'danger'}
+      onClose={close}
+    >
+      <ModalBody><Text>Danger border</Text></ModalBody>
+    </Modal>
+  </>
+);
+```
+
+## Sizes
+
+Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it.
+
+```tsx
+const [size, setSize] = useState('');
+const close = () => setSize('');
+const body = (
+  <ModalBody>
+    <Text>Width, padding, gap and border-radius all scale together.</Text>
+  </ModalBody>
+);
+
+return (
+  <>
+    <Row flexWrap>
+      <Button xs onClick={() => setSize('xs')}>xs</Button>
+      <Button sm onClick={() => setSize('sm')}>sm</Button>
+      <Button onClick={() => setSize('md')}>md</Button>
+      <Button lg onClick={() => setSize('lg')}>lg</Button>
+      <Button xl onClick={() => setSize('xl')}>xl</Button>
+    </Row>
+    <Modal xs open={size === 'xs'} onClose={close}>
+      <ModalHeader><Title>Extra small</Title><ModalCloseButton/></ModalHeader>
+      {body}
+    </Modal>
+    <Modal sm open={size === 'sm'} onClose={close}>
+      <ModalHeader><Title>Small</Title><ModalCloseButton/></ModalHeader>
+      {body}
+    </Modal>
+    <Modal open={size === 'md'} onClose={close}>
+      <ModalHeader><Title>Medium, the default</Title><ModalCloseButton/></ModalHeader>
+      {body}
+    </Modal>
+    <Modal lg open={size === 'lg'} onClose={close}>
+      <ModalHeader><Title>Large</Title><ModalCloseButton/></ModalHeader>
+      {body}
+    </Modal>
+    <Modal xl open={size === 'xl'} onClose={close}>
+      <ModalHeader><Title>Extra large</Title><ModalCloseButton/></ModalHeader>
+      {body}
+    </Modal>
+  </>
+);
+```
+
+## Appearances
+
+Apply appearance and variant props to style the content surface (border, text, background).
+
+```tsx
+const [openPrimary, setOpenPrimary] = useState(false);
+const [openDanger, setOpenDanger] = useState(false);
+
+return (
+  <>
+    <Row>
+      <Button primary filled onClick={() => setOpenPrimary(true)}>Primary modal</Button>
+      <Button danger filled onClick={() => setOpenDanger(true)}>Danger modal</Button>
+    </Row>
+    <Modal
+      open={openPrimary}
+      onClose={() => setOpenPrimary(false)}
+      aria-label="Primary appearance"
+      primary
+      filled
+    >
+      Primary modal
+    </Modal>
+    <Modal
+      open={openDanger}
+      onClose={() => setOpenDanger(false)}
+      aria-label="Danger appearance"
+      danger
+      filled
+    >
+      Danger modal
+    </Modal>
+  </>
+);
+```
+
+## Blur overlay
+
+Pass `overlayProps={{ backdropBlur: true }}` to add a backdrop-filter blur behind the modal.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Open Modal</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      aria-label="Blur overlay example"
+      overlayProps={{ backdropBlur: true }}
+    >
+      <Text>Blurred background</Text>
+    </Modal>
+  </>
+);
+```
+
+## Non-dismissible Modal
+
+Disable `closeOnOverlayClick` and `closeOnEscape` to force the user to take an explicit action (typically a button in the footer) before the modal can close.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Open Modal</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      aria-label="Action required"
+      closeOnOverlayClick={false}
+      closeOnEscape={false}
+    >
+      <Text>Must click a button to close</Text>
+      <Button onClick={() => setOpen(false)}>Close</Button>
+    </Modal>
+  </>
+);
+```
+
+## Full-screen Modal
+
+Set `fullScreen` to make the modal fill the entire viewport. Full-screen modals have no border-radius (`sharp` is applied automatically) and use a transparent overlay, useful for immersive experiences or mobile-optimized views.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button onClick={() => setOpen(true)}>Open Full Screen</Button>
+    <Modal open={open} onClose={() => setOpen(false)} fullScreen>
+      <ModalHeader>
+        <Title>Full Screen View</Title>
+        <ModalCloseButton />
+      </ModalHeader>
+      <ModalBody>
+        <Text>Content fills the entire viewport.</Text>
+      </ModalBody>
+    </Modal>
+  </>
+);
+```
+
+## Accessibility and advanced props
+
+Modal ships accessibility features enabled by default. The dialog renders with `role="dialog"` and `aria-modal="true"`, and is automatically wired with `aria-labelledby` (when `ModalHeader` is used) and `aria-describedby` (when `ModalBody` is used).
+
+A dialog needs an accessible name. A `ModalHeader` with title content provides it, and so does the `title` prop on a Modal without sub-components. A compound Modal does not render `title`, so put the title in its `ModalHeader`. A Modal with no visible title, like the bare examples on this page, takes `aria-label` or `aria-labelledby`. A development build logs a console warning when a Modal opens with none of these.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `scrollLock` | `true` | Lock body scroll when modal is open |
+| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
+| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
+| `returnFocus` | `true` | Return focus to the trigger element on close |
+| `initialFocus` |   | Ref to the element that should receive focus on open |
+| `portal` | `true` | Render via portal into `document.body` |
+| `keepMounted` | `false` | Keep DOM node mounted when closed |
+| `noAnimation` | `false` | Disable enter/exit transitions |
+| `transitionDuration` | `200` | Animation duration in ms |
+
+```tsx
+{/* Custom focus target */}
+<Modal open={open} onClose={onClose} aria-label="Search" initialFocus={inputRef}>
+  <Input ref={inputRef} placeholder="Auto-focused" />
+</Modal>
+
+{/* Keep mounted for animation or state preservation */}
+<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
+  <Text>Stays in DOM when closed</Text>
+</Modal>
+```
+
+## Content outside the dialog that stays usable
+
+An open Modal makes everything else under `<body>` inert. VaneUI's own overlays stay usable: a `Popup`, `Menu`, `Tooltip` or `Overlay` opened while the dialog is open, and a second `Modal` on top. An element VaneUI did not render, such as a toast region or a container another library portals to `<body>`, becomes inert with the rest of the page. Three things keep it usable:
+
+- `data-vane-overlay` on a child of `<body>` spares that element.
+- The ref from `useOverlayRegistration()` registers an element as an overlay while it is mounted, and the Modal spares the child of `<body>` that holds it.
+- `inertBackground={false}` turns the inert pass off for one Modal.
+
+```tsx
+import { createPortal } from 'react-dom';
+import { useOverlayRegistration } from '@vaneui/ui';
+
+function Toasts({ message }: { message: string }) {
+  const overlayRef = useOverlayRegistration();
+  return createPortal(
+    <div ref={overlayRef} role="status">{message}</div>,
+    document.body,
+  );
+}
+```
+
+All three need `@vaneui/ui` 1.6.0 or later.
+
+## Customizing
+
+Set app-wide Modal defaults with `ThemeProvider`'s `themeDefaults`:
+
+```tsx
+const [open, setOpen] = useState(false);
+
+return (
+  <ThemeProvider themeDefaults={{
+    modal: { content: { lg: true, border: true } },
+  }}>
+    <Button onClick={() => setOpen(true)}>Open Modal</Button>
+    <Modal open={open} onClose={() => setOpen(false)} aria-label="Themed modal">
+      Content
+    </Modal>
+  </ThemeProvider>
+);
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`*
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`*, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`*, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`*, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

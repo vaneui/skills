@@ -1,0 +1,319 @@
+---
+componentKey: card
+importPath: 'import { Card } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/card/Card.tsx
+since: 0.9.0
+---
+
+Use a Card for one self-contained unit of content, such as a product, a profile or a group of settings, that should read as its own panel. A set of cards usually goes in a [Grid](./grid.md), so each card gets the same column width. When the content needs padding and spacing but no border, use [Stack](./stack.md); for a full-width band with its own background, use [Section](./section.md).
+
+## Basic usage
+
+A card container with default styling. `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, `flex`, and `column` are all defaults: no need to specify them.
+
+```tsx
+<Card>
+  <Title>Welcome to VaneUI</Title>
+  <Text>Compose interfaces with ready-to-use components.</Text>
+</Card>
+```
+
+## Sizes
+
+Cards come in different sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size also scales padding, gap, and border-radius.
+
+```tsx
+<Row flexWrap itemsStart>
+  <Card xs>
+    <Title xs>Extra Small</Title>
+    <Text xs>Tight content</Text>
+  </Card>
+  <Card sm>
+    <Title sm>Small Card</Title>
+    <Text sm>Compact content</Text>
+  </Card>
+  <Card>
+    <Title>Medium Card</Title>
+    <Text>Default size</Text>
+  </Card>
+  <Card lg>
+    <Title lg>Large Card</Title>
+    <Text lg>More spacious</Text>
+  </Card>
+  <Card xl>
+    <Title xl>Extra Large</Title>
+    <Text xl>Maximum room</Text>
+  </Card>
+</Row>
+```
+
+## Appearances
+
+Cards support color appearances: `primary` (default), `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`.
+
+```tsx
+<Row flexWrap>
+  <Card>
+    <Title>Primary</Title>
+    <Text>Default</Text>
+  </Card>
+  <Card accent>
+    <Title>Accent</Title>
+    <Text>Highlight</Text>
+  </Card>
+  <Card secondary>
+    <Title>Secondary</Title>
+    <Text>Subtle styling</Text>
+  </Card>
+  <Card tertiary>
+    <Title>Tertiary</Title>
+    <Text>Quiet emphasis</Text>
+  </Card>
+  <Card success>
+    <Title>Success</Title>
+    <Text>Positive status</Text>
+  </Card>
+  <Card danger>
+    <Title>Danger</Title>
+    <Text>Error or alert</Text>
+  </Card>
+  <Card warning>
+    <Title>Warning</Title>
+    <Text>Caution</Text>
+  </Card>
+  <Card info>
+    <Title>Info</Title>
+    <Text>Informational</Text>
+  </Card>
+</Row>
+```
+
+## Variants
+
+`outline` is the default. Use `filled` for solid backgrounds. Add `shadow` for elevation.
+
+```tsx
+<Row flexWrap>
+  <Card>
+    <Title>Outline</Title>
+    <Text>Default: border only</Text>
+  </Card>
+  <Card filled>
+    <Title filled>Filled</Title>
+    <Text filled>Solid background</Text>
+  </Card>
+  <Card shadow>
+    <Title>Shadow</Title>
+    <Text>Elevated appearance</Text>
+  </Card>
+</Row>
+```
+
+## Strong border for a selected card
+
+`strongBorder` paints the border in the appearance's strong color, the one its focus ring uses, instead of the soft border tint. Use it to mark a selected option or a highlighted plan in a set of cards. A `filled` Card, whose border is otherwise transparent, shows the strong border too.
+
+```tsx
+<Grid2>
+  <Card>
+    <Title>Starter</Title>
+    <Text secondary>Default border</Text>
+  </Card>
+  <Card strongBorder>
+    <Title>Team</Title>
+    <Text secondary>strongBorder</Text>
+  </Card>
+  <Card accent strongBorder>
+    <Title>Business</Title>
+    <Text secondary>accent strongBorder</Text>
+  </Card>
+  <Card info filled strongBorder>
+    <Title filled>Enterprise</Title>
+    <Text filled>info filled strongBorder</Text>
+  </Card>
+</Grid2>
+```
+
+`strongBorder` changes the color only, so it shows wherever the component already draws a border. The same prop works on `Row`, `Col`, `Stack`, `Grid2` to `Grid6`, `Container` and `Section`, which draw no border until you add `border` or a side prop such as `borderB`. It needs `@vaneui/ui` 1.4.5 or later.
+
+## Shadow sizes
+
+`shadow` follows the card's size, so an `lg` Card casts a larger shadow than an `sm` one. `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg` and `shadowXl` fix the shadow size whatever the card's size. Card uses the deeper layout shadow ramp; UI components such as Button take the same props on their compact ramp.
+
+```tsx
+<Row flexWrap>
+  <Card sm shadowXs><Text sm>shadowXs</Text></Card>
+  <Card sm shadowSm><Text sm>shadowSm</Text></Card>
+  <Card sm shadowMd><Text sm>shadowMd</Text></Card>
+  <Card sm shadowLg><Text sm>shadowLg</Text></Card>
+  <Card sm shadowXl><Text sm>shadowXl</Text></Card>
+</Row>
+```
+
+The shadow props share one category with `shadow` and `noShadow`, so set one of them at a time. The fixed sizes need `@vaneui/ui` 1.4.5 or later.
+
+## Shapes
+
+`rounded` is the default. Use `pill` for fully rounded corners or `sharp` for none.
+
+```tsx
+<Row flexWrap>
+  <Card>
+    <Title>Rounded</Title>
+    <Text>Default style</Text>
+  </Card>
+  <Card pill>
+    <Title>Pill</Title>
+    <Text>Fully rounded</Text>
+  </Card>
+  <Card sharp>
+    <Title>Sharp</Title>
+    <Text>No radius</Text>
+  </Card>
+</Row>
+```
+
+## Card with sub-components
+
+Use `CardHeader`, `CardBody`, and `CardFooter` to give a card explicit structural regions. When any sub-component is present the parent Card switches to compound mode and the sub-components own padding.
+
+```tsx
+<Card>
+  <CardHeader>
+    <Title>Settings</Title>
+    <Badge success filled>Active</Badge>
+  </CardHeader>
+  <CardBody>
+    <Text>Configure your preferences below. The body grows to fill available space.</Text>
+  </CardBody>
+  <CardFooter>
+    <Button secondary>Cancel</Button>
+    <Button filled>Save</Button>
+  </CardFooter>
+</Card>
+```
+
+A part counts when it renders as the Card's direct child: written in the Card's JSX, inside a fragment, behind `memo()`, returned by your own component or rendered from a Server Component. A part nested inside another element does not count, and the Card keeps its own padding. An explicit `padding`, `paddingX` or `paddingY` on the Card keeps its inset next to the parts. Before `@vaneui/ui` 1.6.0, only a part written directly in the Card's JSX switched the Card to compound mode.
+
+## Responsive layout
+
+Use `row` for horizontal layout and `mobileStack` or `tabletStack` to switch to column on smaller screens.
+
+```tsx
+<Card row tabletStack>
+  <Col>
+    <Title>Product Image</Title>
+    <Text secondary>Visual content area</Text>
+  </Col>
+  <Col>
+    <Title>Product Details</Title>
+    <Text>This layout switches to column on tablets and below. Resize to see the effect.</Text>
+  </Col>
+</Card>
+```
+
+## Nested cards
+
+Cards can be nested. Pair a `secondary` or `tertiary` inner card with the default `primary` outer card to create clear visual hierarchy.
+
+```tsx
+<Card>
+  <Title>Account</Title>
+  <Text>Manage the resources tied to your workspace.</Text>
+  <Card secondary>
+    <Title sm>Storage</Title>
+    <Text sm>4.2GB of 10GB used</Text>
+  </Card>
+  <Card secondary>
+    <Title sm>Members</Title>
+    <Text sm>3 active collaborators</Text>
+  </Card>
+</Card>
+```
+
+## As Link
+
+Add `href` to make the card a clickable link. The card automatically renders as an `<a>` tag when `href` is provided, ensuring valid HTML. When `href` is set, the card gains a keyboard focus-visible outline in its appearance's focus color and tints on hover. Opt out of the outline with `noFocusVisible`.
+
+The whole card becomes one link, so don't put a `Button`, `Link` or field inside it: one click would trigger both, and the link's accessible name would swallow the card's text (a development build warns). For a card with its own actions, render the card without `href`, put a `Link` in its title, and keep the `Button` beside it.
+
+```tsx
+<Row flexWrap>
+  <Card href="#as-link" filled>
+    <Title filled>Services</Title>
+    <Text filled>Click to navigate</Text>
+  </Card>
+  <Card href="#as-link" secondary filled>
+    <Title secondary filled>Pricing</Title>
+    <Text secondary filled>View our plans</Text>
+  </Card>
+  <Card href="https://github.com" target="_blank" rel="noopener noreferrer">
+    <Title>External Link</Title>
+    <Text>Opens in new tab</Text>
+  </Card>
+</Row>
+```
+
+## Next.js Link integration
+
+Use the `tag` prop to render the card as a Next.js `Link` for client-side navigation.
+
+```tsx
+import Link from 'next/link';
+import { Card, Title, Text } from '@vaneui/ui';
+
+<Card href="/docs" tag={Link}>
+  <Title>Documentation</Title>
+  <Text>Browse component guides and API reference.</Text>
+</Card>
+```
+
+## Customizing
+
+Set app-wide Card defaults with `ThemeProvider`'s `themeDefaults`:
+
+```tsx
+<ThemeProvider themeDefaults={{
+  card: { main: { shadow: true } },
+}}>
+  <Card>Content</Card>
+</ThemeProvider>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Strong Border**: `strongBorder`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`*, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`, `noFocusVisible`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

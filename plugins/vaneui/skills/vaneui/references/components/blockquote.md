@@ -1,0 +1,174 @@
+---
+componentKey: blockquote
+importPath: 'import { Blockquote } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/typography/blockquote/Blockquote.tsx
+since: 0.9.0
+---
+
+Blockquote is for pull quotes, testimonials and excerpts from another source. A status message that follows a user action, such as an error or a saved confirmation, belongs in an [Alert](./alert.md) instead, and a highlighted phrase inside a sentence in a [Mark](./mark.md).
+
+## Basic usage
+
+Blockquote displays quoted content, shown here with an attribution line. The element renders as `<blockquote>` and inherits color from its surroundings.
+
+```tsx
+<Blockquote>
+  <Text italic>The only way to do great work is to love what you do.</Text>
+  <Text sm secondary> - Steve Jobs</Text>
+</Blockquote>
+```
+
+## Sizes
+
+Blockquote supports five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`.
+
+```tsx
+<Col>
+  <Blockquote xs primary>Size xs: The best way to predict the future is to create it.</Blockquote>
+  <Blockquote sm primary>Size sm: The best way to predict the future is to create it.</Blockquote>
+  <Blockquote primary>Size md: The best way to predict the future is to create it.</Blockquote>
+  <Blockquote lg primary>Size lg: The best way to predict the future is to create it.</Blockquote>
+  <Blockquote xl primary>Size xl: The best way to predict the future is to create it.</Blockquote>
+</Col>
+```
+
+## Appearances
+
+Apply appearance props to color the blockquote. The default is `inheritAppearance`, which picks up the parent color.
+
+```tsx
+<Col>
+  <Blockquote primary>Primary appearance blockquote.</Blockquote>
+  <Blockquote accent>Accent appearance blockquote.</Blockquote>
+  <Blockquote secondary>Secondary appearance blockquote.</Blockquote>
+  <Blockquote success>Success appearance blockquote.</Blockquote>
+  <Blockquote danger>Danger appearance blockquote.</Blockquote>
+  <Blockquote warning>Warning appearance blockquote.</Blockquote>
+  <Blockquote info>Info appearance blockquote.</Blockquote>
+</Col>
+```
+
+## Variants
+
+Blockquote is `outline` by default: an accent border in the appearance's colour, and no background of its own. `filled` paints no surface either. It switches the quote to the "on this fill" colour and drops the accent border, for a quote sitting on a filled surface of the same appearance.
+
+```tsx
+<Col>
+  <Blockquote info>outline info, on the page surface</Blockquote>
+  <Blockquote danger>outline danger, on the page surface</Blockquote>
+  <Card info filled>
+    <Blockquote info filled>filled info, on a matching filled Card</Blockquote>
+  </Card>
+</Col>
+```
+
+To put a surface behind a quote, nest it in a filled `Card` rather than reaching for `filled` on the Blockquote itself.
+
+## Italic
+
+Italic is not a default. Opt in with the `italic` prop for traditional quotation styling.
+
+```tsx
+<Col>
+  <Blockquote primary>Upright (default), no italic styling.</Blockquote>
+  <Blockquote primary italic>Italic, traditional quotation styling.</Blockquote>
+</Col>
+```
+
+## Source attribution
+
+Pass `cite` to set the native `<blockquote cite>` attribute and render a visible source line below the quote. `Blockquote` has a single visual style, the reading-direction-start accent border (the `outline` default); it does not paint a background, so wrap it in a `Card` or `Section` to place a quote on a colored surface.
+
+```tsx
+<Col>
+  <Blockquote primary cite="Ada Lovelace">
+    That brain of mine is something more than merely mortal, as time will show.
+  </Blockquote>
+  <Blockquote info cite="Alan Turing">
+    We can only see a short distance ahead, but we can see plenty there that needs to be done.
+  </Blockquote>
+</Col>
+```
+
+## Inside a Card
+
+Blockquote inherits the parent appearance, so it blends into themed containers.
+
+```tsx
+<Row flexWrap>
+  <Card primary>
+    <Blockquote>Inherits primary from the card.</Blockquote>
+  </Card>
+  <Card success>
+    <Blockquote>Inherits success from the card.</Blockquote>
+  </Card>
+  <Card danger>
+    <Blockquote>Inherits danger from the card.</Blockquote>
+  </Card>
+</Row>
+```
+
+## With rich content
+
+Blockquotes can contain multiple paragraphs and nested components.
+
+```tsx
+<Blockquote primary>
+  <Text fontBold>Steve Jobs</Text>
+  <Text>Innovation distinguishes between a leader and a follower. Stay hungry, stay foolish.</Text>
+</Blockquote>
+```
+
+## Testimonial pattern
+
+Use blockquotes with attribution for testimonials and customer quotes.
+
+```tsx
+<Col>
+  <Card info>
+    <Blockquote>
+      <Text italic>VaneUI cut our migration time in half. The boolean props API is concise and the theming covers our cases.</Text>
+      <Text sm fontBold> - Sarah Chen, Lead Engineer</Text>
+    </Blockquote>
+  </Card>
+  <Card success>
+    <Blockquote>
+      <Text italic>We shipped our new dashboard in half the time thanks to VaneUI components.</Text>
+      <Text sm fontBold> - Alex Rivera, Product Manager</Text>
+    </Blockquote>
+  </Card>
+</Col>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`*
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Inherit Color**: `inheritColor`, `noInheritColor`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Letter Spacing**: `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`*
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`*, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`

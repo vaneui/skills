@@ -1,0 +1,247 @@
+---
+componentKey: select
+importPath: 'import { Select } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/select/Select.tsx
+since: 1.1.0
+---
+
+Use Select to pick a value such as a country or a currency from a long list, with the options passed as `<option>` and `<optgroup>` children. A handful of options that should all stay visible reads better as a [Radio](./radio.md) group, and commands belong in a [Menu](./menu.md). Inside a [Field](./field.md) set to `readOnly`, Select stays read-only even though a native select has no such attribute: opening and keyboard changes are blocked, while Tab still moves focus.
+
+## Basic usage
+
+Select renders a real `<select>`, so keyboard support, screen-reader semantics, form submission and constraint validation all come from the platform rather than from re-implemented JavaScript.
+
+```tsx
+<Select>
+  <option>Cyprus</option>
+  <option>Estonia</option>
+  <option>Portugal</option>
+</Select>
+```
+
+The native arrow is replaced with a themed chevron that scales with the size prop. The field reserves room for it, so a long option never runs underneath. The selected value stays on one line, and at the same size a Select is as tall as an `Input` or a `Button`. In a `Row`, `noShrink` keeps the Select at its natural width.
+
+## The dropdown list
+
+Historically a native `<select>` hands its option list to the operating system, which draws a flat, square, unpadded menu that no page CSS can reach. Only the option's text and background colour land, because the options get no layout box at all.
+
+On engines that support `appearance: base-select` the list becomes real DOM instead, and VaneUI styles it to match a `Menu`: themed surface, border, radius, shadow, padded rows, a hover state, and a checkmark on the selected option. Everywhere else the OS picker still appears, with `option` and `optgroup` carrying the field's surface and text colours so the list at least stays on your palette in both light and dark mode.
+
+The list opens below the field and flips above it only when it genuinely does not fit. Browsers default to whichever side has more room, which sends the list upward for any field past the middle of the window even when there is space below it.
+
+Options are children of the field, so they inherit its colours: the list follows the appearance and variant you set rather than staying pinned to the light surface. A disabled option, typically a placeholder, fades toward the list's own background instead of a fixed grey, so it stays readable on a filled list too.
+
+Nothing is required to opt in, and nothing breaks on engines without it: the enhancement sits behind an `@supports` rule and the control is the same `<select>` either way.
+
+## Sizes
+
+Selects come in five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. The chevron and the room reserved for it scale with the field.
+
+```tsx
+<Col>
+  <Select xs defaultValue="sm">
+    <option value="xs">Extra small</option>
+    <option value="sm">Small</option>
+    <option value="md">Medium</option>
+    <option value="lg">Large</option>
+  </Select>
+  <Select sm defaultValue="sm">
+    <option value="xs">Extra small</option>
+    <option value="sm">Small</option>
+    <option value="md">Medium</option>
+    <option value="lg">Large</option>
+  </Select>
+  <Select defaultValue="sm">
+    <option value="xs">Extra small</option>
+    <option value="sm">Small</option>
+    <option value="md">Medium</option>
+    <option value="lg">Large</option>
+  </Select>
+  <Select lg defaultValue="sm">
+    <option value="xs">Extra small</option>
+    <option value="sm">Small</option>
+    <option value="md">Medium</option>
+    <option value="lg">Large</option>
+  </Select>
+  <Select xl defaultValue="sm">
+    <option value="xs">Extra small</option>
+    <option value="sm">Small</option>
+    <option value="md">Medium</option>
+    <option value="lg">Large</option>
+  </Select>
+</Col>
+```
+
+## States
+
+`invalid` adds a danger border and ring, turns the chevron danger, and emits `aria-invalid`. Pair it with `Field` to attach the message.
+
+```tsx
+<Col>
+  <Select defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+  <Select invalid placeholder="Select a currency">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+  <Select disabled defaultValue="eur">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+</Col>
+```
+
+## Appearances
+
+Selects are `primary` by default and take the same appearance props as `Input`.
+
+```tsx
+<Row flexWrap>
+  <Select className="w-40" defaultValue="eur">
+    <option value="eur">Primary</option>
+    <option value="usd">US dollar</option>
+  </Select>
+  <Select success className="w-40" defaultValue="eur">
+    <option value="eur">Success</option>
+    <option value="usd">US dollar</option>
+  </Select>
+  <Select warning className="w-40" defaultValue="eur">
+    <option value="eur">Warning</option>
+    <option value="usd">US dollar</option>
+  </Select>
+  <Select danger className="w-40" defaultValue="eur">
+    <option value="eur">Danger</option>
+    <option value="usd">US dollar</option>
+  </Select>
+</Row>
+```
+
+## Variants
+
+`outline` is the default. The dropdown list takes its colours from the field, so a `filled` Select opens a filled list rather than a light one on a dark control. `ghost` drops the field's own surface but keeps the list opaque, since a see-through popup would render the options unreadable.
+
+```tsx
+<Row flexWrap>
+  <Select className="w-40" defaultValue="eur">
+    <option value="eur">Outline</option>
+    <option value="usd">US dollar</option>
+  </Select>
+  <Select filled className="w-40" defaultValue="eur">
+    <option value="eur">Filled</option>
+    <option value="usd">US dollar</option>
+  </Select>
+  <Select ghost className="w-40" defaultValue="eur">
+    <option value="eur">Ghost</option>
+    <option value="usd">US dollar</option>
+  </Select>
+</Row>
+```
+
+## Shapes
+
+`rounded` is the default, and the shape carries through to the dropdown: a `sharp` Select opens a sharp list rather than a rounded one on a square field.
+
+`pill` is the exception. It reshapes the field only, because a pill radius is effectively infinite and a tall list box given that radius swallows its own first and last rows.
+
+```tsx
+<Row flexWrap>
+  <Select rounded className="w-40" defaultValue="eur">
+    <option value="eur">Rounded</option>
+    <option value="usd">US dollar</option>
+  </Select>
+  <Select pill className="w-40" defaultValue="eur">
+    <option value="eur">Pill</option>
+    <option value="usd">US dollar</option>
+  </Select>
+  <Select sharp className="w-40" defaultValue="eur">
+    <option value="eur">Sharp</option>
+    <option value="usd">US dollar</option>
+  </Select>
+</Row>
+```
+
+## Placeholder
+
+`placeholder` adds a muted first option that prompts for a choice. It is disabled and hidden from the list, so it can't be picked again, and an uncontrolled Select starts on it; with `required`, the empty value fails validation. `multiple` ignores it, and `<Field select placeholder="...">` passes it through. The prop needs `@vaneui/ui` 1.5.0 or later.
+
+```tsx
+<Col>
+  <Select placeholder="Choose a currency">
+    <option value="eur">Euro</option>
+    <option value="usd">US dollar</option>
+    <option value="gbp">Pound sterling</option>
+  </Select>
+  <Field select required placeholder="Choose a region" label="Region" description="Required.">
+    <option>Cyprus</option>
+    <option>Estonia</option>
+    <option>Portugal</option>
+  </Field>
+</Col>
+```
+
+## Groups and placeholders
+
+An `optgroup` labels a run of related options, and the placeholder stays above the groups.
+
+```tsx
+<Field label="Region" description="Sets your default currency.">
+  <Select placeholder="Choose a region">
+    <optgroup label="Europe">
+      <option>Cyprus</option>
+      <option>Estonia</option>
+    </optgroup>
+    <optgroup label="Americas">
+      <option>Canada</option>
+    </optgroup>
+  </Select>
+</Field>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`*, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Read Only**: `readOnly`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Validity**: `invalid`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`*, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Gap**: `gap`, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`*, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

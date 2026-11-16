@@ -1,0 +1,15 @@
+{
+  "name": "vaneui",
+  "description": "Agent skills and the docs MCP server for VaneUI, the React component library",
+  "owner": {
+    "name": "VaneUI",
+    "url": "https://vaneui.com"
+  },
+  "plugins": [
+    {
+      "name": "vaneui",
+      "source": "./plugins/vaneui",
+      "description": "Writes React UI with VaneUI components and connects the VaneUI docs MCP server"
+    }
+  ]
+}

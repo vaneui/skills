@@ -1,0 +1,363 @@
+---
+componentKey: popup
+importPath: 'import { Popup } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/popup/Popup.tsx
+since: 0.9.0
+---
+
+Popup holds content that floats beside the element that opened it, and Menu and Tooltip are built on it. It renders a `<div>` with `role="dialog"` unless `role` says otherwise. For a short hover hint, use a [Tooltip](./tooltip.md); for a dialog that blocks the page, use a [Modal](./modal.md). Its surface defaults are `md`, `flex column`, `padding`, `gap`, `rounded`, `border`, `shadow`, `primary`, `outline`, `wFit` and `placeBottom`.
+
+> **Browser support:** Popup uses the CSS Anchor Positioning API (Chrome/Edge 129+, for the `span-*` alignment it relies on). Other browsers fall back to a JS positioning path that recomputes on scroll/resize.
+
+## Basic usage
+
+A controlled floating element anchored to a button. Closes on outside click or `Escape`. Pass an `anchorRef` pointing at the trigger element.
+
+```tsx
+const [open, setOpen] = useState(false);
+const anchorRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Toggle</Button>
+    <Popup open={open} onClose={() => setOpen(false)} anchorRef={anchorRef}>
+      <Text>Popup content</Text>
+    </Popup>
+  </>
+);
+```
+
+## Uncontrolled with `defaultOpen`
+
+Skip `open`/`onClose` and let Popup manage its own state. Use `onOpenChange` to react to opens/closes without owning the state.
+
+```tsx
+const anchorRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button ref={anchorRef}>Trigger</Button>
+    <Popup defaultOpen anchorRef={anchorRef} onOpenChange={(o) => console.log(o)}>
+      <Text>Uncontrolled popup</Text>
+    </Popup>
+  </>
+);
+```
+
+## PopupTrigger (click)
+
+`PopupTrigger` is a convenience wrapper that manages open/close state and ref wiring automatically. No `useState` or `useRef` needed: wrap the trigger element and provide popup content via the `popup` prop. Default trigger mode is `"click"`.
+
+```tsx
+<PopupTrigger popup={<Text sm>Click-triggered popup</Text>}>
+  <Button>Click Me</Button>
+</PopupTrigger>
+```
+
+## PopupTrigger (hover)
+
+Set `triggerOnHover` to show on mouse enter and hide on mouse leave. `openDelay` (default `0`) delays appearance; `closeDelay` (default `150`) delays dismissal so the user can move the cursor over the popup. Keyboard focus also opens it for accessibility.
+
+```tsx
+<PopupTrigger
+  triggerOnHover
+  openDelay={200}
+  popup={<Text sm>Tooltip text</Text>}
+>
+  <Button>Hover Me</Button>
+</PopupTrigger>
+```
+
+## PopupTrigger (focus)
+
+Set `triggerOnFocus` to show on focus and hide on blur. Useful for search autocomplete, input hints, and dropdown suggestions.
+
+```tsx
+<PopupTrigger
+  triggerOnFocus
+  popup={<Text sm>Search suggestions...</Text>}
+>
+  <Input placeholder="Search..." />
+</PopupTrigger>
+```
+
+## All 12 placements
+
+Placement is set via boolean props: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`. Exactly one wins (first-truthy per category). Default is `placeBottom`.
+
+```tsx
+const ref = useRef<HTMLButtonElement>(null);
+const [open, setOpen] = useState(false);
+
+return (
+  <>
+    <Button ref={ref} onClick={() => setOpen(!open)}>Anchor</Button>
+
+    {/* Above the anchor, aligned to the anchor's left edge */}
+    <Popup placeTopStart open={open} onClose={() => setOpen(false)} anchorRef={ref}>
+      <Text>Top Start</Text>
+    </Popup>
+
+    {/* Centered to the right of the anchor */}
+    <Popup placeRight open={open} onClose={() => setOpen(false)} anchorRef={ref}>
+      <Text>Right</Text>
+    </Popup>
+
+    {/* Below the anchor, aligned to the anchor's right edge */}
+    <Popup placeBottomEnd open={open} onClose={() => setOpen(false)} anchorRef={ref}>
+      <Text>Bottom End</Text>
+    </Popup>
+  </>
+);
+```
+
+When the requested placement would overflow the viewport, Popup falls back through `flip-block → flip-inline → shift → clamp` and exposes the resolved placement via the `data-placement` attribute.
+
+## Size, shape, variant and appearance
+
+Popup is `md`, `rounded`, `outline` and `primary` by default. Size drives the frame's padding, gap and radius together.
+
+```tsx
+const xsRef = useRef<HTMLButtonElement>(null);
+const xlRef = useRef<HTMLButtonElement>(null);
+const sharpRef = useRef<HTMLButtonElement>(null);
+const filledRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <Row flexWrap>
+    <Button ref={xsRef}>xs</Button>
+    <Popup xs defaultOpen anchorRef={xsRef}><Text xs>Extra small frame</Text></Popup>
+
+    <Button ref={xlRef}>xl</Button>
+    <Popup xl defaultOpen anchorRef={xlRef}><Text>Extra large frame</Text></Popup>
+
+    <Button ref={sharpRef}>sharp</Button>
+    <Popup sharp defaultOpen anchorRef={sharpRef}><Text>Sharp corners</Text></Popup>
+
+    <Button ref={filledRef}>filled info</Button>
+    <Popup filled info defaultOpen anchorRef={filledRef}><Text>Filled info surface</Text></Popup>
+  </Row>
+);
+```
+
+## Match anchor width
+
+`matchWidth` makes the popup track the anchor's width, useful for select-like dropdowns. It sets the popup width to the anchor's width, overriding the default `wFit`.
+
+```tsx
+const [open, setOpen] = useState(false);
+const anchorRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)} wFull>Select option</Button>
+    <Popup matchWidth open={open} onClose={() => setOpen(false)} anchorRef={anchorRef}>
+      <Text>Same width as the anchor</Text>
+    </Popup>
+  </>
+);
+```
+
+## Rich content
+
+Children render directly inside the Popup surface. Use layout primitives (`Col`, `Row`, `Stack`) to compose multi-element content. Avoid nesting another `Card` inside; Popup already provides the bordered, padded, shadowed surface.
+
+```tsx
+const [open, setOpen] = useState(false);
+const anchorRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Account</Button>
+    <Popup open={open} onClose={() => setOpen(false)} anchorRef={anchorRef}>
+      <Text fontBold>User Menu</Text>
+      <Divider />
+      <Button>Profile</Button>
+      <Button danger>Sign Out</Button>
+    </Popup>
+  </>
+);
+```
+
+## Tooltip pattern
+
+Pair `triggerOnHover` with `arrow` for a classic tooltip. The arrow auto-rotates to match the resolved placement.
+
+```tsx
+<PopupTrigger
+  triggerOnHover
+  openDelay={300}
+  popupProps={{ placeTop: true, arrow: true, role: "tooltip", sm: true }}
+  popup={<Text sm>Save your changes to the server</Text>}
+>
+  <Button>Save</Button>
+</PopupTrigger>
+```
+
+## Dropdown via Popup
+
+Popup is a low-level primitive. For action menus with keyboard navigation, focus management, and item semantics, prefer the dedicated [`Menu`](./menu.md) component. It wraps Popup and adds `MenuItem`/`MenuLabel` with full arrow-key navigation. Reach for raw `Popup` only when you need a non-menu surface (filter panels, custom autocompletes, info cards).
+
+```tsx
+<PopupTrigger popup={
+  <>
+    <Button transparent justifyStart>Edit</Button>
+    <Button transparent justifyStart>Duplicate</Button>
+    <Divider />
+    <Button transparent justifyStart danger>Delete</Button>
+  </>
+}>
+  <Button>Actions</Button>
+</PopupTrigger>
+```
+
+## Arrow indicator
+
+Set `arrow` to render a pointer that visually links the popup to its anchor. The arrow is positioned automatically based on the resolved placement. With an arrow, `offset` is measured from the arrow tip, so the tip sits `offset` pixels from the anchor and never overlaps it (`@vaneui/ui` 1.5.0 or later).
+
+```tsx
+const [open, setOpen] = useState(false);
+const anchorRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Toggle Arrow Popup</Button>
+    <Popup arrow open={open} onClose={() => setOpen(false)} anchorRef={anchorRef}>
+      <Text sm>Arrow points at the anchor.</Text>
+    </Popup>
+  </>
+);
+```
+
+## Click-outside behavior
+
+By default, clicking anywhere outside the popup or anchor closes it. Set `closeOnClickOutside={false}` to require an explicit dismiss (e.g., a close button inside the popup). `closeOnEscape={false}` similarly disables the keyboard dismiss.
+
+```tsx
+const [open, setOpen] = useState(false);
+const anchorRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button ref={anchorRef} onClick={() => setOpen(true)}>Open Sticky Popup</Button>
+    <Popup
+      open={open}
+      onClose={() => setOpen(false)}
+      anchorRef={anchorRef}
+      closeOnClickOutside={false}
+      closeOnEscape={false}
+    >
+      <Text>Stays open until dismissed.</Text>
+      <Button sm onClick={() => setOpen(false)}>Close</Button>
+    </Popup>
+  </>
+);
+```
+
+## Disabled trigger
+
+Set `disabled` on `Popup` (or `PopupTrigger`) to suppress opening regardless of `open` state. Useful for conditional UI where the trigger remains rendered but inactive.
+
+```tsx
+<PopupTrigger disabled popup={<Text>Hidden</Text>}>
+  <Button disabled>Cannot open</Button>
+</PopupTrigger>
+```
+
+## Advanced props
+
+`Popup` supports additional configuration props:
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `offset` | `4` | Distance from anchor in pixels; with `arrow`, measured from the arrow tip |
+| `style` |   | Merged with the positioning styles, which win on a conflict (before 1.5.0 it replaced them) |
+| `closeOnEscape` | `true` | Close on `Escape` key press |
+| `closeOnClickOutside` | `true` | Close when clicking outside the popup or anchor |
+| `portal` | `true` | Render via portal into `document.body` |
+| `keepMounted` | `false` | Keep DOM node mounted when closed |
+| `noAnimation` | `false` | Disable enter/exit transitions |
+| `transitionDuration` | `200` | Animation duration in ms |
+| `disabled` | `false` | Prevent popup from opening |
+| `hideWhenDetached` | `false` | Hide when anchor scrolls out of view (uses `IntersectionObserver`) |
+| `role` | `"dialog"` | ARIA role (set `"tooltip"` for tooltip patterns) |
+| `arrow` | `false` | Render arrow pointer |
+| `onEnterComplete` |   | Called when the enter transition finishes |
+| `onExitComplete` |   | Called when the exit transition finishes |
+
+`PopupTrigger` additionally accepts:
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `triggerOnClick` | `true` (when no other trigger set) | Toggle on click |
+| `triggerOnHover` | `false` | Open on mouse enter / focus |
+| `triggerOnFocus` | `false` | Open on focus only |
+| `openDelay` | `0` | ms before opening on hover |
+| `closeDelay` | `150` | ms before closing on hover-out |
+| `popupProps` |   | Props forwarded to the internal `Popup` |
+| `popupId` | auto | Override generated id for `aria-controls` |
+
+```tsx
+const [open, setOpen] = useState(false);
+const anchorRef = useRef<HTMLButtonElement>(null);
+
+return (
+  <>
+    <Button ref={anchorRef} onClick={() => setOpen(!open)}>Custom Config</Button>
+    <Popup
+      open={open}
+      onClose={() => setOpen(false)}
+      anchorRef={anchorRef}
+      offset={8}
+      noAnimation
+      closeOnEscape={false}
+    >
+      <Text>Custom config</Text>
+    </Popup>
+  </>
+);
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Placement**: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`*, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Align Self**: `alignSelfAuto`, `alignSelfStart`, `alignSelfEnd`, `alignSelfCenter`, `alignSelfStretch`, `alignSelfBaseline`
+- **Border**: `border`*, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Clamp Height**: `clampHeight`
+- **Constrain Width**: `constrainWidth`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Justify Self**: `justifySelfAuto`, `justifySelfStart`, `justifySelfEnd`, `justifySelfCenter`, `justifySelfStretch`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
+- **Position**: `relative`, `absolute`, `fixed`*, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`*, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`, `noTransition`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

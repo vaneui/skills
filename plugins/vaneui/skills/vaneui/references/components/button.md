@@ -1,0 +1,241 @@
+---
+componentKey: button
+importPath: 'import { Button } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/button/Button.tsx
+since: 0.9.0
+---
+
+Use Button for actions, [Link](./link.md) for an in-prose hyperlink, and [NavLink](./navlink.md) for a sidebar or navigation item. An action shown only as an icon goes in an [IconButton](./icon-button.md). Button renders a native `<button>`, or an `<a>` when `href` is set. It sets no `type`, so a Button inside a `<form>` submits the form: pass `type="button"` on every button that does anything else, as the [Forms](../guides/forms.md) guide shows. A `disabled` or `loading` Button with an `href` drops the `href` but stays focusable, marked with `aria-disabled`.
+
+## Basic usage
+
+Button triggers an action when the user clicks it; each `appearance` prop maps to a semantic color from the active theme.
+
+```tsx
+<Row flexWrap>
+  <Button primary>primary</Button>
+  <Button accent>accent</Button>
+  <Button secondary>secondary</Button>
+  <Button tertiary>tertiary</Button>
+  <Button success>success</Button>
+  <Button danger>danger</Button>
+  <Button warning>warning</Button>
+  <Button info>info</Button>
+  <Button inheritAppearance>inheritAppearance</Button>
+</Row>
+```
+
+## Sizes
+
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables.
+
+```tsx
+<Row flexWrap>
+  <Button xs>xs</Button>
+  <Button sm>sm</Button>
+  <Button md>md</Button>
+  <Button lg>lg</Button>
+  <Button xl>xl</Button>
+</Row>
+```
+
+## Variants
+
+Buttons can be styled as `filled`, `outline` (default), or `ghost`.
+
+```tsx
+<Col>
+  <Row flexWrap>
+    <Button filled primary>primary</Button>
+    <Button filled accent>accent</Button>
+    <Button filled secondary>secondary</Button>
+  </Row>
+  <Row flexWrap>
+    <Button primary>primary</Button>
+    <Button accent>accent</Button>
+    <Button secondary>secondary</Button>
+  </Row>
+  <Row flexWrap>
+    <Button ghost primary>primary</Button>
+    <Button ghost accent>accent</Button>
+    <Button ghost secondary>secondary</Button>
+  </Row>
+</Col>
+```
+
+## Shapes
+
+Button supports three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+
+```tsx
+<Row flexWrap>
+  <Button pill>Subscribe</Button>
+  <Button sharp>Subscribe</Button>
+  <Button rounded>Subscribe</Button>
+</Row>
+```
+
+## With icon
+
+Drop an icon directly inside the button. `gap` is on by default, so spacing is automatic.
+
+```tsx
+<Row flexWrap>
+  <Button><Download/> Download</Button>
+  <Button success filled><Check/> Saved</Button>
+  <Button danger><Trash2/> Delete</Button>
+  <Button secondary>Next <ArrowRight/></Button>
+</Row>
+```
+
+## Sizes with icon
+
+The same size matrix paired with an inline icon.
+
+```tsx
+<Row flexWrap>
+  <Button xs><Star/> Extra Small</Button>
+  <Button sm><Star/> Small</Button>
+  <Button md><Star/> Medium</Button>
+  <Button lg><Star/> Large</Button>
+  <Button xl><Star/> Extra Large</Button>
+</Row>
+```
+
+## Font weights
+
+Buttons default to `fontSemibold`. Use any of the standard weight props to override.
+
+```tsx
+<Row flexWrap>
+  <Button fontThin>Submit</Button>
+  <Button fontExtralight>Submit</Button>
+  <Button fontLight>Submit</Button>
+  <Button fontNormal>Submit</Button>
+  <Button fontMedium>Submit</Button>
+  <Button fontSemibold>Submit</Button>
+  <Button fontBold>Submit</Button>
+  <Button fontExtrabold>Submit</Button>
+  <Button fontBlack>Submit</Button>
+</Row>
+```
+
+## As Link and disabled
+
+Pass `href` to render the button as an `<a>` for navigation. Use `disabled` to prevent interaction.
+
+```tsx
+<Row flexWrap>
+  <Button href="#">Link Button</Button>
+  <Button success filled href="#">Success Link</Button>
+  <Button disabled>Disabled</Button>
+  <Button danger filled disabled>Disabled Danger</Button>
+</Row>
+```
+
+## Loading state
+
+Set `loading` to swap the label for a spinner and auto-disable the button. The width is kept, so the layout does not jump when the state flips.
+
+```tsx
+<Row flexWrap itemsCenter>
+  <Button loading>Saving</Button>
+  <Button loading filled danger>Deleting</Button>
+  <Button loading lg>Large</Button>
+</Row>
+```
+
+The ring is the `Spinner` component, so there is one spinner in the library and restyling `theme.spinner` restyles both. The button forwards its own size, and the ring inherits the button's text colour: a filled button gets a light ring, an outline button a dark one.
+
+It is decorative here rather than a live region. The button already carries `aria-busy`, so the Spinner's `role="status"` is suppressed and the accessible name stays the button's own.
+
+```tsx
+const [loading, setLoading] = useState(false);
+
+return (
+  <Button loading={loading} onClick={() => setLoading(true)}>
+    Submit
+  </Button>
+);
+```
+
+## Next.js Link integration
+
+Use the `tag` prop to render the button as a Next.js `Link` for client-side navigation.
+
+```tsx
+import Link from 'next/link';
+import { Button } from '@vaneui/ui';
+
+<Button href="/docs" tag={Link}>Documentation</Button>
+```
+
+## Customizing
+
+Set app-wide Button defaults with `ThemeProvider`'s `themeDefaults`:
+
+```tsx
+<ThemeProvider themeDefaults={{
+  button: { main: { primary: true, lg: true, filled: true } },
+}}>
+  <Button>Submit</Button>
+</ThemeProvider>
+```
+
+Add prop-conditional classes with `extraClasses`, applied whenever the matching boolean prop is active. For compound themes like Button, nest the prop-class map under the sub-theme name (`main` for Button's primary surface):
+
+```tsx
+<ThemeProvider extraClasses={{
+  button: {
+    main: {
+      primary: 'shadow-lg hover:shadow-xl transition-shadow',
+      danger: 'animate-pulse',
+    },
+  },
+}}>
+  <Button primary>Glowing Primary</Button>
+</ThemeProvider>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`*, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Text Align**: `textLeft`, `textCenter`*, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Cursor**: `cursorPointer`*, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`*, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`*, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`*, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`*, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

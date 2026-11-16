@@ -1,0 +1,267 @@
+---
+componentKey: navLink
+importPath: 'import { NavLink } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/navLink/NavLink.tsx
+since: 0.9.0
+---
+
+NavLink is one entry in a sidebar or a tab bar and points at one destination. For a link inside a sentence, use [Link](./link.md); for a list of actions that opens from a trigger, use [Menu](./menu.md). In its `<button>` form (no `href`), NavLink defaults to `type="button"`, so a click inside a `<form>` does not submit the form.
+
+## Basic usage
+
+NavLink renders as an `<a>` when `href` is provided. Defaults to `sm` size, `primary` appearance, `outline` variant, `wFull` and `textLeft` layout, ideal for stacking inside a sidebar `Col`.
+
+```tsx
+<Col className="w-64">
+  <NavLink href="#">Home</NavLink>
+  <NavLink href="#">Dashboard</NavLink>
+  <NavLink href="#">Settings</NavLink>
+</Col>
+```
+
+## Sizes
+
+NavLink supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables.
+
+```tsx
+<Col className="w-72">
+  <NavLink xs href="#"><Home size={12} /> XS NavLink</NavLink>
+  <NavLink href="#"><Home size={14} /> SM NavLink</NavLink>
+  <NavLink md href="#"><Home size={16} /> MD NavLink</NavLink>
+  <NavLink lg href="#"><Home size={18} /> LG NavLink</NavLink>
+  <NavLink xl href="#"><Home size={20} /> XL NavLink</NavLink>
+</Col>
+```
+
+## Active state
+
+Use the `active` prop to indicate the current page. Active NavLinks get a `data-active` attribute for styling; the `href` (anchor) form also gets `aria-current="page"` (the no-href button form omits it).
+
+```tsx
+<Col className="w-64">
+  <NavLink href="#">Home</NavLink>
+  <NavLink href="#" active>Dashboard</NavLink>
+  <NavLink href="#">Settings</NavLink>
+  <NavLink href="#">Profile</NavLink>
+</Col>
+```
+
+## With icon
+
+Drop an icon directly inside the NavLink. `gap` is on by default, so spacing is automatic. React elements rendered before any text become the leading icon; text is auto-wrapped in a label span with truncation; elements after text become trailing accessories.
+
+```tsx
+<Col className="w-64">
+  <NavLink href="#"><Home size={16} /> Home</NavLink>
+  <NavLink href="#" active><FileText size={16} /> Documents</NavLink>
+  <NavLink href="#"><Users size={16} /> Team</NavLink>
+  <NavLink href="#"><Settings size={16} /> Settings</NavLink>
+</Col>
+```
+
+## Appearances and variants
+
+NavLinks default to `primary outline`. Use `filled` for solid backgrounds. Active state works with all appearances.
+
+```tsx
+<Row flexWrap>
+  <Col className="w-48">
+    <Text sm fontSemibold secondary>Outline (default)</Text>
+    <NavLink href="#" active>Primary</NavLink>
+    <NavLink href="#" success active>Success</NavLink>
+    <NavLink href="#" danger active>Danger</NavLink>
+    <NavLink href="#" secondary active>Secondary</NavLink>
+  </Col>
+  <Col className="w-48">
+    <Text sm fontSemibold secondary>Filled</Text>
+    <NavLink href="#" filled active>Primary</NavLink>
+    <NavLink href="#" success filled active>Success</NavLink>
+    <NavLink href="#" danger filled active>Danger</NavLink>
+    <NavLink href="#" secondary filled active>Secondary</NavLink>
+  </Col>
+</Row>
+```
+
+## Shapes
+
+NavLink is `rounded` by default. `sharp` fits a full-bleed sidebar where the item runs to the panel edge; `pill` suits a horizontal nav.
+
+```tsx
+<Col className="w-72">
+  <NavLink href="#">Rounded, the default</NavLink>
+  <NavLink sharp href="#">Sharp</NavLink>
+  <NavLink pill href="#">Pill</NavLink>
+</Col>
+```
+
+## Disabled state
+
+Use `disabled` to prevent interaction. When `disabled` is combined with `href`, the `href` is dropped and it renders as a non-navigable anchor (`role="link"`, `aria-disabled="true"`) that stays focusable but cannot be followed.
+
+```tsx
+<Col className="w-64">
+  <NavLink href="#"><Home size={16} /> Active Link</NavLink>
+  <NavLink href="#" disabled><Lock size={16} /> Disabled Link</NavLink>
+  <NavLink href="#" active><Settings size={16} /> Current Page</NavLink>
+  <NavLink href="#" disabled><Users size={16} /> Restricted</NavLink>
+</Col>
+```
+
+## As Button (no href)
+
+Without `href`, NavLink renders as a `<button>`, useful for menu items that trigger actions instead of navigating.
+
+```tsx
+<Col className="w-64">
+  <NavLink onClick={() => alert('Profile')}><User size={16} /> Profile</NavLink>
+  <NavLink onClick={() => alert('Sign out')}><LogOut size={16} /> Sign out</NavLink>
+</Col>
+```
+
+## Sidebar navigation
+
+A real-world sidebar pattern with icons, active state, dividers, and trailing badges. The active item is semibold on a tinted background, the label takes the free space so a trailing `Badge` sits at the row's end, and icons take the NavLink's size.
+
+```tsx
+<Card className="w-64" noGap>
+  <Text sm fontSemibold secondary>Navigation</Text>
+  <Divider />
+  <NavLink href="#"><Home /> Home</NavLink>
+  <NavLink href="#" active><FileText /> Documents</NavLink>
+  <NavLink href="#"><Mail /> Messages <Badge xs info>3</Badge></NavLink>
+  <NavLink href="#"><Bell /> Notifications <Badge xs danger>12</Badge></NavLink>
+  <NavLink href="#"><Star /> Favorites</NavLink>
+  <Divider />
+  <NavLink href="#"><Users /> Team</NavLink>
+  <NavLink href="#"><Settings /> Settings</NavLink>
+</Card>
+```
+
+## Horizontal navigation
+
+NavLink is `wFull` so sidebar items fill the column. In a horizontal nav or a tab bar, add `wFit` so each item keeps its own width.
+
+```tsx
+<Row>
+  <NavLink href="#" active wFit>Description</NavLink>
+  <NavLink href="#" wFit>Reviews</NavLink>
+  <NavLink href="#" wFit>Shipping</NavLink>
+</Row>
+```
+
+## Indicator lines with indicatorStart and indicatorBottom
+
+To mark the current item with a line as well as a tint, add `indicatorStart` or `indicatorBottom`. `indicatorStart` draws a 1px rail on the start edge of every link, and on the `active` link it turns into a 2px mark in the accent color. Stacked links join their rails into one line down the sidebar.
+
+```tsx
+<Col noGap className="w-56">
+  <NavLink href="#" indicatorStart ghost sharp secondary>Installation</NavLink>
+  <NavLink href="#" indicatorStart ghost sharp active>Core concepts</NavLink>
+  <NavLink href="#" indicatorStart ghost sharp secondary>Theming</NavLink>
+</Col>
+```
+
+`indicatorBottom` draws an accent bar under the active link, or under a link with `aria-selected="true"` such as a `role="tab"` tab, for a tab bar. Put the tabs in a [Row](./row.md) with `noGap` and `borderB`, so the bar sits on the row's bottom border.
+
+```tsx
+<Row noGap borderB>
+  <NavLink href="#" indicatorBottom ghost sharp active wFit>Docs</NavLink>
+  <NavLink href="#" indicatorBottom ghost sharp secondary wFit>Playground</NavLink>
+  <NavLink href="#" indicatorBottom ghost sharp secondary wFit>Changelog</NavLink>
+</Row>
+```
+
+Both indicators are inset shadows, so the text does not move when the active item changes. Inside a `dir="rtl"` container, the start rail moves to the right edge. The examples pair the indicators with `ghost` and `sharp`, so the lines meet square corners, and with `secondary` on the inactive links. The indicator props need `@vaneui/ui` 1.4.5 or later, and the `aria-selected` bar on `indicatorBottom` needs 1.5.0.
+
+## Selected options in a listbox
+
+A NavLink with `aria-selected="true"` takes the hover fill, so the highlighted option in a listbox, such as a search result picked with the arrow keys, stays visible while the pointer is elsewhere. Give the container `role="listbox"` and each NavLink `role="option"`. With `indicatorStart`, the selected option also gets the accent mark.
+
+```tsx
+<Col noGap role="listbox" aria-label="Search results" className="w-56">
+  <NavLink role="option" aria-selected="true" indicatorStart ghost sharp>Button</NavLink>
+  <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Badge</NavLink>
+  <NavLink role="option" aria-selected="false" indicatorStart ghost sharp secondary>Card</NavLink>
+</Col>
+```
+
+In a search box built as a combobox, keyboard focus stays in the input, and `aria-activedescendant` on the input names the selected option's `id`. `MenuItem` takes the same fill for `aria-selected="true"`, but its default `role="menuitem"` has no selected state, so use NavLink for options.
+
+## Keyboard focus
+
+NavLink renders a keyboard focus-visible outline by default so keyboard users can see where they are. Opt out with `noFocusVisible`.
+
+## Next.js Link integration
+
+Use the `tag` prop to render NavLink as a Next.js `Link` for client-side navigation.
+
+```tsx
+import Link from 'next/link';
+import { NavLink } from '@vaneui/ui';
+
+<NavLink href="/docs" tag={Link} active={pathname === '/docs'}>
+  Documentation
+</NavLink>
+```
+
+## Customizing
+
+Set app-wide NavLink defaults with `ThemeProvider`'s `themeDefaults`. Style the active state by targeting the emitted `data-active` attribute in your own CSS: `extraClasses` keys apply only to category props, so an `active` key there has no effect.
+
+```tsx
+<ThemeProvider themeDefaults={{ navLink: { root: { md: true } } }}>
+  <NavLink href="/docs" active>Docs</NavLink>
+</ThemeProvider>
+```
+
+```css
+.vane-nav-link[data-active] {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Indicator**: `indicatorStart`, `indicatorBottom`
+- **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Text Align**: `textLeft`*, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Cursor**: `cursorPointer`*, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Gap**: `gap`*, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`*
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Transparent**: `transparent`
+- **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
+- **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`

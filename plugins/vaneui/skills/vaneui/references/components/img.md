@@ -1,0 +1,211 @@
+---
+componentKey: img
+importPath: 'import { Img } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/img/Img.tsx
+since: 0.9.0
+---
+
+Img is for photos, screenshots, avatars and other content images. It renders a native `<img>` element and takes no children, so an image that needs a title or caption next to it goes in a [Card](./card.md) or a [Col](./col.md) together with its text. For an icon, use [Icon](./icon.md), which wraps an inline SVG in a `<span>` rather than loading an image file.
+
+```tsx
+const placeholderSrc = "https://placehold.co/300x200/e2e8f0/64748b?text=Image";
+const portraitSrc = "https://placehold.co/200x300/cbd5e1/475569?text=Portrait";
+const avatarSrc = "https://placehold.co/120x120/c7d2fe/4338ca?text=Avatar";
+```
+
+## Basic usage
+
+Render an image with the `Img` component.
+
+```tsx
+<Img src={placeholderSrc} alt="Sample landscape photo" />
+```
+
+## Alt text
+
+Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative images so assistive technology can skip them.
+
+```tsx
+<Row flexWrap>
+  <Img src={placeholderSrc} alt="Team standing in front of the office building" />
+  <Img src={placeholderSrc} alt="" />
+</Row>
+```
+
+## Shapes
+
+Control border radius with `rounded` (default), `pill` (great for avatars), and `sharp`.
+
+```tsx
+<Row flexWrap>
+  <Col itemsCenter>
+    <Img src={placeholderSrc} alt="Rounded image" />
+    <Text sm secondary>rounded (default)</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img pill src={avatarSrc} alt="Avatar" />
+    <Text sm secondary>pill</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img sharp src={placeholderSrc} alt="Sharp image" />
+    <Text sm secondary>sharp</Text>
+  </Col>
+</Row>
+```
+
+## Border and shadow
+
+Add `border` and `shadow` props for visual emphasis.
+
+```tsx
+<Row flexWrap>
+  <Col itemsCenter>
+    <Img border src={placeholderSrc} alt="Bordered image" />
+    <Text sm secondary>border</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img shadow src={placeholderSrc} alt="Image with shadow" />
+    <Text sm secondary>shadow</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img border shadow src={placeholderSrc} alt="Bordered image with shadow" />
+    <Text sm secondary>border + shadow</Text>
+  </Col>
+</Row>
+```
+
+## Appearances and variants
+
+Img paints no surface of its own, so an appearance only shows through the border it draws. `filled` gives it a background, which is visible behind a transparent PNG or while the image is still loading.
+
+```tsx
+<Row flexWrap itemsCenter>
+  <Img border success src="https://placehold.co/80x60/png" alt="Success border" />
+  <Img border danger src="https://placehold.co/80x60/png" alt="Danger border" />
+  <Img filled secondary className="w-20 h-15" alt="" />
+</Row>
+```
+
+## Sizes
+
+Images support five sizes: `xs`, `sm`, `md` (default), `lg`, `xl`. Size controls border-radius scaling.
+
+```tsx
+<Row flexWrap itemsEnd>
+  <Col itemsCenter>
+    <Img xs src={placeholderSrc} alt="xs image" />
+    <Text sm secondary>xs</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img sm src={placeholderSrc} alt="sm image" />
+    <Text sm secondary>sm</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img src={placeholderSrc} alt="md image" />
+    <Text sm secondary>md (default)</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img lg src={placeholderSrc} alt="lg image" />
+    <Text sm secondary>lg</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img xl src={placeholderSrc} alt="xl image" />
+    <Text sm secondary>xl</Text>
+  </Col>
+</Row>
+```
+
+## Object fit
+
+Control how an image fills a sized container with `objectCover` (default), `objectContain`, and `objectFill`. The examples below constrain the image to a fixed box so the difference is visible.
+
+```tsx
+<Row flexWrap>
+  <Col itemsCenter>
+    <Img src={portraitSrc} alt="Cover crops to fill the box" className="w-[200px] h-[150px]" />
+    <Text sm secondary>objectCover (default)</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img objectContain src={portraitSrc} alt="Contain fits inside the box" className="w-[200px] h-[150px]" />
+    <Text sm secondary>objectContain</Text>
+  </Col>
+  <Col itemsCenter>
+    <Img objectFill src={portraitSrc} alt="Fill stretches to the box" className="w-[200px] h-[150px]" />
+    <Text sm secondary>objectFill</Text>
+  </Col>
+</Row>
+```
+
+## Inside a Card
+
+`Img` composes naturally inside `Card` for media tiles. Use `wFull` so the image spans the card width.
+
+```tsx
+<Row flexWrap>
+  <Card noPadding overflowHidden className="w-[240px]">
+    <Img sharp wFull src={placeholderSrc} alt="Sunset over the harbor" className="h-[140px]" />
+    <Stack>
+      <Title sm>Harbor Sunset</Title>
+      <Text sm secondary>Captured last weekend on a walk along the pier.</Text>
+    </Stack>
+  </Card>
+  <Card noPadding overflowHidden className="w-[240px]">
+    <Img sharp wFull src={placeholderSrc} alt="Forest trail at dawn" className="h-[140px]" />
+    <Stack>
+      <Title sm>Forest Trail</Title>
+      <Text sm secondary>Early morning hike through the pine forest.</Text>
+    </Stack>
+  </Card>
+</Row>
+```
+
+## Keeping its size in a row with noShrink
+
+In a flex [Row](./row.md), an image is a flex item that can give up width when the row runs out of room. `noShrink` sets `flex-shrink: 0`, so a logo or an avatar keeps its size and the text beside it gives way instead. Here the row also takes `whitespaceNowrap` and `overflowHidden`, so the label stays on one line and clips at the row's edge. `noShrink` on Img needs `@vaneui/ui` 1.4.5 or later.
+
+```tsx
+<Row whitespaceNowrap overflowHidden className="max-w-80">
+  <Img noShrink pill src={avatarSrc} alt="" width={32} height={32}/>
+  <Text sm>A long label that stays on one line and clips at the edge of its row</Text>
+</Row>
+```
+
+## Native HTML attributes
+
+`Img` forwards all standard `<img>` attributes including `loading`, `decoding`, `srcSet`, `sizes`, `referrerPolicy`, and `crossOrigin`. Use `loading="lazy"` for below-the-fold images.
+
+```tsx
+<Img
+  src={placeholderSrc}
+  alt="Lazy-loaded image"
+  loading="lazy"
+  decoding="async"
+/>
+```
+
+## All props
+
+Boolean props by category. `*` marks a default; pass at most one value per category.
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Focus Visible**: `focusVisible`, `noFocusVisible`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Object Fit**: `objectCover`*, `objectContain`, `objectFill`, `objectNone`, `objectScaleDown`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
