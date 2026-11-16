@@ -8,6 +8,7 @@ Agent skills for people who build with VaneUI (`@vaneui/ui`), installed with `np
 - `.claude-plugin/marketplace.json`: the marketplace, with one plugin whose `source` is `./plugins/vaneui`.
 - `plugins/vaneui/.claude-plugin/plugin.json`: the plugin. It has no `version` on purpose, so installed plugins follow the latest commit (the references change daily).
 - `plugins/vaneui/.mcp.json`: the plugin also starts the `@vaneui/mcp` docs server.
+- `.github/assets/`: the README banner (light and dark) and the social preview image, which GitHub only takes as an upload in the repository settings.
 
 ## Commands
 
