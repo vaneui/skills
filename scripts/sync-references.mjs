@@ -9,7 +9,9 @@
 // - guides go to guides/;
 // - component-usage.md and prop-to-tailwind-mapping.md stay at the top level;
 // - site links (/docs/...) point at the matching reference file, or at vaneui.com;
-// - `tsx demo` / `tsx hide` / `tsx setup` fences become plain `tsx`.
+// - `tsx demo` / `tsx hide` / `tsx setup` fences become plain `tsx`;
+// - the vaneui-review checker gets its data file: each component's defaults, and the
+//   Tailwind classes that have a prop (scripts/vaneui-data.json in that skill).
 //
 // Usage: node scripts/sync-references.mjs <path to vaneui/mcp resources>
 
@@ -28,7 +30,9 @@ if (!source) {
   console.error("Usage: node scripts/sync-references.mjs <path to vaneui/mcp resources>");
   process.exit(2);
 }
-const outDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../plugins/vaneui/skills/vaneui/references");
+const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const outDir = path.join(repo, "plugins/vaneui/skills/vaneui/references");
+const checkerData = path.join(repo, "plugins/vaneui/skills/vaneui-review/scripts/vaneui-data.json");
 
 const props = JSON.parse(fs.readFileSync(path.join(source, "component-props.json"), "utf8"));
 const files = fs.readdirSync(source).filter((f) => f.endsWith(".md") && !SKIP_FILES.has(f)).sort();
@@ -104,3 +108,32 @@ for (const file of files) {
   count++;
 }
 console.log(`Wrote ${count} files to ${path.relative(process.cwd(), outDir) || outDir}`);
+
+/** JSX names for a component-props.json key: `icon-button` is IconButton, `grid` is Grid2 to Grid6. */
+function jsxNames(key) {
+  if (key === "grid") return ["Grid2", "Grid3", "Grid4", "Grid5", "Grid6"];
+  if (key === "navlink") return ["NavLink"];
+  return [key.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("")];
+}
+// `| \`prop\` | \`class\` |` rows of the mapping table, for single-token classes only.
+const classes = {};
+const mapping = fs.readFileSync(path.join(source, "prop-to-tailwind-mapping.md"), "utf8");
+for (const m of mapping.matchAll(/^\| `(\w+)` \| `([^`]+)`/gm)) {
+  const [, prop, cls] = m;
+  if (/[\s()[\]]/.test(cls) || classes[cls]) continue;
+  classes[cls] = prop;
+}
+// Per component: its defaults, and which of the mapped props it takes (a class is only
+// reported when the component has the prop that replaces it).
+const mappedProps = new Set(Object.values(classes));
+const components = {};
+for (const [key, entries] of Object.entries(props).sort(([a], [b]) => a.localeCompare(b))) {
+  for (const name of jsxNames(key)) {
+    components[name] = {
+      defaults: entries.filter((p) => p.isDefault).map((p) => p.prop).sort(),
+      props: [...new Set(entries.map((p) => p.prop).filter((p) => mappedProps.has(p)))].sort(),
+    };
+  }
+}
+fs.writeFileSync(checkerData, `${JSON.stringify({ components, classes }, null, 1)}\n`);
+console.log(`Wrote ${Object.keys(components).length} components and ${Object.keys(classes).length} class mappings to ${path.relative(process.cwd(), checkerData)}`);

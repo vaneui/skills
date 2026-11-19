@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+// Runs the two checker scripts against the fixtures and compares the rules they report.
+//   node tests/run.mjs            both checkers
+//   node tests/run.mjs vaneui     only vaneui-check (needs typescript)
+//   node tests/run.mjs ui         only ui-check (needs playwright and Chromium)
+
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const only = process.argv[2];
+const fixture = (name) => path.join(repo, "tests/fixtures", name);
+const run = (script, args) => JSON.parse(execFileSync(process.execPath, [path.join(repo, script), ...args, "--json"], { cwd: repo, encoding: "utf8" }));
+let failed = 0;
+
+function expect(label, actualRules, expected) {
+  const actual = [...new Set(actualRules)].sort();
+  const want = [...expected].sort();
+  const ok = actual.length === want.length && actual.every((r, i) => r === want[i]);
+  console.log(`${ok ? "ok  " : "FAIL"} ${label}${ok ? "" : `\n     expected: ${want.join(", ") || "(none)"}\n     actual:   ${actual.join(", ") || "(none)"}`}`);
+  if (!ok) failed++;
+}
+
+if (!only || only === "vaneui") {
+  const script = "plugins/vaneui/skills/vaneui-review/scripts/vaneui-check.mjs";
+  expect("vaneui-check finds every rule in vaneui-bad.tsx", run(script, [fixture("vaneui-bad.tsx")]).map((f) => f.rule), [
+    "redundant-default", "double-padding", "class-has-prop", "field-no-control", "button-type", "no-name",
+    "stacked-row-shrinks", "clickable-card", "nested-interactive", "raw-layout",
+  ]);
+  expect("vaneui-check finds nothing in vaneui-good.tsx", run(script, [fixture("vaneui-good.tsx")]).map((f) => f.rule), []);
+
+  // The vaneui-layout recipes are copied as they are, so their code must pass the checker too.
+  const recipes = path.join(repo, "plugins/vaneui/skills/vaneui-layout/references/recipes");
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vaneui-recipes-"));
+  for (const file of fs.readdirSync(recipes).filter((f) => f.endsWith(".md"))) {
+    const code = /```tsx\n([\s\S]*?)```/.exec(fs.readFileSync(path.join(recipes, file), "utf8"));
+    if (code) fs.writeFileSync(path.join(tmp, file.replace(/\.md$/, ".tsx")), code[1]);
+  }
+  const found = run(script, [tmp]);
+  for (const f of found) console.log(`     ${path.basename(f.file)}:${f.line} ${f.rule} ${f.message}`);
+  expect("vaneui-check finds nothing in the vaneui-layout recipes", found.map((f) => f.rule), []);
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
+
+if (!only || only === "ui") {
+  const script = "plugins/web-ui/skills/ui-check/scripts/ui-check.mjs";
+  const out = (name) => path.join(repo, ".ui-check", name);
+  expect("ui-check finds every rule in ui-check-bad.html", run(script, [fixture("ui-check-bad.html"), "--out", out("bad")]).findings.map((f) => f.rule), [
+    "overflow", "clipped-text", "split-word", "no-label", "no-name", "tap-target", "contrast", "off-column", "uneven-edges", "focus-hidden", "console-error",
+  ]);
+  expect("ui-check finds nothing in ui-check-good.html", run(script, [fixture("ui-check-good.html"), "--out", out("good")]).findings.map((f) => f.rule), []);
+}
+
+if (failed) process.exit(1);
