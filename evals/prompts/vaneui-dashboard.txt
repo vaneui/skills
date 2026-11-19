@@ -1,0 +1,7 @@
+This React app uses @vaneui/ui for its UI. Write src/Dashboard.tsx exporting a Dashboard component:
+- a page title "Overview" with a period picker (last 7, 30 or 90 days)
+- four stat cards: revenue, active users, churn and open tickets, each with a change from last period
+- a "Revenue by month" chart drawn with simple bars, next to a "Top customers" list
+- a "Recent activity" table with customer, activity, date and status
+Also write src/main.css with whatever stylesheet setup the app needs (the app builds with Tailwind CSS v4).
+Only write those two files. Do not run any commands.

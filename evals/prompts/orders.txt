@@ -1,0 +1,1 @@
+Build the orders page for our shop's admin area. It's a React app with plain CSS, no component library. Put it in src/Orders.tsx (export Orders) with styles in src/orders.css. It needs a title with an Export CSV button, search plus status and date filters, the orders table (order number, customer, date, status, total) with some sample data, and pagination. Don't run any commands.
