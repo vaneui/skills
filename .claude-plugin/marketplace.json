@@ -1,15 +1,20 @@
 {
   "name": "vaneui",
-  "description": "Agent skills and the docs MCP server for VaneUI, the React component library",
+  "description": "Agent skills for building web UI, with or without VaneUI, and the VaneUI docs MCP server",
   "owner": {
     "name": "VaneUI",
     "url": "https://vaneui.com"
   },
   "plugins": [
     {
+      "name": "web-ui",
+      "source": "./plugins/web-ui",
+      "description": "Frontend development, responsive layout and a browser check of the rendered page, for any framework"
+    },
+    {
       "name": "vaneui",
       "source": "./plugins/vaneui",
-      "description": "Writes React UI with VaneUI components and connects the VaneUI docs MCP server"
+      "description": "Writes, lays out and reviews React UI with VaneUI components, and connects the VaneUI docs MCP server"
     }
   ]
 }

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Checks every skill in plugins/vaneui/skills/: the SKILL.md frontmatter, that SKILL.md stays short
+// Checks every skill in plugins/*/skills/: the SKILL.md frontmatter, that SKILL.md stays short
 // enough to load in full, that each `references/...` path SKILL.md names exists, and
-// that every relative Markdown link in the skill resolves to a file.
+// that every relative Markdown link in the skill resolves to a file inside the skill's folder.
 
 import fs from "node:fs";
 import path from "node:path";
 
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const skillsDir = path.join(repo, "plugins/vaneui/skills");
+const pluginsDir = path.join(repo, "plugins");
 const MAX_SKILL_LINES = 500;
 const errors = [];
 
@@ -17,8 +17,14 @@ function walk(dir) {
   );
 }
 
-for (const name of fs.readdirSync(skillsDir)) {
-  const dir = path.join(skillsDir, name);
+const skillDirs = fs.readdirSync(pluginsDir).flatMap((plugin) => {
+  const skills = path.join(pluginsDir, plugin, "skills");
+  return fs.existsSync(skills) ? fs.readdirSync(skills).map((name) => ({ name, dir: path.join(skills, name) })) : [];
+});
+const seenNames = new Set();
+for (const { name, dir } of skillDirs) {
+  if (seenNames.has(name)) errors.push(`${name}: two skills have this name`);
+  seenNames.add(name);
   const skillFile = path.join(dir, "SKILL.md");
   if (!fs.existsSync(skillFile)) {
     errors.push(`${name}: no SKILL.md`);
@@ -50,10 +56,11 @@ for (const name of fs.readdirSync(skillsDir)) {
 
   for (const file of walk(dir).filter((f) => f.endsWith(".md"))) {
     const body = fs.readFileSync(file, "utf8");
-    for (const m of body.matchAll(/\]\((\.{1,2}\/[^)#\s]+)(#[^)\s]*)?\)/g)) {
-      if (!fs.existsSync(path.resolve(path.dirname(file), m[1]))) {
-        errors.push(`${path.relative(repo, file)}: broken link ${m[1]}`);
-      }
+    // Relative links only. A skill is installed as one folder, so a link may not leave it.
+    for (const m of body.matchAll(/\]\((?![a-z]+:|#|\/)([^)#\s]+)(#[^)\s]*)?\)/g)) {
+      const target = path.resolve(path.dirname(file), m[1]);
+      if (!fs.existsSync(target)) errors.push(`${path.relative(repo, file)}: broken link ${m[1]}`);
+      else if (path.relative(dir, target).startsWith("..")) errors.push(`${path.relative(repo, file)}: ${m[1]} leaves the skill's folder`);
     }
   }
 }

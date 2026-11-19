@@ -1,7 +1,7 @@
 {
   "name": "vaneui",
   "displayName": "VaneUI",
-  "description": "Writes React UI with VaneUI (@vaneui/ui): the boolean-prop API, layout, forms, theming and dark mode, plus the VaneUI docs MCP server",
+  "description": "Writes React UI with VaneUI (@vaneui/ui): the boolean-prop API, page layouts that hold up on phones, forms, theming and dark mode, a code review with a checker, plus the VaneUI docs MCP server",
   "author": {
     "name": "VaneUI",
     "url": "https://vaneui.com"

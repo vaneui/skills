@@ -1,0 +1,12 @@
+{
+  "name": "web-ui",
+  "displayName": "Web UI",
+  "description": "Frontend development, responsive layout and a browser check of the rendered page at phone, tablet and desktop widths, for any framework or component library",
+  "author": {
+    "name": "VaneUI",
+    "url": "https://vaneui.com"
+  },
+  "repository": "https://github.com/vaneui/skills",
+  "license": "MIT AND Apache-2.0",
+  "keywords": ["frontend", "ui", "responsive", "layout", "accessibility", "design"]
+}

@@ -1,3 +1,4 @@
 node_modules/
 .mcp-source/
 .DS_Store
+.ui-check/

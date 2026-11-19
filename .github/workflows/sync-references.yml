@@ -1,6 +1,7 @@
 name: Sync the Skill References
 
-# Rebuilds plugins/vaneui/skills/vaneui/references/ from the docs corpus of the VaneUI MCP server
+# Rebuilds plugins/vaneui/skills/vaneui/references/ and the vaneui-review checker's data file
+# (component defaults and the class to prop map) from the docs corpus of the VaneUI MCP server
 # (vaneui/mcp, resources/ on main). That corpus follows the latest stable @vaneui/ui
 # release and the deployed docs, so the skill describes what `npm install @vaneui/ui`
 # gives. When the references changed and the checks pass, it commits them to main.

@@ -1,1 +1,1 @@
-{ "paths": ["./plugins/vaneui/skills"] }
+{ "paths": ["./plugins/web-ui/skills", "./plugins/vaneui/skills"] }

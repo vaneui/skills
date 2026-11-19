@@ -1,0 +1,6 @@
+This is a React app styled with plain CSS (no CSS framework, no component library). Write src/Orders.tsx exporting an Orders component, and src/orders.css with its styles (Orders.tsx imports it):
+- a page title "Orders" with an "Export CSV" button
+- a toolbar with a search field and two filters (status, date range)
+- a table of orders with columns order number, customer, date, status and total, with 8 rows of sample data and status shown as a colored label
+- pagination under the table
+Only write those two files. Do not run any commands.

@@ -1,6 +1,7 @@
 name: Test
 
-# Checks every skill, and that the skills CLI finds them, on every pull request and on main.
+# Checks every skill, that the skills CLI finds them, and that the two checker scripts
+# report what the fixtures expect, on every pull request and on main.
 on:
   pull_request:
   push:
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -34,3 +35,12 @@ jobs:
 
       - name: List the skills with the skills CLI
         run: npx -y skills@1 add . --list
+
+      # No package.json on purpose: the scripts load these from the project they check.
+      - name: Install the checkers' dependencies
+        run: |
+          npm install --no-save --no-package-lock typescript@5 playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Test the checker scripts
+        run: node tests/run.mjs

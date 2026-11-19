@@ -1,8 +1,10 @@
 # VaneUI plugin
 
-Teaches Claude Code to write React UI with [VaneUI](https://vaneui.com) (`@vaneui/ui`): the boolean-prop API, layout, forms, overlays, theming and dark mode.
+Teaches Claude Code to write React UI with [VaneUI](https://vaneui.com) (`@vaneui/ui`).
 
-- **Skill `vaneui`**: loads when a project depends on `@vaneui/ui` or `@vaneui/md`, or when you ask for UI built with VaneUI. One reference page per component lists every prop and default.
+- **Skill `vaneui`**: the boolean-prop API, layout, forms, overlays, theming and dark mode. Loads when a project depends on `@vaneui/ui` or `@vaneui/md`, or when you ask for UI built with VaneUI. One reference page per component lists every prop and default.
+- **Skill `vaneui-layout`**: whole screens built with VaneUI that hold up on phones, with eight complete recipes.
+- **Skill `vaneui-review`**: a checker that reports VaneUI mistakes with file and line, then a check of the rendered page. Needs `typescript` in the project.
 - **MCP server `vaneui`**: the [VaneUI docs server](https://github.com/vaneui/mcp) (`npx -y @vaneui/mcp`), for docs search and exact props.
 
 Install:
@@ -12,4 +14,6 @@ Install:
 /plugin install vaneui@vaneui
 ```
 
-Other agents can install the skill alone with `npx skills add vaneui/skills`.
+The `web-ui` plugin in the same marketplace adds the general skills: `/plugin install web-ui@vaneui`. `vaneui-review` uses its `ui-check` script for the rendered check when it is installed.
+
+Other agents can install the skills with `npx skills add vaneui/skills --skill vaneui vaneui-layout vaneui-review`.
