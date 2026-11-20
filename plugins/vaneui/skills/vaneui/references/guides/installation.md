@@ -113,7 +113,7 @@ function Root() {
 
 `ThemeProvider` needs no props to apply the built-in defaults. To set application-wide defaults, extra classes, or theme overrides, see [Using ThemeProvider](./using-theme-provider.md).
 
-For a Next.js App Router project, see [Next.js](./nextjs.md); to connect an AI coding assistant through the MCP server, llms.txt or the Markdown copy of each page, see [AI Assistants](https://vaneui.com/docs/getting-started/ai-assistants).
+For a Next.js App Router project, see [Next.js](./nextjs.md), and for a Vite project, see [Vite](./vite.md). To render Markdown with VaneUI components, see [Markdown Rendering](./markdown.md). To connect an AI coding assistant through the MCP server, llms.txt or the Markdown copy of each page, see [AI Assistants](https://vaneui.com/docs/getting-started/ai-assistants).
 
 ## Usage
 
