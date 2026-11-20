@@ -22,8 +22,8 @@ It resizes vertically by default and has a minimum height of three lines, so an 
 ```tsx
 <Col>
   <Textarea xs placeholder="xs"/>
-  <Textarea sm placeholder="sm"/>
-  <Textarea placeholder="md (default)"/>
+  <Textarea placeholder="sm (default)"/>
+  <Textarea md placeholder="md"/>
   <Textarea lg placeholder="lg"/>
   <Textarea xl placeholder="xl"/>
 </Col>
@@ -97,7 +97,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Read Only**: `readOnly`
 - **Shape**: `pill`, `sharp`, `rounded`*
 - **Shrink**: `noShrink`
-- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`

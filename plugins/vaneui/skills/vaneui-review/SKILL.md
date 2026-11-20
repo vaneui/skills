@@ -35,7 +35,7 @@ Fix every finding unless it is intended, run the checker again until it is clean
 The checker reads code, not intent. Read the changed files once more for what it cannot see:
 
 - Defaults set through `ThemeProvider themeDefaults` change what counts as a default. A prop that turns a theme default back on is not redundant.
-- A Button beside an Input should have the same size (`<Button md>` next to `<Input>`), so they line up.
+- A Button beside an Input should have the same size. Both default to `sm`, so give them the same size prop when you change one (`<Button md>` next to `<Input md>`).
 - Fields in one `Row` where only some have help or error text need `<Row itemsStart>`.
 - Overlays (`Modal`, `Popup`, `Menu`) render in a portal: dark mode on a wrapper `div` does not reach them, only `data-theme` on `<html>` does.
 - Only one stylesheet: `@vaneui/ui/css`, or `@vaneui/ui/tokens` plus `@vaneui/ui/vars` in a Tailwind build. Never both setups.

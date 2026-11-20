@@ -55,14 +55,14 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | Component | Defaults worth knowing |
   |---|---|
   | Button, IconButton | `sm`, `primary`, `outline`, `rounded`, `fontSemibold`. A bare `<Button>` is small |
-  | Input, Select, Textarea | `md`, `primary`, `outline`, `wFull` |
+  | Input, Select, Textarea, Field | `sm`, `primary`, `outline`, `wFull`. The same height as a bare `<Button>` |
   | Card | `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, column |
   | Row | horizontal, `itemsCenter`, `gap`, `noPadding` |
   | Col | vertical, `gap`, `noPadding` |
   | Stack | vertical, `gap`, `padding`, `flexWrap` |
   | Section | `wFull`, vertical, `itemsStart`, `padding`, responsive sizing |
   | Container | `wFull`, vertical, `itemsCenter`, `noPadding` |
-  | Badge | `secondary`, `pill`, `fontSemibold` |
+  | Badge, Table | `sm`. Badge is also `secondary`, `pill`, `fontSemibold` |
   | Chip | `secondary`, `rounded` |
   | Link | link color, `underline` |
   | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color |
@@ -114,7 +114,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 - A control VaneUI does not ship (a date picker, a masked input) gets the Field's id and ARIA wiring by spreading `useFieldControlProps(props)`.
 - `Button` sets no `type`, so inside a `<form>` every button submits. Pass `type="button"` on every button that does not submit and `type="submit"` on the one that does.
 - `Label` stacks the label above the field. Use `<Label row>` for an inline control such as a Checkbox.
-- `Button` is `sm` and `Input` is `md`. Next to each other, give them the same size (`<Button md>`) so they line up.
+- `Button`, `Input`, `Select` and `Textarea` all default to `sm`, so they line up with no size prop. When you change one, give the others the same size (`<Button md>` next to `<Input md>`).
 - Mark an invalid control with `invalid` (`<Input invalid />`).
 - In a `Row` of Fields where only some have help or error text, use `<Row itemsStart>`.
 

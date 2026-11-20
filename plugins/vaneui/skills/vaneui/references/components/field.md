@@ -175,10 +175,10 @@ Field's size sets the whole block: the label and the control both take it, and t
   <Field xs label="Extra small">
     <Input placeholder="xs"/>
   </Field>
-  <Field sm label="Small">
+  <Field label="Small (default)">
     <Input placeholder="sm"/>
   </Field>
-  <Field label="Medium (default)">
+  <Field md label="Medium">
     <Input placeholder="md"/>
   </Field>
   <Field lg label="Large">
@@ -245,7 +245,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`*
 - **Shape**: `pill`, `sharp`*, `rounded`
 - **Shrink**: `noShrink`
-- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*

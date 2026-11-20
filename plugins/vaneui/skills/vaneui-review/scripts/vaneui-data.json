@@ -108,12 +108,12 @@
     "inlineFlex",
     "insetRing",
     "itemsCenter",
-    "md",
     "noShadow",
     "outline",
     "padding",
     "pill",
     "secondary",
+    "sm",
     "transition",
     "wFit",
     "whitespaceNowrap"
@@ -1231,12 +1231,12 @@
     "flex",
     "gap",
     "itemsStart",
-    "md",
     "noBorder",
     "noInsetRing",
     "noPadding",
     "outline",
     "sharp",
+    "sm",
     "wFull"
    ],
    "props": [
@@ -2028,12 +2028,12 @@
     "fontNormal",
     "fontSans",
     "insetRing",
-    "md",
     "noShadow",
     "outline",
     "padding",
     "primary",
     "rounded",
+    "sm",
     "transition",
     "wFull"
    ],
@@ -3968,12 +3968,12 @@
     "fontNormal",
     "fontSans",
     "insetRing",
-    "md",
     "noShadow",
     "outline",
     "padding",
     "primary",
     "rounded",
+    "sm",
     "transition",
     "wFull"
    ],
@@ -4311,10 +4311,10 @@
   "Table": {
    "defaults": [
     "fontSans",
-    "md",
     "noBorder",
     "outline",
     "secondary",
+    "sm",
     "wFull"
    ],
    "props": [
@@ -4466,12 +4466,12 @@
     "fontNormal",
     "fontSans",
     "insetRing",
-    "md",
     "noShadow",
     "outline",
     "padding",
     "primary",
     "rounded",
+    "sm",
     "transition",
     "wFull"
    ],
