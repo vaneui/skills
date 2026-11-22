@@ -14,8 +14,8 @@ Read only what the task needs:
 - **One component's props and defaults**: `references/components/<name>.md` (for example `button.md`, `icon-button.md`, `navlink.md`). The page shows usage, and its last section lists every prop by category, with `*` on the defaults.
 - **The `vaneui` MCP server**, when its tools are available: `get_component_props`, `search_docs` and `get_doc` answer the same questions.
 - **Patterns and anti-patterns for a whole page**: `references/component-usage.md`. Read it before building a page or refactoring many components.
-- **A Tailwind class you want to replace with a prop**: `references/prop-to-tailwind-mapping.md`.
-- **Guides** in `references/guides/`: `installation.md`, `nextjs.md`, `forms.md`, `theming-overview.md`, `using-theme-provider.md`, `theme-defaults.md`, `extra-classes.md`, `theme-and-override.md`, `dark-mode.md`, `css-variables.md`, `customizing-styles.md`, `variant-inheritance.md`, `common-props.md`, `core-concepts.md`, `usage-basics.md`.
+- **A Tailwind class you want to replace with a prop**: `references/guides/tailwind-to-props.md` (class to prop, by category) or `references/prop-to-tailwind-mapping.md` (prop to class).
+- **Guides** in `references/guides/`: `installation.md`, `nextjs.md`, `forms.md`, `theming-overview.md`, `using-theme-provider.md`, `theme-defaults.md`, `extra-classes.md`, `theme-and-override.md`, `dark-mode.md`, `css-variables.md`, `customizing-styles.md`, `variant-inheritance.md`, `common-props.md`, `core-concepts.md`, `usage-basics.md`, `responsive-sections.md`, `light-dark-tailwind-v4.md`, `oklch-color-scales.md`, `color-contrast-light-dark.md`, `markdown-react-components.md`.
 
 These references describe the latest stable release. Check the installed version in `node_modules/@vaneui/ui/package.json`. If a prop is missing from the installed type definitions (`node_modules/@vaneui/ui/dist`), that version does not have it.
 
