@@ -122,6 +122,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Read Only**: `readOnly`
 - **Shape**: `pill`*, `sharp`, `rounded`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Validity**: `invalid`
 - **Variant**: `filled`*, `outline`, `ghost`
 - **Align Self**: `alignSelfAuto`, `alignSelfStart`, `alignSelfEnd`, `alignSelfCenter`, `alignSelfStretch`, `alignSelfBaseline`

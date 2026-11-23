@@ -308,6 +308,7 @@ A Col is already a column, and `mobileStack` only turns a row into a column, so 
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Aspect**: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -315,6 +316,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Shape**: `pill`, `sharp`*, `rounded`
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Strong Border**: `strongBorder`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Variant**: `filled`, `outline`*, `ghost`
@@ -322,7 +324,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
-- **Gap**: `gap`*, `noGap`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`

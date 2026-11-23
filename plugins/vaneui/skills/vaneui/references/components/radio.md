@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/radio/Ra
 since: 1.1.0
 ---
 
-Radio fits a short set of choices that should all stay visible. Each one is a native `<input type="radio">`, so the browser moves the selection with the arrow keys inside a group. RadioGroup takes `value`, `defaultValue` and `onChange` for the whole set and matches each option by its `value` prop. For a long list, use a [Select](./select.md); when more than one option can be on, use [Checkbox](./checkbox.md).
+Radio fits a short set of choices that should all stay visible. Each one is a native `<input type="radio">`, so the browser moves the selection with the arrow keys inside a group. RadioGroup takes `value`, `defaultValue` and `onChange` for the whole set and matches each option by its `value` prop. For a long list, use a [Select](./select.md); for a few short options shown side by side, such as a filter, use a [SegmentedControl](./segmented-control.md); when more than one option can be on, use [Checkbox](./checkbox.md).
 
 ## Basic usage
 
@@ -165,6 +165,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Read Only**: `readOnly`
 - **Shape**: `pill`*, `sharp`, `rounded`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Validity**: `invalid`
 - **Variant**: `filled`*, `outline`, `ghost`
 - **Align Self**: `alignSelfAuto`, `alignSelfStart`, `alignSelfEnd`, `alignSelfCenter`, `alignSelfStretch`, `alignSelfBaseline`

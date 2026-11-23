@@ -279,6 +279,7 @@ A portaled Overlay renders nothing on the server and while the page hydrates, be
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
 - **Size**: `xs`, `sm`, `md`, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Blur**: `backdropBlur`, `noBackdropBlur`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`

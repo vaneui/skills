@@ -493,6 +493,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Shape**: `pill`, `sharp`, `rounded`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
@@ -501,7 +502,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
-- **Gap**: `gap`*, `noGap`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`

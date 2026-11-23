@@ -183,6 +183,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`*
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`*
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`

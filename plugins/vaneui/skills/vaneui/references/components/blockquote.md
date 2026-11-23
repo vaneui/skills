@@ -167,6 +167,8 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Letter Spacing**: `trackingTighter`, `trackingTight`, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`*
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Sr Only**: `srOnly`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`*, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`

@@ -67,7 +67,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | Link | link color, `underline` |
   | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color |
   | Checkbox, Radio, Switch, Tooltip | `filled` |
-  | NavLink, MenuItem, MenuLabel, Label, Tooltip | `sm` |
+  | NavLink, MenuItem, MenuLabel, Label, Tooltip, Breadcrumb, SegmentedControl | `sm` |
 
 - **Every component** takes `className` (merged last, so it wins), `ref`, `tag` (`<Stack tag="nav">`, `<Button tag={Link}>`), and `href`, which renders an `<a>`. Boolean props never reach the DOM. Any other HTML attribute (`onClick`, `type`, `name`, `aria-*`) passes through.
 
@@ -84,12 +84,16 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Horizontal / vertical layout | `Row` / `Col` (no padding) or `Stack` (padded) |
 | Equal columns | `Grid2` to `Grid6` (`divided` draws 1px lines instead of the gap) |
 | Headings, body text | `PageTitle` (h1), `SectionTitle` (h2), `Title` (h3), `Text` (p) |
-| Status label / tag | `Badge` / `Chip` |
+| Status label / tag | `Badge` / `Chip` (`<Badge success dot>` adds a status dot) |
+| Person or team picture | `Avatar` (`src`, else the initials of `name`); `AvatarGroup` overlaps several, `max` adds a "+N" |
+| Page trail | `Breadcrumb` + `BreadcrumbItem`. The last item is the current page |
 | Inline code, shortcut, highlight | `Code`, `Kbd`, `Mark` |
 | Form field with label, help and error | `Field` around a control, or `<Field type="email" label="Email" />` |
 | Controls | `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` + `RadioGroup`, `Switch` |
+| One choice out of a few (a filter, a view switch) | `SegmentedControl` + `SegmentedControlItem`, with an `aria-label`. `value` / `defaultValue` / `onChange` as on `RadioGroup` |
 | Message | `Alert` (`role="alert"`, or `polite` for `role="status"`) |
-| Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`) |
+| Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`; `indeterminate` for unknown length) |
+| Loading placeholder | `skeleton` on a component or a container: text turns into bars and controls into shapes in the same layout. `Skeleton` for an area with no component (a chart) |
 | Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` |
 | Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups |
 | Floating panel | `PopupTrigger` (placement in `popupProps`) or `Popup` with `anchorRef` |
@@ -116,6 +120,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 - `Label` stacks the label above the field. Use `<Label row>` for an inline control such as a Checkbox.
 - `Button`, `Input`, `Select` and `Textarea` all default to `sm`, so they line up with no size prop. When you change one, give the others the same size (`<Button md>` next to `<Input md>`).
 - Mark an invalid control with `invalid` (`<Input invalid />`).
+- `startSection` / `endSection` put an icon, a prefix, a unit or a button inside an `Input` (`Select` takes `startSection`), and the field keeps room for them. `<Textarea autosize>` grows with its text.
 - In a `Row` of Fields where only some have help or error text, use `<Row itemsStart>`.
 
 ## Theming
@@ -124,6 +129,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 - `extraClasses` adds classes per prop: `{ button: { main: { primary: 'my-class' } } }`.
 - Nested providers merge by default. `mergeStrategy="replace"` starts from the built-in theme.
 - **Dark mode:** `<html data-theme="dark">` themes the whole page, including portaled Modal, Popup and Overlay. Set it in the server-rendered markup or in an inline `<head>` script to avoid a light flash. A `data-theme="dark"` wrapper themes only its subtree and needs a surface such as a `Card` or `<Section primary>`.
+- **Corner radius:** set `--br-scale` in CSS (1 by default) to make every corner in the library sharper or rounder (0 is square). `pill` and `sharp` keep their shape. Don't add `rounded-*` classes.
 - **Brand colors:** re-declare `--color-*` tokens in CSS (see `references/guides/css-variables.md` and `dark-mode.md`), never hard-coded color classes.
 
 ## className is the last resort

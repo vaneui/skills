@@ -315,6 +315,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **List Style**: `listDisc`*, `listDecimal`, `listCircle`, `listSquare`, `listLowerAlpha`, `listLowerRoman`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
@@ -322,7 +323,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
-- **Gap**: `gap`*, `noGap`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`

@@ -88,6 +88,20 @@ Badges support different font weights.
 </Row>
 ```
 
+## Status dot
+
+`dot` draws a small dot before the text, in the text color, for a status such as online, away or failing. With no text, the badge itself becomes the dot: an outline or ghost dot takes the text color and a filled one keeps its fill. Give a dot without text an `aria-label`, and it gets `role="img"`, so a screen reader reads the status. `dot` needs `@vaneui/ui` 1.8.0 or later.
+
+```tsx
+<Row flexWrap>
+  <Badge success dot>Online</Badge>
+  <Badge warning dot>Away</Badge>
+  <Badge danger filled dot>Failing</Badge>
+  <Badge success dot aria-label="Online"/>
+  <Badge danger filled dot aria-label="Failing"/>
+</Row>
+```
+
 ## As Link
 
 Pass `href` to render the badge as an `<a>`, useful for clickable status labels. When `href` is set, the badge gains a keyboard focus-visible outline by default (opt out with `noFocusVisible`).
@@ -146,6 +160,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 
 - **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Disabled**: `disabled`
+- **Dot**: `dot`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
 - **Font Style**: `italic`, `notItalic`
@@ -155,6 +170,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Shape**: `pill`*, `sharp`, `rounded`
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Skeleton**: `skeleton`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
@@ -165,7 +181,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`*, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
-- **Gap**: `gap`*, `noGap`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
