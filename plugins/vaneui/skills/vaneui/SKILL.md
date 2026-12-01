@@ -69,7 +69,8 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | Checkbox, Radio, Switch, Tooltip | `filled` |
   | NavLink, MenuItem, MenuLabel, Label, Tooltip, Breadcrumb, SegmentedControl | `sm` |
 
-- **Every component** takes `className` (merged last, so it wins), `ref`, `tag` (`<Stack tag="nav">`, `<Button tag={Link}>`), and `href`, which renders an `<a>`. Boolean props never reach the DOM. Any other HTML attribute (`onClick`, `type`, `name`, `aria-*`) passes through.
+- **Every component** takes `className` (merged last, so it wins), `ref` and `tag` (`<Stack tag="nav">`, `<Button tag={Link}>`), except `PopupTrigger`, which renders only its child, and `ModalCloseButton`, which has no `tag`. Boolean props never reach the DOM. Any other HTML attribute (`onClick`, `type`, `name`, `aria-*`) passes through.
+- **`href` renders an `<a>` only on** `Button`, `IconButton`, `NavLink`, `MenuItem`, `Badge`, `Chip`, `Code`, `Card`, `Row`, `Col`, `Stack`, `Text`, `Title`, `SectionTitle`, `PageTitle` and `BreadcrumbItem`; `Link` is always an `<a>`. Every other component keeps its own element, so `<Section href>` or `<Alert href>` is a `<div href>` that goes nowhere: put a `Link` or a `Button href` inside it instead.
 
 ## Choosing components
 
