@@ -122,9 +122,15 @@ function inspect({ width, touch }) {
   }
 
   // 3. Names and labels for interactive elements.
-  const interactive = shown.filter((el) =>
-    el.matches('a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="tab"], [role="menuitem"], [tabindex]:not([tabindex="-1"])'),
-  );
+  const CONTROL = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="tab"], [role="menuitem"]';
+  const interactive = shown.filter((el) => el.matches(`${CONTROL}, [tabindex]:not([tabindex="-1"])`));
+  // A box that scrolls and has a tabindex only so the keyboard can scroll it (a code block, a wide
+  // table) takes focus, but it is not something to tap.
+  const scrollBox = (el) => {
+    if (el.matches(CONTROL)) return false;
+    const s = getComputedStyle(el);
+    return [s.overflowX, s.overflowY].some((o) => o === "auto" || o === "scroll");
+  };
   const textOf = (el) => (el.innerText || el.textContent || "").trim();
   const nameOf = (el) => {
     const by = el.getAttribute("aria-labelledby");
@@ -156,6 +162,7 @@ function inspect({ width, touch }) {
   // 4. Tap targets on touch widths (WCAG 2.5.8: at least 24 by 24px).
   if (touch) {
     for (const el of interactive) {
+      if (scrollBox(el)) continue;
       if (el.tagName === "A" && getComputedStyle(el).display === "inline") {
         const parentText = (el.parentElement?.innerText || "").trim();
         if (parentText.length > textOf(el).length + 1) continue; // a link inside a sentence

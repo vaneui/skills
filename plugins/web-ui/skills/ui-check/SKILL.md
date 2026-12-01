@@ -29,7 +29,7 @@ Each finding names the widths, the rule, the element (a short selector plus its 
 | `overflow` | The page scrolls sideways. The element named runs past the window. | A fixed width, a long unbroken string, a row that does not wrap or stack. Use a max width, `min-width: 0` on flex children, wrapping or stacking. |
 | `clipped-text` | Text is cut off by `overflow: hidden` with no ellipsis or line clamp. | Let the box grow, wrap the text, or truncate on purpose with an ellipsis and the full text in a tooltip or title. |
 | `split-word` | A short word or number breaks across two lines (a price that wraps as "$54,92" and "0"), because its box is too narrow at that width. | Give it more room (fewer columns), a smaller size on narrow widths, or keep it on one line. |
-| `tap-target` | A control is smaller than 24 by 24px on a touch width (WCAG 2.5.8). A label that wraps the control counts as part of it. | Pad the control or its label. Aim for 44px on primary actions. |
+| `tap-target` | A control is smaller than 24 by 24px on a touch width (WCAG 2.5.8). A label that wraps the control counts as part of it. A box that scrolls and has a `tabindex` only for the keyboard (a code block, a wide table) is not a control. | Pad the control or its label. Aim for 44px on primary actions. |
 | `no-name` | A button, link or field has no accessible name. | Visible text, a `<label>`, or `aria-label` on icon-only buttons. |
 | `no-label` | A field has only a placeholder. | A visible label; keep the placeholder for an example value. |
 | `contrast` | Text contrast is under 4.5:1 (3:1 for large text). Text on images or gradients is skipped. | Darken the text or lighten the background, in both color schemes. |
