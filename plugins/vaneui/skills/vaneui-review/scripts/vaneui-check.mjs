@@ -47,7 +47,9 @@ function collect(target, files) {
 }
 const files = (inputs.length ? inputs : ["."]).flatMap((t) => collect(t, []));
 
-const LAYOUT_SURFACES = new Set(["Card", "Stack"]);
+// Components that pad their content by default. A Card built from parts leaves the padding to
+// them, so CardHeader, CardBody and CardFooter are the padded surfaces there (Modal likewise).
+const LAYOUT_SURFACES = new Set(["Card", "Stack", "CardHeader", "CardBody", "CardFooter", "ModalHeader", "ModalBody", "ModalFooter"]);
 const CONTROL_PROPS = ["type", "textInput", "textarea", "select", "checkbox", "switch", "radiogroup"];
 const STACK_PROPS = ["mobileStack", "tabletStack", "desktopStack"];
 const ALIGN_PROPS = ["itemsStretch", "itemsStart", "itemsEnd", "itemsBaseline"];
@@ -56,6 +58,8 @@ const INTERACTIVE = new Set(["Button", "IconButton", "NavLink", "Link", "MenuIte
 const COLOR = /^(?:[a-z-]+:)*(?:bg|text|border|ring|outline|fill|stroke|from|to|via)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|white|black)(?:-\d{2,3})?(?:\/\d+)?$|^(?:[a-z-]+:)*(?:bg|text|border)-\[#[0-9a-fA-F]{3,8}\]$/;
 const FONT_SIZE = /^text-(?:xs|sm|base|lg|xl|[2-9]xl)$|^text-\[\d/;
 const SPACING_ALL = /^(?:gap|p)-(?:\d|\[)/;
+// A grid template that Grid2 to Grid6 cannot express: custom or more than six columns, or rows.
+const CUSTOM_GRID = /(?:^|:)grid-(?:rows-|cols-(?![1-6]$))/;
 
 const findings = [];
 for (const file of files) {
@@ -177,7 +181,8 @@ for (const file of files) {
         report(node, "no-name", `<${name}> has no accessible name; add aria-label`);
       }
 
-      if ((name === "Spinner" || name === "Progress") && !["aria-label", "aria-labelledby"].some((p) => has(node, p))) {
+      const hidden = has(node, "aria-hidden") && stringValue(attr(node, "aria-hidden")) !== "false";
+      if ((name === "Spinner" || name === "Progress") && !hidden && !["aria-label", "aria-labelledby"].some((p) => has(node, p))) {
         report(node, "no-name", `<${name}> needs an aria-label so screen readers can announce it`);
       }
 
@@ -196,7 +201,7 @@ for (const file of files) {
       }
     } else if (/^(div|section|main|header|footer|nav|aside|article|ul)$/.test(tag)) {
       const tokens = classTokens(node);
-      if (tokens.includes("flex") || tokens.includes("grid")) {
+      if (tokens.includes("flex") || (tokens.includes("grid") && !tokens.some((t) => CUSTOM_GRID.test(t)))) {
         report(node, "raw-layout", `<${tag} className="${tokens.slice(0, 4).join(" ")}${tokens.length > 4 ? " ..." : ""}">: use Row, Col, Stack or Grid2-6`);
       }
     }

@@ -21,14 +21,14 @@ node <skill-dir>/scripts/vaneui-check.mjs src
 |---|---|---|
 | `redundant-default` | A prop repeats the component's default (`<Row itemsCenter>`, `<Button sm>`). | Remove it. |
 | `class-has-prop` | `className` holds a class that a prop covers: `font-bold`, `items-center`, a color class, a font size, `gap-*` or `p-*`. | Use the prop: `fontBold`, `itemsStart`, an appearance (`danger`, `success`), a size (`lg`), `noGap`. Classes with no prop (widths, `px-*` only, positioning) are fine. |
-| `double-padding` | A `Stack` sits inside a padded `Card` or `Stack`. It adds a second inset, so on a phone this block is narrower than its neighbours. | Use `Col`, which has the same gap and no padding. |
+| `double-padding` | A `Stack` sits inside a padded `Card` or `Stack`, or in a part of a Card or Modal (`CardBody`, `ModalBody`...). It adds a second inset, so on a phone this block is narrower than its neighbours. | Use `Col`, which has the same gap and no padding. |
 | `stacked-row-shrinks` | `Row mobileStack` (or `tabletStack`) keeps `itemsCenter`, so cards shrink to their content and center once stacked. | Add `itemsStretch`, or `wFull` on each child. |
 | `field-no-control` | `<Field label="...">` with no `type`, no control prop and no child renders only the label. | Add `type="text"` (or `email`, `password`...), a control prop (`textarea`, `select`, `checkbox`, `switch`) or put the control inside. |
-| `no-name` | An `IconButton` or `ModalCloseButton` has no accessible name, or a `Spinner` or `Progress` has no label. | Add `aria-label`. |
+| `no-name` | An `IconButton` or `ModalCloseButton` has no accessible name, or a `Spinner` or `Progress` has no label. One with `aria-hidden` is left alone, since the control around it gives the name. | Add `aria-label`. |
 | `button-type` | A `Button` inside a form has no `type`, so the browser treats it as submit. | `type="button"` on every button that does not submit, `type="submit"` on the one that does. |
 | `clickable-card` | `<Card onClick>` cannot be reached with the keyboard. | `href` for navigation; a `Button` inside for an action. |
 | `nested-interactive` | A button or link sits inside another link or button, including a `Card` with `href`. | One element: `<Button href="/docs" tag={Link}>`. |
-| `raw-layout` | A `div` with `flex` or `grid` classes in a file that already uses VaneUI. | `Row`, `Col`, `Stack` or `Grid2` to `Grid6`. |
+| `raw-layout` | A `div` with `flex` or `grid` classes in a file that already uses VaneUI. A grid template that no Grid component has (`grid-cols-[1fr_auto]`, more than six columns, `grid-rows-*`) is left alone. | `Row`, `Col`, `Stack` or `Grid2` to `Grid6`. |
 
 Fix every finding unless it is intended, run the checker again until it is clean, and mention any finding you kept on purpose and why.
 
