@@ -30,6 +30,10 @@ if (!only || only === "vaneui") {
     "stacked-row-shrinks", "clickable-card", "nested-interactive", "raw-layout",
   ]);
   expect("vaneui-check finds nothing in vaneui-good.tsx", run(script, [fixture("vaneui-good.tsx")]).map((f) => f.rule), []);
+  // vaneui-lines.tsx marks each line to report with an `expect: rule` comment; nothing else may be reported.
+  const lines = fs.readFileSync(fixture("vaneui-lines.tsx"), "utf8").split("\n");
+  expect("vaneui-check reports exactly the marked lines of vaneui-lines.tsx", run(script, [fixture("vaneui-lines.tsx")]).map((f) => `${f.line} ${f.rule}`),
+    lines.flatMap((line, i) => (/expect: ([\w-]+(?:, [\w-]+)*)/.exec(line)?.[1].split(", ") ?? []).map((rule) => `${i + 1} ${rule}`)));
 
   // The vaneui-layout recipes are copied as they are, so their code must pass the checker too.
   const recipes = path.join(repo, "plugins/vaneui/skills/vaneui-layout/references/recipes");

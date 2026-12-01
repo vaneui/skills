@@ -178,7 +178,9 @@ Wrap it in a [Link](./link.md) or a [Button](./button.md) with an accessible nam
 
 ## All props
 
-Boolean props by category. `*` marks a default; pass at most one value per category.
+Boolean props by category, one list for each of `Avatar`, `AvatarGroup`. `*` marks a default; pass at most one value per category.
+
+### Avatar
 
 - **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`*, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
@@ -196,4 +198,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Overflow**: `overflowAuto`, `overflowHidden`*, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`*, `absolute`, `fixed`, `sticky`, `static`
 - **Ring**: `insetRing`, `noInsetRing`*
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+
+### AvatarGroup
+
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`*
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`*, `column`, `rowReverse`, `columnReverse`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Show**: `desktopShow`, `tabletShow`, `mobileShow`
