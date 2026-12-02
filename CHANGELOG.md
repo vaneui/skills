@@ -19,3 +19,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `vaneui-review` skill: a checker script that reports repeated defaults, classes that have a prop, a padded `Stack` in a padded surface, a stacked `Row` whose cards shrink, a `Field` with no control, unnamed icon buttons, buttons that submit a form by accident, clickable cards, nested interactive elements and raw flex `div`s, with file and line; then a check of the rendered page.
 - Tests for both checker scripts (`tests/run.mjs`) with fixtures, run in CI.
 - `evals/`: the prompts and results of agent tests with and without the new skills.
+
+### Fixed
+
+- `vaneui` references and checker data: a page that documents several components (Menu, Avatar, Breadcrumb, SegmentedControl) listed one component's props for all of them, so the checker told people to drop `sm`, `wFull` or `noShadow` from a Menu and missed the dropdown's own defaults. Each component now has its own prop list and checker entry.
+- `vaneui-review` checker: no `aria-label` request for a Spinner or Progress marked `aria-hidden`, no raw-layout report for a grid with a custom template or more than six columns, and a padded `Stack` inside a Card or Modal part (`CardBody`, `ModalBody`, ...) is now reported like one inside the surface.
+- `ui-check`: a code block or table that scrolls sideways and is focusable only for keyboard scrolling is no longer reported as a small tap target.
+- `vaneui` skill: the rule that every component renders an `<a>` with `href` was wrong. It now lists the sixteen that do, plus `Link`, and says what to do on the others.
+- `vaneui-layout` skill: says the recipes are written for a Tailwind v4 build and how to write their few plain classes as `style` with the prebuilt stylesheet, where those classes do nothing.
