@@ -503,7 +503,6 @@
   "Breadcrumb": {
    "defaults": [
     "fontSans",
-    "outline",
     "secondary",
     "sm"
    ],
@@ -573,8 +572,7 @@
   "BreadcrumbItem": {
    "defaults": [
     "focusVisible",
-    "transition",
-    "whitespaceNowrap"
+    "transition"
    ],
    "props": [
     "cursorDefault",
@@ -4482,7 +4480,8 @@
     "padding",
     "primary",
     "rounded",
-    "sm"
+    "sm",
+    "wFit"
    ],
    "props": [
     "absolute",
