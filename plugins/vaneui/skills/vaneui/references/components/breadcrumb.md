@@ -185,7 +185,9 @@ It can, but each `<nav>` landmark then needs a label of its own, such as "Breadc
 
 ## All props
 
-Boolean props by category. `*` marks a default; pass at most one value per category.
+Boolean props by category, one list for each of `Breadcrumb`, `BreadcrumbItem`. `*` marks a default; pass at most one value per category.
+
+### Breadcrumb
 
 - **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
@@ -201,3 +203,11 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+
+### BreadcrumbItem
+
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Focus Visible**: `focusVisible`*, `noFocusVisible`
+- **Transition**: `transition`*, `noTransition`
+- **Whitespace**: `whitespaceNowrap`*, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`

@@ -218,7 +218,9 @@ SegmentedControl has two theme nodes: `segmentedControl.main` for the track and 
 
 ## All props
 
-Boolean props by category. `*` marks a default; pass at most one value per category.
+Boolean props by category, one list for each of `SegmentedControl`, `SegmentedControlItem`. `*` marks a default; pass at most one value per category.
+
+### SegmentedControl
 
 - **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -236,3 +238,29 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
 - **Show**: `desktopShow`, `tabletShow`, `mobileShow`
 - **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+
+### SegmentedControlItem
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Disabled**: `disabled`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
+- **Font Style**: `italic`, `notItalic`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`*, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`*
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Cursor**: `cursorPointer`*, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`*, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`*, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`*, `absolute`, `fixed`, `sticky`, `static`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transition**: `transition`*, `noTransition`
+- **Whitespace**: `whitespaceNowrap`*, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`

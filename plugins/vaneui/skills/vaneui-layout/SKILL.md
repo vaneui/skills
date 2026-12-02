@@ -22,6 +22,8 @@ Name what the screen is for and open the closest recipe. Copy its structure, the
 | Sign-in | [sign-in.md](references/recipes/sign-in.md) | One narrow card centered in the window |
 | Landing sections | [landing.md](references/recipes/landing.md) | Header, hero, feature grid, call-to-action band, footer |
 
+The recipes are written for a project with its own Tailwind v4 build (the setup in the `vaneui` skill), and they use a few classes that no prop covers, such as `max-w-sm`, `min-h-dvh` and `tabular-nums`. The prebuilt `@vaneui/ui/css` holds only the classes VaneUI's own components use, so with it alone a class it does not hold does nothing, and the sign-in card fills the window. In a project without Tailwind, write them as `style`: `style={{ maxWidth: "24rem" }}`, `style={{ minHeight: "100dvh" }}`, `style={{ fontVariantNumeric: "tabular-nums" }}`.
+
 If the `responsive-layout` skill is installed, its patterns show the same screens as desktop and phone sketches.
 
 ## 2. One page column, one inset
@@ -84,7 +86,7 @@ Never fix the height of anything that holds content. Use `min-h-dvh` for a full-
 
 ## 7. Classes that are fine
 
-These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `min-w-0`, `min-h-dvh`, `aspect-*`, `z-10`, `tabular-nums` for numbers, `text-balance` for headlines, `whitespace-nowrap` on a `Td`, and a grid count change (`max-tablet:grid-cols-2`). Everything else goes through props; see the `vaneui` skill.
+These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `min-w-0`, `min-h-dvh`, `aspect-*`, `z-10`, `tabular-nums` for numbers, `text-balance` for headlines, `whitespace-nowrap` on a `Td`, and a grid count change (`max-tablet:grid-cols-2`). Everything else goes through props; see the `vaneui` skill. With the prebuilt `@vaneui/ui/css` and no Tailwind build, some of them do nothing (`max-w-sm`, `min-h-dvh`, `tabular-nums`): give those as `style` instead (see section 1).
 
 ## 8. Check before you finish
 

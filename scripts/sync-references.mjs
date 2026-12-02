@@ -5,13 +5,16 @@
 // only reshapes it for a skill:
 //
 // - component pages go to components/, with a compact prop list appended from
-//   component-props.json (`*` marks a default);
+//   component-props.json (`*` marks a default). A page that documents several
+//   components (Menu, MenuItem and MenuLabel) has rows that name their component, and
+//   gets one list for each;
 // - guides go to guides/;
 // - component-usage.md and prop-to-tailwind-mapping.md stay at the top level;
 // - site links (/docs/...) point at the matching reference file, or at vaneui.com;
 // - `tsx demo` / `tsx hide` / `tsx setup` fences become plain `tsx`;
 // - the vaneui-review checker gets its data file: each component's defaults, and the
-//   Tailwind classes that have a prop (scripts/vaneui-data.json in that skill).
+//   Tailwind classes that have a prop (scripts/vaneui-data.json in that skill), keyed by
+//   the component a row names, or by the page's component when the rows name none.
 //
 // Usage: node scripts/sync-references.mjs <path to vaneui/mcp resources>
 
@@ -69,24 +72,47 @@ function plainFences(text) {
   return text.replace(/^(\s*```(?:tsx|jsx))\s+(?:demo|hide|setup)\b.*$/gm, "$1");
 }
 
-/** A compact prop list: one line per category, component-specific categories first. */
-function propSection(entries) {
+/**
+ * The rows of a component-props.json entry by component, in page order. Rows of a page
+ * with one props table name no component, and come back under `undefined`.
+ */
+function byComponent(entries) {
+  const tables = new Map();
+  for (const p of entries) {
+    if (!tables.has(p.component)) tables.set(p.component, []);
+    tables.get(p.component).push(p);
+  }
+  return tables;
+}
+
+/** One line per category, component-specific categories first. */
+function propLines(entries) {
   const groups = new Map();
   for (const p of entries) {
     const key = `${p.isCommon ? 1 : 0}\u0000${p.category}`;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(`\`${p.prop}\`${p.isDefault ? "*" : ""}`);
   }
-  const lines = [...groups.entries()]
+  return [...groups.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, list]) => `- **${key.split("\u0000")[1]}**: ${list.join(", ")}`);
+}
+
+/** A compact prop list, with one list for each component when the page documents several. */
+function propSection(entries) {
+  const tables = [...byComponent(entries)];
+  const body = tables.length === 1
+    ? propLines(entries)
+    : tables.flatMap(([name, rows], i) => [...(i ? [""] : []), `### ${name}`, "", ...propLines(rows)]);
   return [
     "",
     "## All props",
     "",
-    "Boolean props by category. `*` marks a default; pass at most one value per category.",
+    tables.length === 1
+      ? "Boolean props by category. `*` marks a default; pass at most one value per category."
+      : `Boolean props by category, one list for each of ${tables.map(([name]) => `\`${name}\``).join(", ")}. \`*\` marks a default; pass at most one value per category.`,
     "",
-    ...lines,
+    ...body,
     "",
   ].join("\n");
 }
@@ -128,11 +154,13 @@ for (const m of mapping.matchAll(/^\| `(\w+)` \| `([^`]+)`/gm)) {
 const mappedProps = new Set(Object.values(classes));
 const components = {};
 for (const [key, entries] of Object.entries(props).sort(([a], [b]) => a.localeCompare(b))) {
-  for (const name of jsxNames(key)) {
-    components[name] = {
-      defaults: entries.filter((p) => p.isDefault).map((p) => p.prop).sort(),
-      props: [...new Set(entries.map((p) => p.prop).filter((p) => mappedProps.has(p)))].sort(),
-    };
+  for (const [component, rows] of byComponent(entries)) {
+    for (const name of component ? [component] : jsxNames(key)) {
+      components[name] = {
+        defaults: rows.filter((p) => p.isDefault).map((p) => p.prop).sort(),
+        props: [...new Set(rows.map((p) => p.prop).filter((p) => mappedProps.has(p)))].sort(),
+      };
+    }
   }
 }
 fs.writeFileSync(checkerData, `${JSON.stringify({ components, classes }, null, 1)}\n`);
