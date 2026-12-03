@@ -28,7 +28,7 @@ Same model and settings in every run.
 | `vaneui` | 4 | 7, 0, 1, 1 | 1 (the page scrolls sideways, a price wraps as "$54,92" and "0") | 0 | 0 |
 | `vaneui` and `vaneui-layout` | 4 | 0, 0, 0, 0 | 0 | 0 | 1 (`flex1` on `Text`, now covered in the skill) |
 
-All four runs with `vaneui-layout` loaded it and followed the dashboard recipe. Three of the four runs without it used `<Badge danger filled>`, whose text measures 3.9:1 against its red fill, under the 4.5:1 that small text needs; that is a library color to fix, not a skill problem.
+All four runs with `vaneui-layout` loaded it and followed the dashboard recipe. Three of the four runs without it used `<Badge danger filled>`, whose text measures 3.9:1 against its red fill, under the 4.5:1 that small text needs; that was a library color, not a skill problem, and `@vaneui/ui` 1.6.2 fixed it.
 
 ### Orders page in plain React and CSS (`prompts/orders.txt`, `prompts/orders-terse.txt`)
 
