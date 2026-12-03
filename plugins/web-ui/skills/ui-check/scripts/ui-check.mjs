@@ -547,7 +547,7 @@ function inspect({ width, touch }) {
 function focusLook() {
   const el = document.activeElement;
   if (!el || el === document.body) return null;
-  const pick = (s) => [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor, s.color, s.textDecorationLine].join("|");
+  const pick = (s) => [s.outlineStyle === "none" ? "none" : `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`, s.boxShadow, s.borderColor, s.backgroundColor, s.color, s.textDecorationLine].join("|");
   const look = [pick(getComputedStyle(el)), pick(getComputedStyle(el, "::before")), pick(getComputedStyle(el, "::after"))];
   if (el.parentElement) look.push(pick(getComputedStyle(el.parentElement)));
   const text = (el.innerText || el.getAttribute("aria-label") || el.getAttribute("name") || el.tagName.toLowerCase()).trim().replace(/\s+/g, " ");
@@ -569,7 +569,7 @@ async function focusFindings(page) {
     if (!blurred) break;
     const rest = await page.evaluate(() => {
       const el = document.querySelector("[data-ui-check-focus]");
-      const pick = (s) => [s.outlineStyle, s.outlineWidth, s.outlineColor, s.boxShadow, s.borderColor, s.backgroundColor, s.color, s.textDecorationLine].join("|");
+      const pick = (s) => [s.outlineStyle === "none" ? "none" : `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`, s.boxShadow, s.borderColor, s.backgroundColor, s.color, s.textDecorationLine].join("|");
       const look = [pick(getComputedStyle(el)), pick(getComputedStyle(el, "::before")), pick(getComputedStyle(el, "::after"))];
       if (el.parentElement) look.push(pick(getComputedStyle(el.parentElement)));
       el.focus({ focusVisible: true });
