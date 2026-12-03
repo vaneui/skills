@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `vaneui-review` skill: a checker script that reports repeated defaults, classes that have a prop, a padded `Stack` in a padded surface, a stacked `Row` whose cards shrink, a `Field` with no control, unnamed icon buttons, buttons that submit a form by accident, clickable cards, nested interactive elements and raw flex `div`s, with file and line; then a check of the rendered page.
 - Tests for both checker scripts (`tests/run.mjs`) with fixtures, run in CI.
 - `evals/`: the prompts and results of agent tests with and without the new skills.
+- `ui-check`: design-consistency checks on the rendered page: controls in the browser's own font, more than three font families, font sizes and colors a step apart from a common one, spacing off the 2px grid, uneven gaps between like items, and start edges 2 to 4px off an edge that the blocks beside them share. After the findings it prints the fonts, sizes, weights, colors, radii, shadows and spacing in use with their counts (`design` in the JSON output).
 
 ### Fixed
 

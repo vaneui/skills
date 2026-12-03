@@ -1,6 +1,6 @@
 ---
 name: ui-check
-description: Check a web page the way a person sees it, at phone, tablet and desktop widths. Opens the page in a real browser at 390, 768, 1024 and 1280px, saves screenshots, and reports horizontal overflow, clipped text, words split across lines, small tap targets, controls without a name, low text contrast, cards that leave the page column, focus you cannot see and console errors. Use after building or changing a page or component, when someone says a layout looks wrong on mobile, and before calling UI work done. Works with any framework.
+description: Check a web page the way a person sees it, at phone, tablet and desktop widths. Opens the page in a real browser at 390, 768, 1024 and 1280px, saves screenshots, and reports horizontal overflow, clipped text, words split across lines, small tap targets, controls without a name, low text contrast, cards that leave the page column, focus you cannot see and console errors. It also measures the design: font families, sizes, colors and spacing a step apart, uneven gaps and edges a few pixels out of line, with a summary of every font, size, color, radius and shadow in use. Use after building or changing a page or component, when someone says a layout looks wrong on mobile, and before calling UI work done. Works with any framework.
 ---
 
 # UI check
@@ -37,6 +37,19 @@ Each finding names the widths, the rule, the element (a short selector plus its 
 | `uneven-edges` | Blocks stacked in one column have different widths, usually a row that stacked on a phone while its items kept their content width. | Stretch the items when the row stacks (`align-items: stretch`, or the library's equivalent). |
 | `focus-hidden` | Tabbing to the element changes nothing visible. Checked at the widest width, on the first 40 focusable elements. | A `:focus-visible` outline or ring with enough contrast. Never remove an outline without a replacement. |
 | `console-error` | The page logged an error while loading. | Fix it; errors often mean a part of the page did not render. |
+| `control-font` | A button, field or select renders in the browser's own font (13.33px Arial) instead of the page's. | `font: inherit` on form controls, or the library's control component. |
+| `font-families` | The page uses more than 3 font families. | Most pages need 2 or 3: text, headings, code. Remove the extra ones or map them to the same family. |
+| `near-sizes` | A font size is used a few times less than 1.5px from a common one in the same family (13px next to 14px). | Use the common size; usually one element skipped the type scale. |
+| `near-colors` | Two colors in use are almost the same (a difference under 1.5 in CIE76 ΔE), such as gray-700 from two palette versions. | Pick one and use the token everywhere. |
+| `off-grid-spacing` | A margin, padding or gap of 8px or more is not a multiple of 2px (13px, 9px). Values that follow the font size (`em`) are left out. | Use a value from the spacing scale. |
+| `uneven-gaps` | Three or more items of the same kind, in a column or a row, have gaps that differ by more than 2px. | Space them with one gap on the parent instead of margins on single items. |
+| `misaligned` | A block's start edge is 2 to 4px off an edge that 3 or more blocks beside it share. | A stray margin, padding or border width; line it up with the others. |
+
+The design rules (`control-font` to `misaligned`) are about consistency, not breakage, so weigh them: a near size inside a code sample or a 1px hairline offset can be on purpose.
+
+## Read the design summary
+
+After the findings the script prints `Design at <widest>px`: every font family, size, weight, text, background and border color, radius, shadow and spacing value on the page, each with how often it is used (`--json` puts it under `design`, for each width). Read it as an inventory. A long tail of sizes or colors used once or twice is where the design drifts; compare it with the project's tokens or theme, and fold the stray values into the scale.
 
 Fix what is real, run the script again, and look at the new screenshots. A finding can be a false positive (a decorative block that is meant to be inset, a tap target inside dense data where 24px does not fit): say so when you report back rather than silently skipping it.
 

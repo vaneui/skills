@@ -2,7 +2,8 @@
 // Opens a page in Chromium at several widths and reports what a person would see go wrong:
 // horizontal overflow, clipped text, words split across lines, small tap targets, controls
 // without a name, low text contrast, blocks that leave the page column, focus that cannot be
-// seen, and console errors.
+// seen, and console errors. It also measures design consistency (font families and sizes, colors,
+// spacing, gaps and edges) and prints an inventory of the fonts, colors, radii and shadows in use.
 //
 //   node ui-check.mjs <url> [--widths 390,768,1024,1280] [--out .ui-check] [--dark] [--json] [--strict]
 //
@@ -50,7 +51,8 @@ function loadPlaywright() {
 function inspect({ width, touch }) {
   const findings = [];
   const vw = document.documentElement.clientWidth;
-  const add = (rule, el, message) => findings.push({ rule, where: describe(el), message });
+  // `key` groups a finding across widths when its message carries counts that change with the width.
+  const add = (rule, el, message, key) => findings.push({ rule, where: el ? describe(el) : "page", message, ...(key ? { key } : {}) });
 
   function describe(el) {
     if (!el || el === document.documentElement) return "html";
@@ -228,17 +230,17 @@ function inspect({ width, touch }) {
 
   // 6. Blocks that leave the page column on narrow widths: a card or panel that is inset more than
   //    its neighbours, or stacked siblings with different edges.
+  const isSurface = (el) => {
+    const s = getComputedStyle(el);
+    const bg = rgba(s.backgroundColor);
+    const parentBg = el.parentElement ? rgba(getComputedStyle(el.parentElement).backgroundColor) : [0, 0, 0, 0];
+    const ownBg = bg[3] > 0 && bg.join() !== parentBg.join();
+    const sides = parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0;
+    const ring = s.boxShadow && s.boxShadow !== "none";
+    return ownBg || sides || ring;
+  };
   if (width < 768) {
     const surfaceSet = new Set();
-    const isSurface = (el) => {
-      const s = getComputedStyle(el);
-      const bg = rgba(s.backgroundColor);
-      const parentBg = el.parentElement ? rgba(getComputedStyle(el.parentElement).backgroundColor) : [0, 0, 0, 0];
-      const ownBg = bg[3] > 0 && bg.join() !== parentBg.join();
-      const sides = parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0;
-      const ring = s.boxShadow && s.boxShadow !== "none";
-      return ownBg || sides || ring;
-    };
     for (const el of shown) {
       if (interactive.includes(el) || ["INPUT", "SELECT", "TEXTAREA", "IMG", "SVG", "CANVAS", "VIDEO", "HR"].includes(el.tagName.toUpperCase())) continue;
       const r = el.getBoundingClientRect();
@@ -308,7 +310,237 @@ function inspect({ width, touch }) {
       }
     }
   }
-  return findings;
+
+  // 8. Design consistency: the fonts, sizes, weights, colors, radii, shadows and spacing the page
+  //    really uses, and the drift a person notices: too many font families, controls left in the
+  //    browser's font, sizes or colors that are almost but not quite the same, spacing off the 2px
+  //    grid, uneven gaps in a repeated list, and blocks that start a few pixels off a shared edge.
+  const tally = (map, key, el) => {
+    const t = map.get(key) ?? { n: 0, el };
+    t.n++;
+    map.set(key, t);
+  };
+  const round = (v, step = 0.5) => Math.round(v / step) * step;
+  const fmt = (v) => `${Number(v.toFixed(2))}px`;
+  const familyOf = (stack) =>
+    stack.split(",")[0].trim().replace(/^["']|["']$/g, "")
+      // Font loaders rename a face ("__Inter_a1b2c3"); show the family it stands for.
+      .replace(/^_+/, "").replace(/(_Fallback)?_[0-9a-f]{5,}$/i, "").replace(/_/g, " ");
+  const CONTROLS = "button, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]), select, textarea";
+  const controls = shown.filter((el) => el.matches(CONTROLS));
+  const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  const typeEls = [...new Set([...shown.filter(ownText), ...controls])];
+
+  // Controls do not inherit the page font: without `font: inherit` they render in the browser's
+  // own (13.33px Arial in Chromium), which reads as a different typeface next to the page text.
+  const defaultFont = new Set();
+  for (const el of controls) {
+    const s = getComputedStyle(el);
+    const ps = getComputedStyle(el.parentElement || document.body);
+    const uaSize = Math.abs(parseFloat(s.fontSize) - 13.333) < 0.01 && Math.abs(parseFloat(ps.fontSize) - 13.333) >= 0.01;
+    if (s.fontFamily !== ps.fontFamily && (uaSize || /^(Arial|monospace)$/.test(s.fontFamily))) {
+      defaultFont.add(el);
+      add("control-font", el, `renders in the browser's font (${familyOf(s.fontFamily)} ${fmt(parseFloat(s.fontSize))}) instead of the page's (${familyOf(ps.fontFamily)} ${fmt(parseFloat(ps.fontSize))}); set font: inherit`);
+    }
+  }
+
+  const families = new Map(), weights = new Map(), sizes = new Map(), sizesByFamily = new Map();
+  for (const el of typeEls) {
+    const s = getComputedStyle(el);
+    const family = familyOf(s.fontFamily);
+    const size = round(parseFloat(s.fontSize), 0.01);
+    tally(families, family, el);
+    tally(weights, Number(s.fontWeight) || s.fontWeight, el);
+    tally(sizes, size, el);
+    if (defaultFont.has(el)) continue;
+    if (!sizesByFamily.has(family)) sizesByFamily.set(family, new Map());
+    tally(sizesByFamily.get(family), size, el);
+  }
+  const byUse = (map) => [...map.entries()].sort((a, b) => b[1].n - a[1].n);
+  if (families.size > 3) {
+    add("font-families", null, `${families.size} font families: ${byUse(families).map(([f, t]) => `${f} (${t.n})`).join(", ")}; most pages need 2 or 3 (text, headings, code)`);
+  }
+  // Two sizes of one family less than 1.5px apart look like a mistake, not a step of a scale.
+  for (const [family, map] of sizesByFamily) {
+    const list = [...map.entries()];
+    for (const [size, t] of list) {
+      const [common] = list.filter(([o, ot]) => Math.abs(o - size) > 0.01 && Math.abs(o - size) < 1.5 && ot.n > t.n).sort((a, b) => b[1].n - a[1].n);
+      if (common) {
+        add("near-sizes", t.el, `${family} at ${fmt(size)} (${t.n}) next to ${fmt(common[0])} (${common[1].n}): almost the same size; use one step of the scale`, `${family}|${size}|${common[0]}`);
+      }
+    }
+  }
+
+  // Colors in use, as text, backgrounds and borders. Two that differ by less than a person can see
+  // (CIE76 delta E under 1.5) are one color typed twice, often two definitions of one palette step.
+  const textColors = new Map(), backgrounds = new Map(), borders = new Map();
+  const hex = (c) => "#" + c.slice(0, 3).map((v) => v.toString(16).padStart(2, "0")).join("") + (c[3] < 1 ? Math.round(c[3] * 255).toString(16).padStart(2, "0") : "");
+  for (const el of typeEls) tally(textColors, hex(rgba(getComputedStyle(el).color)), el);
+  const radii = new Map(), shadows = new Map(), spacing = new Map(), gridSpacing = new Map();
+  for (const el of shown) {
+    const s = getComputedStyle(el);
+    const bg = rgba(s.backgroundColor);
+    if (bg[3] > 0) tally(backgrounds, hex(bg), el);
+    for (const side of ["Top", "Right", "Bottom", "Left"]) {
+      if (parseFloat(s[`border${side}Width`]) > 0 && s[`border${side}Style`] !== "none" && s[`border${side}Style`] !== "hidden") {
+        const c = rgba(s[`border${side}Color`]);
+        if (c[3] > 0) tally(borders, hex(c), el);
+      }
+    }
+    const r = el.getBoundingClientRect();
+    const radius = parseFloat(s.borderTopLeftRadius) || parseFloat(s.borderTopRightRadius) || parseFloat(s.borderBottomLeftRadius);
+    if (radius > 0 && (isSurface(el) || el.matches(CONTROLS) || el.tagName === "IMG")) {
+      tally(radii, radius >= Math.min(r.width, r.height) / 2 - 0.5 ? "pill" : round(radius), el);
+    }
+    if (s.boxShadow !== "none") tally(shadows, s.boxShadow, el);
+    // Spacing: padding, margins and gaps. Auto margins (a centered block) are not a spacing step.
+    const centered = Math.abs(parseFloat(s.marginLeft) - parseFloat(s.marginRight)) < 0.5;
+    for (const prop of ["paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "marginTop", "marginRight", "marginBottom", "marginLeft", "rowGap", "columnGap"]) {
+      if (prop.endsWith("Gap") && !/flex|grid/.test(s.display)) continue;
+      if ((prop === "marginLeft" || prop === "marginRight") && centered) continue;
+      const v = parseFloat(s[prop]);
+      if (!(v > 0)) continue;
+      // A value that is a simple fraction of the font size (0.5em, the browser's 0.67em heading
+      // margin) is set in em on purpose, so it is kept out of the 2px grid check.
+      const em = v / parseFloat(s.fontSize);
+      const emBased = [8, 12].some((d) => Math.abs(em * d - Math.round(em * d)) < 0.05);
+      tally(spacing, round(v, 0.01), el);
+      if (!emBased) tally(gridSpacing, round(v, 0.01), el);
+    }
+  }
+  const lab = (c) => {
+    const [r, g, b] = c.slice(0, 3).map((v, i) => v * c[3] + 255 * (1 - c[3])).map((v) => {
+      v /= 255;
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    });
+    const xyz = [(0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047, 0.2126 * r + 0.7152 * g + 0.0722 * b, (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883];
+    const [fx, fy, fz] = xyz.map((t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116));
+    return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
+  };
+  const parseHex = (h) => {
+    const v = h.slice(1).match(/../g).map((x) => parseInt(x, 16));
+    return [v[0], v[1], v[2], v.length > 3 ? v[3] / 255 : 1];
+  };
+  const allColors = new Map();
+  for (const map of [textColors, backgrounds, borders]) {
+    for (const [k, t] of map) {
+      const all = allColors.get(k) ?? { n: 0, el: t.el };
+      all.n += t.n;
+      allColors.set(k, all);
+    }
+  }
+  const colorList = byUse(allColors);
+  const nearPairs = [];
+  for (let i = 0; i < colorList.length; i++) {
+    for (let j = i + 1; j < colorList.length; j++) {
+      const [a, ta] = colorList[i], [b, tb] = colorList[j];
+      const [la, lb] = [lab(parseHex(a)), lab(parseHex(b))];
+      const dE = Math.hypot(la[0] - lb[0], la[1] - lb[1], la[2] - lb[2]);
+      if (dE > 0 && dE < 1.5) nearPairs.push({ a, b, ta, tb, dE });
+    }
+  }
+  for (const p of nearPairs.slice(0, 5)) {
+    add("near-colors", p.tb.el, `${p.b} (${p.tb.n}) and ${p.a} (${p.ta.n}) are almost the same color (delta E ${p.dE.toFixed(1)}); use one`, `${p.b}|${p.a}`);
+  }
+
+  // Spacing off the 2px grid (13px, 15px, 10.5px) shows up as edges and gaps that never line up.
+  // Steps under 8px (the inside of a badge or a button) are too small to see.
+  const offGrid = [...gridSpacing.entries()].filter(([v]) => v >= 8 && Math.abs(v - round(v, 2)) > 0.26).sort((a, b) => b[1].n - a[1].n);
+  for (const [v, t] of offGrid.slice(0, 5)) add("off-grid-spacing", t.el, `uses ${fmt(v)} spacing (${t.n} times), off the 2px grid the rest of the page follows`, String(v));
+
+  // Uneven gaps: three or more siblings of one kind (list items, or the same tag and classes) in a
+  // column or a row, with gaps that differ by more than 2px.
+  const inFlow = (el) => {
+    const s = getComputedStyle(el);
+    return !["absolute", "fixed"].includes(s.position) && !["inline", "contents"].includes(s.display) && s.transform === "none";
+  };
+  const parentsSeen = new Set();
+  for (const el of shown) {
+    const parent = el.parentElement;
+    if (!parent || parentsSeen.has(parent)) continue;
+    parentsSeen.add(parent);
+    const kids = [...parent.children].filter((k) => shownSet.has(k) && inFlow(k));
+    // List items are one kind whatever their classes; other siblings must share tag and classes.
+    const sig = (k) => (k.tagName === "LI" ? "LI" : `${k.tagName}.${[...k.classList].sort().join(".")}`);
+    for (let i = 0; i < kids.length;) {
+      let j = i;
+      while (j + 1 < kids.length && sig(kids[j + 1]) === sig(kids[i])) j++;
+      const run = kids.slice(i, j + 1);
+      i = j + 1;
+      if (run.length < 3) continue;
+      const rects = run.map((k) => k.getBoundingClientRect());
+      const column = rects.every((r, k) => k === 0 || r.top >= rects[k - 1].bottom - 1);
+      const row = rects.every((r, k) => k === 0 || (Math.abs(r.top - rects[k - 1].top) < 2 && r.left >= rects[k - 1].right - 1));
+      if (!column && !row) continue;
+      const gaps = rects.slice(1).map((r, k) => (column ? r.top - rects[k].bottom : r.left - rects[k].right));
+      if (Math.max(...gaps) - Math.min(...gaps) > 2) {
+        add("uneven-gaps", parent, `${run.length} ${run[0].tagName.toLowerCase()} items ${column ? "stacked" : "in a row"} with gaps of ${gaps.map((g) => Math.round(g)).join(", ")}px; make them equal`);
+      }
+    }
+  }
+
+  // Near-miss edges: blocks whose start edge is 2 to 4px off an edge that more blocks in the same
+  // card or panel share. Text counts from where its letters start; a card, image or control from
+  // its outer edge. Items that follow something on the same line (a nav item, the second card in a
+  // row) are left out.
+  const rtl = getComputedStyle(document.body).direction === "rtl";
+  const outOfFlow = (el) => {
+    for (let n = el; n && n !== document.body; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (["absolute", "fixed", "sticky"].includes(s.position) || s.transform !== "none") return true;
+    }
+    return false;
+  };
+  const follows = (el) => {
+    for (let n = el; n && n.parentElement && n !== document.body; n = n.parentElement) {
+      const r = n.getBoundingClientRect();
+      for (let p = n.previousElementSibling; p; p = p.previousElementSibling) {
+        if (!shownSet.has(p)) continue;
+        const q = p.getBoundingClientRect();
+        const before = rtl ? q.left >= r.right - 1 : q.right <= r.left + 1;
+        if (before && q.bottom > r.top + 1 && q.top < r.bottom - 1) return true;
+      }
+    }
+    return false;
+  };
+  const edges = new Map();
+  for (const el of shown) {
+    const s = getComputedStyle(el);
+    if (["inline", "contents", "table-cell", "table-row"].includes(s.display)) continue;
+    const r = el.getBoundingClientRect();
+    const media = ["IMG", "VIDEO", "CANVAS"].includes(el.tagName) || (el.tagName.toLowerCase() === "svg" && r.width >= 24);
+    const box = isSurface(el) || media || el.matches(CONTROLS);
+    const text = !box && ownText(el) && !["center", "right", "end", "-webkit-center"].includes(s.textAlign);
+    if (!box && !text) continue;
+    if (r.width < 24 || outOfFlow(el) || follows(el)) continue;
+    const inset = text ? (rtl ? parseFloat(s.paddingRight) + parseFloat(s.borderRightWidth) : parseFloat(s.paddingLeft) + parseFloat(s.borderLeftWidth)) : 0;
+    const edge = round(rtl ? vw - r.right + inset : r.left + inset);
+    let context = el.parentElement;
+    while (context && context !== document.body && !isSurface(context)) context = context.parentElement;
+    if (!edges.has(context)) edges.set(context, new Map());
+    tally(edges.get(context), edge, el);
+  }
+  for (const group of edges.values()) {
+    const edgeList = [...group.entries()];
+    for (const [edge, t] of edgeList) {
+      const near = edgeList.filter(([e, o]) => Math.abs(e - edge) >= 2 && Math.abs(e - edge) <= 4 && o.n >= 3 && o.n > t.n).sort((a, b) => b[1].n - a[1].n)[0];
+      if (near) {
+        add("misaligned", t.el, `${t.n === 1 ? "starts" : `${t.n} blocks start`} at ${fmt(edge)}, ${fmt(Math.abs(near[0] - edge))} off the ${fmt(near[0])} edge that ${near[1].n} blocks beside it share`);
+      }
+    }
+  }
+
+  const list = (map, unit = "") => [...map.entries()].sort((a, b) => (typeof a[0] === "number" && typeof b[0] === "number" ? a[0] - b[0] : b[1].n - a[1].n)).map(([k, t]) => ({ value: typeof k === "number" ? `${Number(k.toFixed(2))}${unit}` : k, uses: t.n }));
+  const design = {
+    fonts: byUse(families).map(([family, t]) => ({ family, uses: t.n })),
+    sizes: list(sizes, "px"),
+    weights: list(weights),
+    colors: { text: textColors.size, background: backgrounds.size, border: borders.size, all: allColors.size },
+    radii: list(radii, "px"),
+    shadows: shadows.size,
+    spacing: list(spacing, "px"),
+  };
+  return { findings, design };
 }
 
 // Runs inside the page: a style snapshot of the focused element, its parent and pseudo-elements.
@@ -360,6 +592,7 @@ try {
 }
 fs.mkdirSync(outDir, { recursive: true });
 const results = [];
+const design = {};
 const consoleErrors = new Set();
 for (const width of widths) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, hasTouch: width < 1024 });
@@ -372,7 +605,9 @@ for (const width of widths) {
   await page.waitForTimeout(300);
   const shot = path.join(outDir, `${width}${scheme === "dark" ? "-dark" : ""}.png`);
   await page.screenshot({ path: shot, fullPage: true });
-  for (const f of await page.evaluate(inspect, { width, touch: width < 1024 })) results.push({ width, ...f });
+  const measured = await page.evaluate(inspect, { width, touch: width < 1024 });
+  for (const f of measured.findings) results.push({ width, ...f });
+  design[width] = measured.design;
   if (width === Math.max(...widths)) for (const f of await focusFindings(page)) results.push({ width, ...f });
   await context.close();
 }
@@ -382,17 +617,34 @@ for (const message of consoleErrors) results.push({ width: null, rule: "console-
 // Group the same finding across widths.
 const grouped = new Map();
 for (const r of results) {
-  const key = `${r.rule}|${r.where}|${r.rule === "tap-target" || r.rule === "off-column" || r.rule === "uneven-edges" || r.rule === "overflow" ? "" : r.message}`;
-  const g = grouped.get(key) ?? { ...r, widths: [] };
+  // Rules whose numbers change with the width are grouped by element alone, with the first message.
+  const byElement = ["tap-target", "off-column", "uneven-edges", "overflow", "control-font", "uneven-gaps", "misaligned"].includes(r.rule);
+  const key = `${r.rule}|${r.where}|${byElement ? "" : (r.key ?? r.message)}`;
+  const { key: _, ...finding } = r;
+  const g = grouped.get(key) ?? { ...finding, widths: [] };
   if (r.width) g.widths.push(r.width);
   grouped.set(key, g);
 }
 const list = [...grouped.values()];
-if (flag("json")) console.log(JSON.stringify({ url, scheme, screenshots: outDir, findings: list }, null, 2));
+const widest = Math.max(...widths);
+if (flag("json")) console.log(JSON.stringify({ url, scheme, screenshots: outDir, findings: list, design }, null, 2));
 else {
   for (const f of list) {
     const at = f.widths.length ? `${f.widths.join(", ")}px` : "all";
-    console.log(`${at.padEnd(22)} ${f.rule.padEnd(13)} ${f.where}\n${" ".repeat(37)}${f.message}`);
+    console.log(`${at.padEnd(22)} ${f.rule.padEnd(17)} ${f.where}\n${" ".repeat(41)}${f.message}`);
+  }
+  // What the page uses, at the widest width: the numbers to compare with the design system.
+  const d = design[widest];
+  if (d) {
+    const values = (items, max = 16) => items.slice(0, max).map((i) => i.value).join(", ") + (items.length > max ? `, and ${items.length - max} more` : "");
+    console.log(`\nDesign at ${widest}px`);
+    console.log(`  fonts     ${d.fonts.map((f) => `${f.family} (${f.uses})`).join(", ") || "none"}`);
+    console.log(`  sizes     ${values(d.sizes)}`);
+    console.log(`  weights   ${values(d.weights)}`);
+    console.log(`  colors    ${d.colors.all} (${d.colors.text} text, ${d.colors.background} background, ${d.colors.border} border)`);
+    console.log(`  radii     ${values(d.radii) || "none"}`);
+    console.log(`  shadows   ${d.shadows}`);
+    console.log(`  spacing   ${values(d.spacing, 20) || "none"}`);
   }
   console.log(`\n${list.length} findings. Screenshots: ${path.relative(process.cwd(), outDir) || "."}/${widths.join(".png, ")}.png${scheme === "dark" ? " (dark)" : ""}`);
 }

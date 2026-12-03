@@ -42,7 +42,7 @@ In Claude Code, the skills come as two plugins. `vaneui` also connects the [Vane
 |---|---|
 | [`frontend-development`](./plugins/web-ui/skills/frontend-development/SKILL.md) | Builds and changes frontends: follows the project's design system, or picks a specific direction for new UI, then builds to a floor of semantic HTML, keyboard access, contrast, states, performance and clear copy. Based on Anthropic's `frontend-design` skill. |
 | [`responsive-layout`](./plugins/web-ui/skills/responsive-layout/SKILL.md) | Lays out screens that hold up from 320 to 1280px: one page column, a spacing scale, what each row does when the screen narrows, and eight screen patterns with desktop and phone sketches. |
-| [`ui-check`](./plugins/web-ui/skills/ui-check/SKILL.md) | Opens the page in a real browser at 390, 768, 1024 and 1280px, saves screenshots and reports sideways scroll, clipped text, small tap targets, missing names, low contrast, blocks off the page column and hidden focus. |
+| [`ui-check`](./plugins/web-ui/skills/ui-check/SKILL.md) | Opens the page in a real browser at 390, 768, 1024 and 1280px, saves screenshots and reports sideways scroll, clipped text, small tap targets, missing names, low contrast, blocks off the page column and hidden focus. Measures the design too: stray font families and sizes, near-duplicate colors, spacing off the scale, uneven gaps and edges out of line, with an inventory of every font, color, radius and shadow. |
 
 **For VaneUI projects** (plugin `vaneui`):
 
