@@ -14,12 +14,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `web-ui` Claude Code plugin with three skills for any framework:
   - `frontend-development`: follow the project's design system or pick a specific direction for new UI, then build to a floor of structure, keyboard and screen reader access, contrast, forms, states, responsive layout, performance and copy, and check the result in a browser. Based on Anthropic's `frontend-design` skill (Apache License 2.0, kept in the skill's folder with a notice of the changes).
   - `responsive-layout`: the page column, spacing, what each row does when the screen narrows, grids, sidebars and tables, and eight screen patterns with desktop and phone sketches.
-  - `ui-check`: a Playwright script that opens a page at 390, 768, 1024 and 1280px, saves screenshots and reports sideways scroll, clipped text, words split across lines, small tap targets, missing names and labels, low contrast, blocks off the page column, uneven stacked blocks, hidden focus and console errors.
+  - `ui-check`: a Playwright script that opens a page at 360, 768, 1024 and 1280px, saves screenshots and reports sideways scroll, clipped text, words split across lines, small tap targets, missing names and labels, low contrast, blocks off the page column, uneven stacked blocks, hidden focus and console errors.
 - `vaneui-layout` skill: the VaneUI page column, spacing and responsive props, and eight complete screen recipes, each rendered and checked at four widths.
 - `vaneui-review` skill: a checker script that reports repeated defaults, classes that have a prop, a padded `Stack` in a padded surface, a stacked `Row` whose cards shrink, a `Field` with no control, unnamed icon buttons, buttons that submit a form by accident, clickable cards, nested interactive elements and raw flex `div`s, with file and line; then a check of the rendered page.
 - Tests for both checker scripts (`tests/run.mjs`) with fixtures, run in CI.
 - `evals/`: the prompts and results of agent tests with and without the new skills.
 - `ui-check`: design-consistency checks on the rendered page: controls in the browser's own font, more than three font families, font sizes and colors a step apart from a common one, spacing off the 2px grid, uneven gaps between like items, and start edges 2 to 4px off an edge that the blocks beside them share. After the findings it prints the fonts, sizes, weights, colors, radii, shadows and spacing in use with their counts (`design` in the JSON output).
+- `ui-check`: five more checks, for problems that agents without the skill caught in a review test and agents with it missed: short values in a table cell (IDs, dates, amounts) that wrap onto two lines, columns of amounts aligned left, icons squeezed in a flex row, a page with no `main` landmark, and alerts (`role="alert"`) already on the page when it loads.
+
+### Changed
+
+- `ui-check` and the skills that point to it check phones at 360px instead of 390px, the narrowest common phone width. Table values and header buttons that fit at 390px can wrap or overflow at 360px and 375px.
 
 ### Fixed
 

@@ -91,5 +91,5 @@ These have no prop, so `className` is the right place: widths and max widths (`w
 ## 8. Check before you finish
 
 1. If the `vaneui-review` skill is installed, run its checker on the files you changed. It reports a `Stack` inside a padded surface, a stacked `Row` whose cards shrink, and classes that have a prop.
-2. Open the page at 390, 768, 1024 and 1280px, and one pixel below each breakpoint you used (767, 1023). With the `ui-check` skill, run its script. Otherwise look: nothing scrolls sideways, stacked cards fill the column, every block shares its edges, the primary action is visible on a phone.
+2. Open the page at 360, 768, 1024 and 1280px, and one pixel below each breakpoint you used (767, 1023). With the `ui-check` skill, run its script. Otherwise look: nothing scrolls sideways, stacked cards fill the column, every block shares its edges, the primary action is visible on a phone.
 3. Tell the user which widths you checked and what changes at each breakpoint.

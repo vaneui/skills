@@ -89,7 +89,7 @@ These hold for every screen, new or existing, and are not optional.
 
 ## 4. Check it in a browser
 
-1. Run the app and open the page. Look at it at 390, 768, 1024 and 1280px. If the `ui-check` skill is installed, run its script; it reports sideways scroll, clipped text, small tap targets, missing names, low contrast and hidden focus, and saves screenshots.
+1. Run the app and open the page. Look at it at 360, 768, 1024 and 1280px. If the `ui-check` skill is installed, run its script; it reports sideways scroll, clipped text, small tap targets, missing names, low contrast and hidden focus, and saves screenshots.
 2. Tab through the page once. Try the empty, error and long-content cases.
 3. Compare the result with your plan. Fix what drifted, then remove one decoration.
 4. Report what you built, the choices you made and why, the widths you checked, and anything left undone.

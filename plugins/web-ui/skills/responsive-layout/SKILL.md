@@ -62,11 +62,11 @@ Action rows: on a phone, put the primary action where the thumb is, full width o
 
 ## 8. Breakpoints
 
-Use the project's breakpoints. Know whether its responsive styles are mobile-first (they add styles above a width) or desktop-first (they change styles below a width), because that decides which version is the base. Check each layout on both sides of every breakpoint it uses, at a 390px phone, and at 320px for the extreme case.
+Use the project's breakpoints. Know whether its responsive styles are mobile-first (they add styles above a width) or desktop-first (they change styles below a width), because that decides which version is the base. Check each layout on both sides of every breakpoint it uses, at a 360px phone, and at 320px for the extreme case.
 
 ## 9. Check before you finish
 
-Open the page at 390, 768, 1024 and 1280px. If the `ui-check` skill is installed, run its script: it reports sideways scroll, clipped text, cards off the page column and stacked items with uneven edges. Otherwise look for these yourself, at least at 390px:
+Open the page at 360, 768, 1024 and 1280px. If the `ui-check` skill is installed, run its script: it reports sideways scroll, clipped text, cards off the page column and stacked items with uneven edges. Otherwise look for these yourself, at least at 360px:
 
 - Nothing scrolls sideways; no text is cut off.
 - Every block shares the page column's edges; stacked cards fill it.

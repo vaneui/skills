@@ -14,7 +14,7 @@ Eight common screens, each with a desktop and a phone sketch, the structure, wha
 ## App shell
 
 ```
-Desktop (1280)                           Phone (390)
+Desktop (1280)                           Phone (360)
 +--------------------------------------+ +----------------------+
 | Logo   Search........   (?) (Avatar) | | (=) Title     (Avatar)|
 +---------+----------------------------+ +----------------------+

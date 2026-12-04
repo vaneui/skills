@@ -39,10 +39,13 @@ The checker reads code, not intent. Read the changed files once more for what it
 - Fields in one `Row` where only some have help or error text need `<Row itemsStart>`.
 - Overlays (`Modal`, `Popup`, `Menu`) render in a portal: dark mode on a wrapper `div` does not reach them, only `data-theme` on `<html>` does.
 - Only one stylesheet: `@vaneui/ui/css`, or `@vaneui/ui/tokens` plus `@vaneui/ui/vars` in a Tailwind build. Never both setups.
+- An `Alert` that is on the page when it loads (a notice, a banner) takes `polite`. The default `role="alert"` makes a screen reader read it out at once, over everything else; keep it for a message that answers what the user just did, such as a failed save.
+
+The checker and this list cover VaneUI's own rules, not the whole review. Still read the page as for any review: what each control does, what a screen reader hears (a `main` landmark, headings in order, decorative icons hidden), and whether the content is right.
 
 ## 2. Check the rendered page
 
-Static checks miss what only shows up in the browser. If the `ui-check` skill is installed, run its script on the page you changed. Otherwise open the page at 390, 768, 1024 and 1280px and look:
+Static checks miss what only shows up in the browser. If the `ui-check` skill is installed, run its script on the page you changed. Otherwise open the page at 360, 768, 1024 and 1280px and look:
 
 - Nothing scrolls sideways and no text is cut off.
 - On a phone, cards and panels share the same left and right edges, and stacked cards fill the width.

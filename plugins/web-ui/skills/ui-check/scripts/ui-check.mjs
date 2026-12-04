@@ -5,7 +5,7 @@
 // seen, and console errors. It also measures design consistency (font families and sizes, colors,
 // spacing, gaps and edges) and prints an inventory of the fonts, colors, radii and shadows in use.
 //
-//   node ui-check.mjs <url> [--widths 390,768,1024,1280] [--out .ui-check] [--dark] [--json] [--strict]
+//   node ui-check.mjs <url> [--widths 360,768,1024,1280] [--out .ui-check] [--dark] [--json] [--strict]
 //
 // Needs Playwright with Chromium, resolved from the current project first.
 
@@ -22,11 +22,11 @@ const option = (name, fallback) => {
 };
 const target = args.find((a, i) => !a.startsWith("--") && !(i > 0 && ["--widths", "--out"].includes(args[i - 1])));
 if (!target || flag("help")) {
-  console.log("usage: node ui-check.mjs <url or .html file> [--widths 390,768,1024,1280] [--out .ui-check] [--dark] [--json] [--strict]");
+  console.log("usage: node ui-check.mjs <url or .html file> [--widths 360,768,1024,1280] [--out .ui-check] [--dark] [--json] [--strict]");
   process.exit(target ? 0 : 2);
 }
 const url = /^[a-z]+:\/\//i.test(target) ? target : pathToFileURL(path.resolve(target)).href;
-const widths = option("widths", "390,768,1024,1280").split(",").map(Number).filter((w) => w > 0);
+const widths = option("widths", "360,768,1024,1280").split(",").map(Number).filter((w) => w > 0);
 const outDir = path.resolve(option("out", ".ui-check"));
 const scheme = flag("dark") ? "dark" : "light";
 
@@ -311,7 +311,113 @@ function inspect({ width, touch }) {
     }
   }
 
-  // 8. Design consistency: the fonts, sizes, weights, colors, radii, shadows and spacing the page
+  // 8. Tables: a short value in a cell (an ID, a date, an amount) that wraps onto a second line, and
+  //    a column of numbers aligned to the start, where digits of different lengths do not line up.
+  const ltr = getComputedStyle(document.body).direction !== "rtl";
+  const linesOf = (node) => {
+    range.selectNodeContents(node);
+    const tops = [...range.getClientRects()].filter((r) => r.width > 0).map((r) => r.top).sort((a, b) => a - b);
+    let lines = 0;
+    let last = -Infinity;
+    for (const top of tops) {
+      if (top > last + 4) {
+        lines++;
+        last = top;
+      }
+    }
+    return lines;
+  };
+  // One finding per column: the first value that wraps, and how many more do.
+  const headerOf = (cell) => {
+    const table = cell.closest("table");
+    const header = table?.tHead?.rows[table.tHead.rows.length - 1];
+    return cell.tagName === "TD" && header?.cells[cell.cellIndex] ? header.cells[cell.cellIndex] : null;
+  };
+  const wrapped = new Map();
+  for (const cell of shown.filter((el) => el.matches("td, [role=cell], [role=gridcell]"))) {
+    const text = textOf(cell).replace(/\s+/g, " ");
+    // A value, not a phrase: up to 20 characters and 3 words, at least a quarter of them digits.
+    const digits = (text.match(/\d/g) || []).length;
+    if (!text || text.length > 20 || text.split(" ").length > 3 || digits * 4 < text.replace(/ /g, "").length || splitIn.has(cell)) continue;
+    const texts = [];
+    const cellWalker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    for (let n = cellWalker.nextNode(); n; n = cellWalker.nextNode()) if (n.data.trim()) texts.push(n);
+    if (!texts.some((n) => linesOf(n) > 1)) continue;
+    const column = headerOf(cell) ?? cell;
+    const w = wrapped.get(column) ?? { text, n: 0 };
+    w.n++;
+    wrapped.set(column, w);
+  }
+  for (const [column, w] of wrapped) {
+    const where = column.matches("th") ? ` in the "${textOf(column)}" column` : "";
+    add("wrapped-cell", column, `"${w.text}"${w.n > 1 ? ` and ${w.n - 1} more` : ""}${where} wrap${w.n > 1 ? "" : "s"} onto two lines; keep short values such as IDs, dates and amounts on one line`);
+  }
+  const NUMBER = /^[-+−(]?\s*[$€£¥₹]?\s*\d[\d,.\u00a0\u202f ]*(\s*(%|[$€£¥₹]|[A-Za-z]{1,3}))?\)?$/;
+  const QUANTITY = /[$€£¥₹%.,]|\d\s*[A-Za-z]/;
+  // Lengths and durations in a reference table (12px, 0.5rem, 200ms) are settings, not data to compare.
+  const SETTING = /\d\s*(px|r?em|pt|ch|ex|vh|vw|fr|deg|m?s)$/i;
+  for (const table of shown.filter((el) => el.tagName === "TABLE")) {
+    if (!ltr) break;
+    const rows = [...table.tBodies].flatMap((b) => [...b.rows]);
+    if (rows.length < 2 || rows.some((r) => [...r.cells].some((c) => c.colSpan > 1 || c.rowSpan > 1))) continue;
+    const header = table.tHead?.rows[table.tHead.rows.length - 1];
+    const columns = Math.max(...rows.map((r) => r.cells.length));
+    for (let c = 0; c < columns; c++) {
+      const cells = rows.map((r) => r.cells[c]).filter((cell) => cell && cell.tagName === "TD" && !/^[-–—]?$/.test(textOf(cell)));
+      const values = cells.map((cell) => textOf(cell).replace(/\s+/g, " "));
+      if (values.length < 2 || !values.every((v) => NUMBER.test(v)) || values.every((v) => SETTING.test(v))) continue;
+      if (!values.some((v) => QUANTITY.test(v)) && new Set(values.map((v) => v.length)).size === 1) continue; // same-length IDs or years
+      const align = getComputedStyle(cells[0]).textAlign;
+      if (!["start", "left", "-webkit-left", "justify", "-webkit-auto"].includes(align)) continue;
+      const slack = cells.some((cell) => {
+        const s = getComputedStyle(cell);
+        range.selectNodeContents(cell);
+        return cell.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight) - range.getBoundingClientRect().width > 4;
+      });
+      if (!slack) continue; // the values fill the column, so the alignment cannot be seen
+      const name = header?.cells[c] ? textOf(header.cells[c]) : `column ${c + 1}`;
+      add("number-align", header?.cells[c] ?? cells[0], `the "${name}" column holds numbers aligned left; right-align it with tabular figures so the digits line up`);
+    }
+  }
+
+  // 9. Squeezed icons: an icon drawn in a box narrower or shorter than its own shape, usually an
+  //    icon in a flex row that shrank to make room for its neighbours.
+  // An icon squeezed to no width at all is not in `shown`, so this walks every element.
+  for (const el of all) {
+    const tag = el.tagName.toLowerCase();
+    if (tag !== "svg" && tag !== "img") continue;
+    const r = el.getBoundingClientRect();
+    const st = getComputedStyle(el);
+    if (st.display === "none" || st.visibility === "hidden" || !(r.height > 0) || hiddenRoots.some((h) => h.contains(el))) continue;
+    if (Math.max(r.width, r.height) > 64 || (tag === "svg" && el.parentElement?.closest("svg"))) continue;
+    let ratio = 0;
+    if (tag === "svg") {
+      if (el.getAttribute("preserveAspectRatio") === "none") continue;
+      const vb = el.viewBox?.baseVal;
+      const [w, h] = vb && vb.width && vb.height ? [vb.width, vb.height] : [parseFloat(el.getAttribute("width")), parseFloat(el.getAttribute("height"))];
+      if (w > 0 && h > 0) ratio = w / h;
+    } else if (el.naturalWidth && el.naturalHeight && st.objectFit === "fill") {
+      ratio = el.naturalWidth / el.naturalHeight;
+    }
+    const box = r.width / r.height;
+    if (ratio && (box < ratio * 0.75 || box > ratio / 0.75)) {
+      add("squeezed-icon", el, `drawn in a ${Math.round(r.width)}x${Math.round(r.height)}px box that does not fit its shape; stop it from shrinking (flex-shrink: 0) or give it a width and a height`);
+    }
+  }
+
+  // 10. Landmarks and live regions: a page with no main landmark, and an alert that is already on
+  //     the page when it loads, which screen readers read out at once and over anything else.
+  if (!document.querySelector("main, [role=main]")) {
+    add("no-main", null, "the page has no main landmark; put the page's own content in <main> so screen reader users can jump to it");
+  }
+  const ASSERTIVE = '[role="alert"], [aria-live="assertive"]';
+  const alerts = [...shown, ...hiddenRoots].filter((el) => el.matches(ASSERTIVE) && textOf(el) && !el.parentElement?.closest(ASSERTIVE));
+  if (alerts.length) {
+    const what = alerts.length > 1 ? `${alerts.length} alerts are` : "an alert is";
+    add("alert-on-load", alerts[0], `${what} on the page when it loads, so screen readers interrupt with ${alerts.length > 1 ? "them" : "it"}; a notice takes role="status" or no live region, and role="alert" is for a message that answers what the user just did`);
+  }
+
+  // 11. Design consistency: the fonts, sizes, weights, colors, radii, shadows and spacing the page
   //    really uses, and the drift a person notices: too many font families, controls left in the
   //    browser's font, sizes or colors that are almost but not quite the same, spacing off the 2px
   //    grid, uneven gaps in a repeated list, and blocks that start a few pixels off a shared edge.
@@ -618,7 +724,7 @@ for (const message of consoleErrors) results.push({ width: null, rule: "console-
 const grouped = new Map();
 for (const r of results) {
   // Rules whose numbers change with the width are grouped by element alone, with the first message.
-  const byElement = ["tap-target", "off-column", "uneven-edges", "overflow", "control-font", "uneven-gaps", "misaligned"].includes(r.rule);
+  const byElement = ["tap-target", "off-column", "uneven-edges", "overflow", "control-font", "uneven-gaps", "misaligned", "squeezed-icon", "wrapped-cell"].includes(r.rule);
   const key = `${r.rule}|${r.where}|${byElement ? "" : (r.key ?? r.message)}`;
   const { key: _, ...finding } = r;
   const g = grouped.get(key) ?? { ...finding, widths: [] };

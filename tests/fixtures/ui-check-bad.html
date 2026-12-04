@@ -6,7 +6,7 @@
 <title>ui-check fixture with known problems</title>
 <style>
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #111; background: #fff; }
-  main { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+  .page { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
   .card { border: 1px solid #ccc; border-radius: 12px; padding: 16px; }
   .wide { width: 520px; }
   .clip { width: 120px; height: 24px; overflow: hidden; white-space: nowrap; }
@@ -24,10 +24,13 @@
   .list .late { margin-top: 20px; }
   .nudge { margin-left: 3px; }
   button.plain { outline: none; border: 1px solid #333; background: #fff; padding: 8px 12px; }
+  .invoices { table-layout: fixed; width: 260px; border-collapse: collapse; }
+  .squeeze { display: flex; align-items: center; gap: 16px; }
+  .squeeze button { font: inherit; white-space: nowrap; border: 1px solid #333; background: #fff; padding: 8px 12px; }
 </style>
 </head>
 <body>
-<main>
+<div class="page">
   <div class="card"><h1>Settings</h1><p class="faint">This grey text is too light to read.</p></div>
   <div class="card inset">This card sits inside a second inset.</div>
   <div class="card"><div class="clip">A label that is far too long for its box</div></div>
@@ -43,8 +46,17 @@
   <div class="card odd"><p class="almost">Fifteen pixels in a color one step off the body text.</p></div>
   <ul class="list"><li>One</li><li>Two</li><li class="late">Three</li><li>Four</li></ul>
   <div class="card"><p>First line</p><p>Second line</p><p>Third line</p><p class="nudge">Nudged line</p></div>
+  <div class="card" role="alert">Prices change on January 1.</div>
+  <div class="card">
+    <table class="invoices">
+      <colgroup><col style="width: 60px"><col style="width: 60px"><col></colgroup>
+      <thead><tr><th>Invoice</th><th>Date</th><th>Amount</th></tr></thead>
+      <tbody><tr><td>INV-2041</td><td>Nov 1, 2026</td><td>$24.00</td></tr><tr><td>INV-1987</td><td>Oct 1, 2026</td><td>$1,240.00</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card squeeze"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M20 6 9 17l-5-5" fill="none" stroke="#111" stroke-width="2"/></svg><p>Cancel your subscription at any time. Your data stays for thirty days after that.</p><button type="button">Cancel subscription</button></div>
   <div class="card wide">A fixed-width block wider than a phone.</div>
-</main>
+</div>
 <script>console.error("fixture: something failed");</script>
 </body>
 </html>

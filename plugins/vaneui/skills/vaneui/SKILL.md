@@ -92,7 +92,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Form field with label, help and error | `Field` around a control, or `<Field type="email" label="Email" />` |
 | Controls | `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` + `RadioGroup`, `Switch` |
 | One choice out of a few (a filter, a view switch) | `SegmentedControl` + `SegmentedControlItem`, with an `aria-label`. `value` / `defaultValue` / `onChange` as on `RadioGroup` |
-| Message | `Alert` (`role="alert"`, or `polite` for `role="status"`) |
+| Message | `Alert` (`role="alert"`, read out at once). A notice that is there when the page loads takes `polite` (`role="status"`) |
 | Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`; `indeterminate` for unknown length) |
 | Loading placeholder | `skeleton` on a component or a container: text turns into bars and controls into shapes in the same layout. `Skeleton` for an area with no component (a chart) |
 | Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` |

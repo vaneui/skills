@@ -54,6 +54,7 @@ if (!only || only === "ui") {
   expect("ui-check finds every rule in ui-check-bad.html", run(script, [fixture("ui-check-bad.html"), "--out", out("bad")]).findings.map((f) => f.rule), [
     "overflow", "clipped-text", "split-word", "no-label", "no-name", "tap-target", "contrast", "off-column", "uneven-edges", "focus-hidden", "console-error",
     "control-font", "font-families", "near-sizes", "near-colors", "off-grid-spacing", "uneven-gaps", "misaligned",
+    "wrapped-cell", "number-align", "squeezed-icon", "no-main", "alert-on-load",
   ]);
   expect("ui-check finds nothing in ui-check-good.html", run(script, [fixture("ui-check-good.html"), "--out", out("good")]).findings.map((f) => f.rule), []);
 }
