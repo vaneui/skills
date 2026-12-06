@@ -4,7 +4,8 @@ name: Sync the Skill References
 # (component defaults and the class to prop map) from the docs corpus of the VaneUI MCP server
 # (vaneui/mcp, resources/ on main). That corpus follows the latest stable @vaneui/ui
 # release and the deployed docs, so the skill describes what `npm install @vaneui/ui`
-# gives. When the references changed and the checks pass, it commits them to main.
+# gives. It also pins the @vaneui/mcp version that plugins/vaneui/.mcp.json starts to the
+# latest release on npm. When something changed and the checks pass, it commits it to main.
 on:
   # After the corpus sync in vaneui/mcp (04:23 UTC), off the top of the hour.
   schedule:
@@ -42,18 +43,23 @@ jobs:
       - name: Rebuild the references
         run: node scripts/sync-references.mjs .mcp-source/resources
 
+      # The plugin starts an exact @vaneui/mcp version (the Claude plugin directory requires
+      # one); move it to the latest release on npm.
+      - name: Pin the MCP server version
+        run: node scripts/pin-mcp-version.mjs "$(npm view @vaneui/mcp version)"
+
       - name: Check the skills
         run: node scripts/check.mjs
 
       - name: Commit and push
         run: |
           if git diff --quiet -- plugins; then
-            echo "References are up to date."
+            echo "References and MCP version are up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add plugins
-          git commit -m "chore: sync the skill references from vaneui/mcp@$(git -C .mcp-source rev-parse --short HEAD)"
+          git commit -m "chore: sync the skill references and MCP version from vaneui/mcp@$(git -C .mcp-source rev-parse --short HEAD)"
           git pull --rebase --autostash origin "$GITHUB_REF_NAME"
           git push origin "HEAD:$GITHUB_REF_NAME"

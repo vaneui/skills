@@ -25,6 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The `vaneui` plugin starts an exact `@vaneui/mcp` release (`npx -y @vaneui/mcp@1.3.11`) instead of whatever is newest on npm at each start, and the daily sync moves it to each new release. The Claude plugin directory accepts only pinned packages.
 - `ui-check` and the skills that point to it check phones at 360px instead of 390px, the narrowest common phone width. Table values and header buttons that fit at 390px can wrap or overflow at 360px and 375px.
 
 ### Fixed

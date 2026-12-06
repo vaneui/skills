@@ -2,6 +2,8 @@
 // Checks every skill in plugins/*/skills/: the SKILL.md frontmatter, that SKILL.md stays short
 // enough to load in full, that each `references/...` path SKILL.md names exists, and
 // that every relative Markdown link in the skill resolves to a file inside the skill's folder.
+// It also checks that every package a plugin's .mcp.json starts with `npx` has an exact
+// version, which the Claude plugin directory requires.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -67,6 +69,22 @@ for (const { name, dir } of skillDirs) {
       const target = path.resolve(path.dirname(file), m[1]);
       if (!fs.existsSync(target)) errors.push(`${path.relative(repo, file)}: broken link ${m[1]}`);
       else if (path.relative(dir, target).startsWith("..")) errors.push(`${path.relative(repo, file)}: ${m[1]} leaves the skill's folder`);
+    }
+  }
+}
+
+// Packages that a plugin's MCP servers start with npx need an exact version (`pkg@1.2.3`):
+// the Claude plugin directory blocks a range, `@latest` or no version.
+for (const plugin of fs.readdirSync(pluginsDir)) {
+  const file = path.join(pluginsDir, plugin, ".mcp.json");
+  if (!fs.existsSync(file)) continue;
+  /** @type {{ mcpServers?: Record<string, { command?: string, args?: string[] }> }} */
+  const config = JSON.parse(fs.readFileSync(file, "utf8"));
+  for (const [server, { command, args = [] }] of Object.entries(config.mcpServers ?? {})) {
+    if (command !== "npx") continue;
+    const pkg = args.find((a) => !a.startsWith("-"));
+    if (!pkg || !/^(@[\w.-]+\/)?[\w.-]+@\d+\.\d+\.\d+$/.test(pkg)) {
+      errors.push(`plugins/${plugin}/.mcp.json: server "${server}" runs ${pkg ?? "npx"} without an exact version (node scripts/pin-mcp-version.mjs <version>)`);
     }
   }
 }

@@ -20,6 +20,7 @@ node scripts/check.mjs                                # frontmatter, SKILL.md le
 node tests/run.mjs                                    # both checker scripts against the fixtures (needs typescript and playwright)
 npx tsc -p .                                          # type-check the scripts' JSDoc (needs typescript, playwright and @types/node)
 node scripts/sync-references.mjs ../mcp/resources     # rebuild the references from a vaneui/mcp checkout
+node scripts/pin-mcp-version.mjs 1.3.11                # pin the @vaneui/mcp version in plugins/vaneui/.mcp.json
 npx -y skills@1 add . --list                          # what the skills CLI finds
 claude plugin validate .                              # marketplace and plugin manifests
 ```
@@ -30,6 +31,7 @@ Run `check.mjs`, `tests/run.mjs`, `npx tsc -p .` and `claude plugin validate .` 
 
 - Scripts are plain `.mjs` that run with `node` and need no build step, because a skill is copied into a project as a folder. Type them with JSDoc (`@param`, `@typedef`, `@type`); `tsconfig.json` checks them with `strict` on, and a new script goes in its `include`.
 - `plugins/vaneui/skills/vaneui/references/` and `plugins/vaneui/skills/vaneui-review/scripts/vaneui-data.json` are generated. Never edit them by hand: fix the source (the vaneui docs or the vaneui/mcp corpus) or `scripts/sync-references.mjs`.
+- `plugins/vaneui/.mcp.json` starts an exact `@vaneui/mcp` version, because the Claude plugin directory blocks an `npx` package without one. The sync workflow moves it to the latest npm release every day, and `check.mjs` fails on an unpinned `npx` package.
 - A skill is installed as one folder, so it never links outside its folder. Name another skill in plain text ("the `ui-check` skill") instead.
 - `frontend-development` is derived from Anthropic's Apache 2.0 `frontend-design` skill. Keep its `LICENSE.txt`, and record further changes in its `NOTICE.md`.
 - Every `vaneui-layout` recipe is one complete component. After changing one, render it at 360, 768, 1024 and 1280px and run `ui-check` on it; `tests/run.mjs` runs the code checker on all of them.
