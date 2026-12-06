@@ -86,11 +86,12 @@ Run the checks before you open a pull request:
 ```bash
 node scripts/check.mjs           # every skill: frontmatter, length, links
 node tests/run.mjs               # both checker scripts against the fixtures, and the recipes
+npx tsc -p .                     # the scripts' JSDoc types
 npx -y skills@1 add . --list
 claude plugin validate .
 ```
 
-`tests/run.mjs` needs `typescript` and `playwright` installed (`npm install --no-save typescript playwright`, then `npx playwright install chromium`).
+`tests/run.mjs` needs `typescript` and `playwright` installed, and the type check also needs `@types/node` (`npm install --no-save typescript@5 playwright @types/node`, then `npx playwright install chromium`). The scripts are plain JavaScript with JSDoc types, so they run with `node` and need no build step.
 
 Do not edit `references/` by hand: fix the docs in [vaneui/vaneui](https://github.com/vaneui/vaneui) or [vaneui/web](https://github.com/vaneui/web), or the sync script. Changes are listed in the [changelog](./CHANGELOG.md).
 

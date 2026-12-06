@@ -21,6 +21,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
+/**
+ * A row of component-props.json. `component` names the component on a page that documents several.
+ * @typedef {{ component?: string, category: string, prop: string, isDefault?: boolean, isCommon?: boolean }} PropRow
+ */
+
 const SITE = "https://vaneui.com";
 const ROOT_FILES = ["component-usage.md", "prop-to-tailwind-mapping.md"];
 // Corpus files that do not belong in the skill: the library's own CLAUDE.md sections
@@ -37,10 +42,14 @@ const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const outDir = path.join(repo, "plugins/vaneui/skills/vaneui/references");
 const checkerData = path.join(repo, "plugins/vaneui/skills/vaneui-review/scripts/vaneui-data.json");
 
+/** @type {Record<string, PropRow[]>} */
 const props = JSON.parse(fs.readFileSync(path.join(source, "component-props.json"), "utf8"));
 const files = fs.readdirSync(source).filter((f) => f.endsWith(".md") && !SKIP_FILES.has(f)).sort();
 
-/** Where each corpus file lands, relative to references/. */
+/**
+ * Where each corpus file lands, relative to references/.
+ * @type {Map<string, string>}
+ */
 const placement = new Map();
 for (const file of files) {
   const text = fs.readFileSync(path.join(source, file), "utf8");
@@ -53,6 +62,8 @@ for (const file of files) {
  * A site link (/docs/<category>/<slug>, or ./<slug> relative to the page on the site)
  * becomes a relative link to the reference file, or a vaneui.com URL when the skill has
  * no copy of that page.
+ * @param {string} text
+ * @param {string} fromRel
  */
 function rewriteLinks(text, fromRel) {
   return text.replace(/\]\(((?:\/|\.{1,2}\/)[^)\s]*)\)/g, (match, href) => {
@@ -68,6 +79,7 @@ function rewriteLinks(text, fromRel) {
   });
 }
 
+/** @param {string} text */
 function plainFences(text) {
   return text.replace(/^(\s*```(?:tsx|jsx))\s+(?:demo|hide|setup)\b.*$/gm, "$1");
 }
@@ -75,30 +87,41 @@ function plainFences(text) {
 /**
  * The rows of a component-props.json entry by component, in page order. Rows of a page
  * with one props table name no component, and come back under `undefined`.
+ * @param {PropRow[]} entries
  */
 function byComponent(entries) {
+  /** @type {Map<string | undefined, PropRow[]>} */
   const tables = new Map();
   for (const p of entries) {
-    if (!tables.has(p.component)) tables.set(p.component, []);
-    tables.get(p.component).push(p);
+    let rows = tables.get(p.component);
+    if (!rows) tables.set(p.component, (rows = []));
+    rows.push(p);
   }
   return tables;
 }
 
-/** One line per category, component-specific categories first. */
+/**
+ * One line per category, component-specific categories first.
+ * @param {PropRow[]} entries
+ */
 function propLines(entries) {
+  /** @type {Map<string, string[]>} */
   const groups = new Map();
   for (const p of entries) {
     const key = `${p.isCommon ? 1 : 0}\u0000${p.category}`;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(`\`${p.prop}\`${p.isDefault ? "*" : ""}`);
+    let list = groups.get(key);
+    if (!list) groups.set(key, (list = []));
+    list.push(`\`${p.prop}\`${p.isDefault ? "*" : ""}`);
   }
   return [...groups.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([key, list]) => `- **${key.split("\u0000")[1]}**: ${list.join(", ")}`);
 }
 
-/** A compact prop list, with one list for each component when the page documents several. */
+/**
+ * A compact prop list, with one list for each component when the page documents several.
+ * @param {PropRow[]} entries
+ */
 function propSection(entries) {
   const tables = [...byComponent(entries)];
   const body = tables.length === 1
@@ -120,7 +143,7 @@ function propSection(entries) {
 fs.rmSync(outDir, { recursive: true, force: true });
 let count = 0;
 for (const file of files) {
-  const rel = placement.get(file);
+  const rel = /** @type {string} */ (placement.get(file));
   let text = fs.readFileSync(path.join(source, file), "utf8");
   text = plainFences(rewriteLinks(text, rel));
   if (rel.startsWith("components/")) {
@@ -135,13 +158,17 @@ for (const file of files) {
 }
 console.log(`Wrote ${count} files to ${path.relative(process.cwd(), outDir) || outDir}`);
 
-/** JSX names for a component-props.json key: `icon-button` is IconButton, `grid` is Grid2 to Grid6. */
+/**
+ * JSX names for a component-props.json key: `icon-button` is IconButton, `grid` is Grid2 to Grid6.
+ * @param {string} key
+ */
 function jsxNames(key) {
   if (key === "grid") return ["Grid2", "Grid3", "Grid4", "Grid5", "Grid6"];
   if (key === "navlink") return ["NavLink"];
   return [key.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("")];
 }
 // `| \`prop\` | \`class\` |` rows of the mapping table, for single-token classes only.
+/** @type {Record<string, string>} */
 const classes = {};
 const mapping = fs.readFileSync(path.join(source, "prop-to-tailwind-mapping.md"), "utf8");
 for (const m of mapping.matchAll(/^\| `(\w+)` \| `([^`]+)`/gm)) {
@@ -152,6 +179,7 @@ for (const m of mapping.matchAll(/^\| `(\w+)` \| `([^`]+)`/gm)) {
 // Per component: its defaults, and which of the mapped props it takes (a class is only
 // reported when the component has the prop that replaces it).
 const mappedProps = new Set(Object.values(classes));
+/** @type {Record<string, { defaults: string[], props: string[] }>} */
 const components = {};
 for (const [key, entries] of Object.entries(props).sort(([a], [b]) => a.localeCompare(b))) {
   for (const [component, rows] of byComponent(entries)) {

@@ -12,7 +12,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 
+/**
+ * @typedef {import("typescript").Node} TsNode
+ * @typedef {import("typescript").JsxElement | import("typescript").JsxSelfClosingElement} JsxEl
+ * @typedef {import("typescript").JsxAttribute} JsxAttr
+ * @typedef {{ file: string, line: number, rule: string, message: string }} Finding
+ */
+
 const args = process.argv.slice(2);
+/** @param {string} name */
 const flag = (name) => args.includes(`--${name}`);
 const inputs = args.filter((a) => !a.startsWith("--"));
 if (flag("help")) {
@@ -20,6 +28,7 @@ if (flag("help")) {
   process.exit(0);
 }
 
+/** @returns {typeof import("typescript")} */
 function loadTypeScript() {
   for (const base of [path.join(process.cwd(), "noop.js"), import.meta.url]) {
     try {
@@ -30,9 +39,15 @@ function loadTypeScript() {
   process.exit(2);
 }
 const ts = loadTypeScript();
+/** @type {{ components: Record<string, { defaults: string[], props: string[] }>, classes: Record<string, string> }} */
 const data = JSON.parse(fs.readFileSync(new URL("./vaneui-data.json", import.meta.url), "utf8"));
 
 const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", "coverage"]);
+/**
+ * @param {string} target
+ * @param {string[]} files
+ * @returns {string[]}
+ */
 function collect(target, files) {
   const stat = fs.statSync(target);
   if (stat.isFile()) {
@@ -49,11 +64,14 @@ const files = (inputs.length ? inputs : ["."]).flatMap((t) => collect(t, []));
 
 // Components that pad their content by default. A Card built from parts leaves the padding to
 // them, so CardHeader, CardBody and CardFooter are the padded surfaces there (Modal likewise).
+/** @type {Set<string | undefined>} */
 const LAYOUT_SURFACES = new Set(["Card", "Stack", "CardHeader", "CardBody", "CardFooter", "ModalHeader", "ModalBody", "ModalFooter"]);
 const CONTROL_PROPS = ["type", "textInput", "textarea", "select", "checkbox", "switch", "radiogroup"];
 const STACK_PROPS = ["mobileStack", "tabletStack", "desktopStack"];
 const ALIGN_PROPS = ["itemsStretch", "itemsStart", "itemsEnd", "itemsBaseline"];
+/** @type {Set<string | undefined>} */
 const FILL_KIDS = new Set(["Card", "Stack", "Col", "Section", "Grid2", "Grid3", "Grid4", "Grid5", "Grid6", "Field", "Input", "Textarea", "Select", "Table", "Alert"]);
+/** @type {Set<string | undefined>} */
 const INTERACTIVE = new Set(["Button", "IconButton", "NavLink", "Link", "MenuItem", "ModalCloseButton"]);
 const COLOR = /^(?:[a-z-]+:)*(?:bg|text|border|ring|outline|fill|stroke|from|to|via)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone|white|black)(?:-\d{2,3})?(?:\/\d+)?$|^(?:[a-z-]+:)*(?:bg|text|border)-\[#[0-9a-fA-F]{3,8}\]$/;
 const FONT_SIZE = /^text-(?:xs|sm|base|lg|xl|[2-9]xl)$|^text-\[\d/;
@@ -61,15 +79,22 @@ const SPACING_ALL = /^(?:gap|p)-(?:\d|\[)/;
 // A grid template that Grid2 to Grid6 cannot express: custom or more than six columns, or rows.
 const CUSTOM_GRID = /(?:^|:)grid-(?:rows-|cols-(?![1-6]$))/;
 
+/** @type {Finding[]} */
 const findings = [];
 for (const file of files) {
   const text = fs.readFileSync(file, "utf8");
   if (!/@vaneui\/ui/.test(text)) continue;
   const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith(".jsx") ? ts.ScriptKind.JSX : ts.ScriptKind.TSX);
+  /**
+   * @param {TsNode} node
+   * @param {string} rule
+   * @param {string} message
+   */
   const report = (node, rule, message) =>
     findings.push({ file: path.relative(process.cwd(), file) || file, line: sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1, rule, message });
 
   // Local name -> VaneUI component name, from `import { Button as B } from "@vaneui/ui"`.
+  /** @type {Map<string, string>} */
   const vane = new Map();
   for (const st of sf.statements) {
     if (!ts.isImportDeclaration(st) || !/^["']@vaneui\/ui(\/[\w-]+)?["']$/.test(st.moduleSpecifier.getText(sf))) continue;
@@ -80,26 +105,49 @@ for (const file of files) {
   }
   if (!vane.size) continue;
 
+  /**
+   * @param {TsNode} n
+   * @returns {n is JsxEl}
+   */
   const isElement = (n) => ts.isJsxElement(n) || ts.isJsxSelfClosingElement(n);
+  /** @param {JsxEl} n */
   const opening = (n) => (ts.isJsxElement(n) ? n.openingElement : n);
+  /** @param {JsxEl} n */
   const tagText = (n) => opening(n).tagName.getText(sf);
+  /** @param {JsxEl} n */
   const component = (n) => vane.get(tagText(n));
+  /** @param {JsxEl} n */
   const attrs = (n) => opening(n).attributes.properties.filter(ts.isJsxAttribute);
+  /** @param {JsxAttr} a */
   const attrName = (a) => a.name.getText(sf);
+  /**
+   * @param {JsxEl} n
+   * @param {string} name
+   */
   const attr = (n, name) => attrs(n).find((a) => attrName(a) === name);
+  /**
+   * @param {JsxEl} n
+   * @param {string} name
+   */
   const has = (n, name) => {
     const a = attr(n, name);
     if (!a) return false;
     const init = a.initializer;
     return !(init && ts.isJsxExpression(init) && init.expression?.kind === ts.SyntaxKind.FalseKeyword);
   };
+  /** @param {JsxAttr} a */
   const isTrue = (a) => !a.initializer || (ts.isJsxExpression(a.initializer) && a.initializer.expression?.kind === ts.SyntaxKind.TrueKeyword);
+  /** @param {JsxEl} n */
   const hasSpread = (n) => opening(n).attributes.properties.some(ts.isJsxSpreadAttribute);
+  /** @param {JsxAttr | undefined} a */
   const stringValue = (a) => (a?.initializer && ts.isStringLiteral(a.initializer) ? a.initializer.text : undefined);
+  /** @param {JsxEl} n */
   const classTokens = (n) => {
     const a = attr(n, "className");
     if (!a?.initializer) return [];
+    /** @type {string[]} */
     const out = [];
+    /** @param {TsNode} x */
     const visit = (x) => {
       if (ts.isStringLiteral(x) || ts.isNoSubstitutionTemplateLiteral(x)) out.push(...x.text.split(/\s+/));
       else if (ts.isTemplateExpression(x)) {
@@ -112,25 +160,37 @@ for (const file of files) {
     return out.filter(Boolean);
   };
   // Child elements, including the ones returned from {list.map(...)} or a ternary.
+  /** @param {JsxEl} n */
   const kids = (n) => {
     if (!ts.isJsxElement(n)) return [];
+    /** @type {JsxEl[]} */
     const out = [];
+    // Returns nothing: forEachChild stops at the first callback that returns a value.
+    /** @param {TsNode} x */
     const visit = (x) => {
-      if (isElement(x)) return out.push(x);
-      if (ts.isJsxFragment(x)) return x.children.forEach(visit);
-      ts.forEachChild(x, visit);
+      if (isElement(x)) out.push(x);
+      else if (ts.isJsxFragment(x)) x.children.forEach(visit);
+      else ts.forEachChild(x, visit);
     };
     n.children.forEach(visit);
     return out;
   };
+  /** @param {JsxEl} n */
   const textChildren = (n) => ts.isJsxElement(n) && n.children.some((c) => (ts.isJsxText(c) && c.text.trim()) || ts.isJsxExpression(c));
+  /** @param {JsxEl} n */
   const cardHasParts = (n) => kids(n).some((k) => /^Card(Header|Body|Footer)$/.test(component(k) ?? ""));
+  /** @param {JsxEl} n */
   const padded = (n) => {
     const c = component(n);
     if (!LAYOUT_SURFACES.has(c) || has(n, "noPadding")) return false;
     return !(c === "Card" && cardHasParts(n));
   };
 
+  /**
+   * @param {TsNode} node
+   * @param {JsxEl[]} ancestors
+   * @returns {void}
+   */
   const walk = (node, ancestors) => {
     if (!isElement(node)) return ts.forEachChild(node, (c) => walk(c, ancestors));
     const name = component(node);
@@ -154,7 +214,7 @@ for (const file of files) {
         else if (SPACING_ALL.test(token)) message = `className "${token}": gap and padding follow the size prop; use xs to xl, or noGap / noPadding`;
         if (message && !seen.has(message)) {
           seen.add(message);
-          report(attr(node, "className"), "class-has-prop", `<${name}> ${message}`);
+          report(/** @type {JsxAttr} */ (attr(node, "className")), "class-has-prop", `<${name}> ${message}`);
         }
       }
 
@@ -218,6 +278,7 @@ findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 if (flag("json")) console.log(JSON.stringify(findings, null, 2));
 else {
   for (const f of findings) console.log(`${f.file}:${f.line}  ${f.rule}  ${f.message}`);
+  /** @type {Record<string, number>} */
   const counts = {};
   for (const f of findings) counts[f.rule] = (counts[f.rule] ?? 0) + 1;
   const summary = Object.entries(counts).map(([r, n]) => `${n} ${r}`).join(", ");

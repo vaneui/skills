@@ -9,8 +9,14 @@ import path from "node:path";
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const pluginsDir = path.join(repo, "plugins");
 const MAX_SKILL_LINES = 500;
+/** @type {string[]} */
 const errors = [];
 
+/**
+ * Every file under `dir`.
+ * @param {string} dir
+ * @returns {string[]}
+ */
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)],
@@ -35,7 +41,7 @@ for (const { name, dir } of skillDirs) {
   if (!fm) errors.push(`${name}/SKILL.md: no frontmatter`);
   else {
     const fields = Object.fromEntries(
-      fm[1].split("\n").map((l) => /^(\w+):\s*(.*)$/.exec(l)).filter(Boolean).map((m) => [m[1], m[2]]),
+      fm[1].split("\n").map((l) => /^(\w+):\s*(.*)$/.exec(l)).filter((m) => m !== null).map((m) => [m[1], m[2]]),
     );
     if (fields.name !== name) errors.push(`${name}/SKILL.md: name "${fields.name}" must match the folder name`);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.name ?? "")) errors.push(`${name}/SKILL.md: name must be kebab-case`);

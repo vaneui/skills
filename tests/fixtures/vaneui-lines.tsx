@@ -1,6 +1,6 @@
 // Cases checked line by line: each line the checker must report ends with an `expect` comment
 // that names its rules, and every other line must be left alone.
-import { Button, Card, CardBody, Col, Menu, MenuItem, ModalBody, Spinner, Stack, Text } from "@vaneui/ui";
+import { Button, Card, CardBody, Col, Menu, MenuItem, ModalBody, Row, Spinner, Stack, Text } from "@vaneui/ui";
 
 export function Lines({ busy }: { busy: boolean }) {
   return (
@@ -33,6 +33,11 @@ export function Lines({ busy }: { busy: boolean }) {
       <div className="grid md:grid-cols-12"><Text>Twelve columns</Text></div>
       <div className="grid grid-rows-2"><Text>Rows</Text></div>
       <div className="grid grid-cols-3 gap-4"><Text>Three columns</Text></div> {/* expect: raw-layout */}
+
+      {/* Both branches of a ternary are children: the Card in the second one shrinks once stacked. */}
+      <Row mobileStack> {/* expect: stacked-row-shrinks */}
+        {busy ? <Text>Loading</Text> : <Card>Ready</Card>}
+      </Row>
     </Col>
   );
 }

@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Tests for both checker scripts (`tests/run.mjs`) with fixtures, run in CI.
 - `evals/`: the prompts and results of agent tests with and without the new skills.
 - `ui-check`: design-consistency checks on the rendered page: controls in the browser's own font, more than three font families, font sizes and colors a step apart from a common one, spacing off the 2px grid, uneven gaps between like items, and start edges 2 to 4px off an edge that the blocks beside them share. After the findings it prints the fonts, sizes, weights, colors, radii, shadows and spacing in use with their counts (`design` in the JSON output).
+- Type checking for the scripts: they stay plain `.mjs` that run with `node`, now with JSDoc types that `tsc` checks in strict mode (`tsconfig.json`, a CI step).
 - `ui-check`: five more checks, for problems that agents without the skill caught in a review test and agents with it missed: short values in a table cell (IDs, dates, amounts) that wrap onto two lines, columns of amounts aligned left, icons squeezed in a flex row, a page with no `main` landmark, and alerts (`role="alert"`) already on the page when it loads.
 
 ### Changed
@@ -29,6 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - `vaneui` references and checker data: a page that documents several components (Menu, Avatar, Breadcrumb, SegmentedControl) listed one component's props for all of them, so the checker told people to drop `sm`, `wFull` or `noShadow` from a Menu and missed the dropdown's own defaults. Each component now has its own prop list and checker entry.
+- `vaneui-review` checker: an element in the second branch of a ternary (`{busy ? <Text /> : <Card />}`) was never looked at as a child, so a stacked `Row` whose `Card` sits there was not reported.
 - `vaneui-review` checker: no `aria-label` request for a Spinner or Progress marked `aria-hidden`, no raw-layout report for a grid with a custom template or more than six columns, and a padded `Stack` inside a Card or Modal part (`CardBody`, `ModalBody`, ...) is now reported like one inside the surface.
 - `ui-check`: a code block or table that scrolls sideways and is focusable only for keyboard scrolling is no longer reported as a small tap target.
 - `ui-check`: an element whose outline is removed (`outline: none`) with nothing in its place is now reported as `focus-hidden`; the outline's width and color still changed on focus, so it used to pass.

@@ -1,7 +1,7 @@
 name: Test
 
-# Checks every skill, that the skills CLI finds them, and that the two checker scripts
-# report what the fixtures expect, on every pull request and on main.
+# Checks every skill, that the skills CLI finds them, the types of the scripts, and that the
+# two checker scripts report what the fixtures expect, on every pull request and on main.
 on:
   pull_request:
   push:
@@ -37,10 +37,16 @@ jobs:
         run: npx -y skills@1 add . --list
 
       # No package.json on purpose: the scripts load these from the project they check.
+      # @types/node is for the type check only.
       - name: Install the checkers' dependencies
         run: |
-          npm install --no-save --no-package-lock typescript@5 playwright@1
+          npm install --no-save --no-package-lock typescript@5 playwright@1 @types/node@24
           npx playwright install --with-deps chromium
+
+      # The scripts stay plain .mjs, so people run them with node and no build step;
+      # their JSDoc types are checked here (tsconfig.json).
+      - name: Type-check the scripts
+        run: npx tsc -p .
 
       - name: Test the checker scripts
         run: node tests/run.mjs

@@ -1,6 +1,6 @@
 ---
 name: vaneui-layout
-description: Lay out pages and screens with VaneUI (@vaneui/ui) so they hold up at phone, tablet and desktop widths. Gives the page column, spacing and responsive props to use, and eight complete recipes (app shell, settings, dashboard, list and detail, data table, pricing, sign-in, landing sections) that render without layout bugs at 390 to 1280px. Use when building a new page or screen with VaneUI, restructuring a VaneUI layout, or fixing one that breaks on mobile.
+description: Lay out pages and screens with VaneUI (@vaneui/ui) so they hold up at phone, tablet and desktop widths. Gives the page column, spacing and responsive props to use, and eight complete recipes (app shell, settings, dashboard, list and detail, data table, pricing, sign-in, landing sections) that render without layout bugs at 360 to 1280px. Use when building a new page or screen with VaneUI, restructuring a VaneUI layout, or fixing one that breaks on mobile.
 ---
 
 # VaneUI layout
