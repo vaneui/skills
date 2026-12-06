@@ -78,7 +78,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 |---|---|
 | Action | `Button` (`href` makes it a link) |
 | Icon-only action | `IconButton` with an `aria-label` |
-| Sidebar, header or tab navigation | `NavLink` (`active` sets `aria-current="page"`). Add `wFit` in a horizontal row |
+| Sidebar, header or tab navigation | `NavLink` (`active` sets `aria-current="page"`). Add `wFit` in a horizontal row. `glide` on the `Row` / `Col` around them slides one pill between the links |
 | Link inside text | `Link` (`external` adds `target` and `rel`) |
 | Bordered content block | `Card` with `CardHeader`, `CardBody`, `CardFooter`. `href` makes the whole card a link |
 | Page section, page width | `Section` > `Container` |
@@ -88,6 +88,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Status label / tag | `Badge` / `Chip` (`<Badge success dot>` adds a status dot) |
 | Person or team picture | `Avatar` (`src`, else the initials of `name`); `AvatarGroup` overlaps several, `max` adds a "+N" |
 | Page trail | `Breadcrumb` + `BreadcrumbItem`. The last item is the current page |
+| Expandable sections (FAQ, settings groups) | `Accordion` + `AccordionItem` (`title`; one item open at a time unless `multiple`). Keep buttons out of the `title` |
 | Inline code, shortcut, highlight | `Code`, `Kbd`, `Mark` |
 | Form field with label, help and error | `Field` around a control, or `<Field type="email" label="Email" />` |
 | Controls | `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` + `RadioGroup`, `Switch` |
