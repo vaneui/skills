@@ -21,6 +21,8 @@ The trigger must accept a ref. `Button`, `IconButton`, `Badge`, `Link` and the o
 
 Tooltip takes [Popup](./popup.md) props directly (size, appearance, variant, shape, placement, `arrow`, `offset`, `className` and the rest), and they style the label. Its own props are `content`, `open`, `defaultOpen`, `onOpenChange`, `openDelay` (default `300`), `closeDelay` (default `100`), `popupProps`, `popupId` and `disabled`.
 
+From `@vaneui/ui` 1.8.6 an open tooltip sits in the browser's top layer, like a [Popup](./popup.md#top-layer), so no `z-index` on the page covers it. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. See [Top layer and stacking](./modal.md#top-layer-and-stacking).
+
 ## Keyboard and pointer
 
 A tooltip that only opens on hover is invisible to keyboard users, so Tooltip opens on focus too. Tab to the second button to see it.
@@ -196,7 +198,8 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`
 - **Placement**: `placeTop`*, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
-- **Shape**: `pill`, `sharp`, `rounded`*
+- **Scroll Fade**: `scrollFade`
+- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`

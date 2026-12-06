@@ -336,6 +336,23 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 </Stack>
 ```
 
+## Scroll shadow and edge fade
+
+`scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later.
+
+```tsx
+<Stack scrollFade overflowYAuto flexNoWrap noPadding className="h-40 w-56">
+  <Text>Item 1</Text>
+  <Text>Item 2</Text>
+  <Text>Item 3</Text>
+  <Text>Item 4</Text>
+  <Text>Item 5</Text>
+  <Text>Item 6</Text>
+  <Text>Item 7</Text>
+  <Text>Item 8</Text>
+</Stack>
+```
+
 ## Frequently asked questions
 
 ### Why does my Stack have less padding on a phone?
@@ -360,7 +377,9 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`*, `rounded`
+- **Scroll Fade**: `scrollFade`
+- **Scroll Shadow**: `scrollShadow`
+- **Shape**: `pill`, `sharp`*, `rounded`, `squircle`
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`

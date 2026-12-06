@@ -242,6 +242,8 @@ To label an icon-only trigger, wrap it in a [Tooltip](./tooltip.md) and pass the
 
 A menu that is taller than the space on screen scrolls inside its popup. Add `clampHeight` to cap the scrolling area at a maximum height that follows the menu's size. Scrolling needs `@vaneui/ui` 1.6.0 or later: before that, the last items ran off the screen.
 
+From 1.8.6 a menu taller than the room on both sides of its trigger takes the roomier side and scrolls inside itself, placed by the browser, the same as any [Popup](./popup.md#popups-taller-than-the-room). The `--popup-scroll-max-height` variable earlier releases wrote is gone. Browsers without anchor positioning (before Safari 26 and Firefox 147) get a small script that places the menu on open, on scroll and resize, and when it changes size. Menu dropdowns fade their scrolling edges by default (`scrollFade`, 1.8.6 or later, in browsers with scroll-driven animations).
+
 ```tsx
 <Menu clampHeight trigger={<Button>City</Button>}>
   {['Honolulu', 'Anchorage', 'Los Angeles', 'Denver', 'Chicago', 'New York', 'Halifax', 'London', 'Berlin', 'Athens', 'Dubai', 'Karachi', 'Dhaka', 'Bangkok', 'Shanghai', 'Tokyo', 'Sydney', 'Auckland'].map((city) => (
@@ -249,6 +251,10 @@ A menu that is taller than the space on screen scrolls inside its popup. Add `cl
   ))}
 </Menu>
 ```
+
+## Top layer
+
+From `@vaneui/ui` 1.8.6, an open Menu dropdown sits in the browser's top layer, as a manual popover, so a sticky header or a widget with a higher `z-index` no longer covers it. A menu opened from a dialog sits above the dialog. Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack by `z-index`. See [Top layer and stacking](./modal.md#top-layer-and-stacking).
 
 ## Advanced props
 
@@ -302,7 +308,8 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`
 - **Placement**: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`*, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
-- **Shape**: `pill`, `sharp`, `rounded`*
+- **Scroll Fade**: `scrollFade`*
+- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
@@ -346,7 +353,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`
@@ -388,7 +395,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*
+- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`

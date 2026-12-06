@@ -1,0 +1,198 @@
+---
+componentKey: accordion
+propsTables: Accordion=accordion.main, AccordionItem=accordion.item
+importPath: 'import { Accordion, AccordionItem } from "@vaneui/ui"'
+sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/accordion/Accordion.tsx
+since: 1.8.6
+---
+
+Accordion shows a group of titled rows that expand to reveal their content, such as an FAQ or a set of settings. Each `AccordionItem` is a native `<details>` element, so the browser owns the open state, the Enter and Space keys on the row, and find-in-page. For a panel that stays fully visible, use a [Card](./card.md). Accordion and AccordionItem need `@vaneui/ui` 1.8.6 or later.
+
+## One item open at a time
+
+The items of an Accordion share a generated `name`, so opening one closes the other. Give an item a `title` for its row and put the content inside it. Wrap the content in `Text` or other components: the item adds the padding.
+
+```tsx
+<Accordion>
+  <AccordionItem title="What does it cost?" defaultOpen>
+    <Text>Nothing: the library is open source.</Text>
+  </AccordionItem>
+  <AccordionItem title="Can I theme it?">
+    <Text>Yes, through ThemeProvider or CSS variables.</Text>
+  </AccordionItem>
+  <AccordionItem title="Does it work with Next.js?">
+    <Text>Yes. The components render on the server and on the client.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+`name` on the Accordion sets the group name yourself, for two Accordions that should share one open item.
+
+## Several items open with multiple
+
+`multiple` drops the shared name, so every item opens and closes on its own.
+
+```tsx
+<Accordion multiple>
+  <AccordionItem title="Shipping" defaultOpen>
+    <Text>Orders leave the warehouse within two days.</Text>
+  </AccordionItem>
+  <AccordionItem title="Returns" defaultOpen>
+    <Text>Unused items can be returned within 30 days.</Text>
+  </AccordionItem>
+  <AccordionItem title="Warranty">
+    <Text>Every product carries a one-year warranty.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## Open by default and controlled items
+
+`defaultOpen` opens an item on first render and leaves the rest to the browser. For a controlled item, pass `open` and `onOpenChange`, which receives the new open state.
+
+```tsx
+const [open, setOpen] = useState(true);
+
+return (
+  <Col>
+    <Button onClick={() => setOpen(!open)}>{open ? 'Close' : 'Open'} the item</Button>
+    <Accordion>
+      <AccordionItem title="Controlled item" open={open} onOpenChange={setOpen}>
+        <Text>The button and the row change the same state.</Text>
+      </AccordionItem>
+    </Accordion>
+  </Col>
+);
+```
+
+## Disabled items
+
+`disabled` on an item keeps it closed and out of reach of the pointer and the keyboard.
+
+```tsx
+<Accordion>
+  <AccordionItem title="Available">
+    <Text>This item opens.</Text>
+  </AccordionItem>
+  <AccordionItem title="Locked" disabled>
+    <Text>This content is not reachable.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## Variants
+
+The variant goes on the Accordion. `outline` (default) draws the border and the dividers, `ghost` keeps the dividers only, and `filled` tints the group.
+
+```tsx
+<Col>
+  <Accordion>
+    <AccordionItem title="Outline" defaultOpen><Text>Border and dividers.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+  <Accordion ghost>
+    <AccordionItem title="Ghost" defaultOpen><Text>Dividers only.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+  <Accordion filled>
+    <AccordionItem title="Filled" defaultOpen><Text>A tinted group.</Text></AccordionItem>
+    <AccordionItem title="Second row"><Text>More content.</Text></AccordionItem>
+  </Accordion>
+</Col>
+```
+
+## Sizes
+
+Accordion comes in `xs`, `sm`, `md` (default), `lg` and `xl`. The items follow the size of the Accordion, so you set it once.
+
+```tsx
+<Col>
+  <Accordion xs>
+    <AccordionItem title="Extra small" defaultOpen><Text>Compact rows.</Text></AccordionItem>
+  </Accordion>
+  <Accordion>
+    <AccordionItem title="Medium" defaultOpen><Text>The default size.</Text></AccordionItem>
+  </Accordion>
+  <Accordion xl>
+    <AccordionItem title="Extra large" defaultOpen><Text>Roomy rows.</Text></AccordionItem>
+  </Accordion>
+</Col>
+```
+
+## Appearances and shapes
+
+Accordion takes the appearance props (`accent`, `success`, `danger` and the rest) and the shape props (`pill`, `sharp`, `squircle`) like [Card](./card.md).
+
+```tsx
+<Accordion accent sharp>
+  <AccordionItem title="Accent and sharp" defaultOpen>
+    <Text>The border and the focus ring take the accent color.</Text>
+  </AccordionItem>
+  <AccordionItem title="Second row">
+    <Text>More content.</Text>
+  </AccordionItem>
+</Accordion>
+```
+
+## Height animation and find-in-page
+
+Where the browser supports `::details-content` (Chrome 131, Safari 26), the item animates its height as it opens and closes. Elsewhere, and with reduced motion, it opens at once. Because the content is real DOM inside a `<details>`, find-in-page opens a closed item that contains the match.
+
+## Keep controls out of the title
+
+The whole row is the toggle, so a button or link inside `title` would trigger both actions. Put buttons and links in the item content.
+
+```tsx
+<Accordion>
+  <AccordionItem title="Billing" defaultOpen>
+    <Text>Your next invoice is due on the first of the month.</Text>
+    <Row>
+      <Button>Download invoice</Button>
+      <Button secondary>Change plan</Button>
+    </Row>
+  </AccordionItem>
+</Accordion>
+```
+
+## All props
+
+Boolean props by category, one list for each of `Accordion`, `AccordionItem`. `*` marks a default; pass at most one value per category.
+
+### Accordion
+
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Multiple**: `multiple`
+- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Strong Border**: `strongBorder`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`*, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`*, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+
+### AccordionItem
+
+- **Disabled**: `disabled`
+- **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Show**: `desktopShow`, `tabletShow`, `mobileShow`

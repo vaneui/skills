@@ -185,7 +185,7 @@ Boolean props by category, one list for each of `Avatar`, `AvatarGroup`. `*` mar
 - **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`*, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- **Shape**: `pill`*, `sharp`, `rounded`
+- **Shape**: `pill`*, `sharp`, `rounded`, `squircle`
 - **Shrink**: `noShrink`*
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
