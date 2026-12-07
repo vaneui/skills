@@ -36,7 +36,8 @@ Run `check.mjs`, `tests/run.mjs`, `npx tsc -p .` and `claude plugin validate .` 
 - `frontend-development` is derived from Anthropic's Apache 2.0 `frontend-design` skill. Keep its `LICENSE.txt`, and record further changes in its `NOTICE.md`.
 - Every `vaneui-layout` recipe is one complete component. After changing one, render it at 360, 768, 1024 and 1280px and run `ui-check` on it; `tests/run.mjs` runs the code checker on all of them.
 - `SKILL.md` is hand-written. Keep it under 500 lines (it is loaded in full when the skill fires) and keep the rules in it true for the latest stable `@vaneui/ui`. When the library changes a default or a prop name, update `SKILL.md` in the same release cycle.
-- A skill's `name` matches its folder name, in kebab-case. Its `description` says what it does and when to use it, under 1024 characters.
+- A skill's `name` matches its folder name, in kebab-case. Its `description` says what it does and when to use it, under 1024 characters. Write each frontmatter field on one line, and put a value in double quotes when it holds `: ` or ` #`: the Claude plugin directory blocks a skill whose frontmatter a YAML parser rejects, while Claude Code itself loads it. `check.mjs` enforces this.
+- Each plugin has a square icon at `.claude-plugin/icon.png` (512 to 2048px, solid background so it shows on light and dark pages), named in `plugin.json` with its `documentationUrl` and `supportUrl`. The directory takes the icon only once, when the plugin is first submitted.
 - The VaneUI component rules apply to every example: VaneUI props, not Tailwind classes, and no props that repeat a default.
 
 ## Third-party UI frameworks

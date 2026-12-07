@@ -1,6 +1,6 @@
 ---
 name: responsive-layout
-description: Use when writing or changing the layout of a web page or screen (rows, grids, sidebars, tables, forms, cards, headers) so it holds up at phone, tablet and desktop widths: new pages, restructured layouts, making something responsive, or a layout that breaks on mobile. Covers the page column, insets and spacing, what each row does when the screen narrows, grids, sidebars, tables, forms and long content, with wireframes for eight common screens (app shell, settings, dashboard, list and detail, data table, pricing, sign-in, landing sections). Framework-agnostic.
+description: "Use when writing or changing the layout of a web page or screen (rows, grids, sidebars, tables, forms, cards, headers) so it holds up at phone, tablet and desktop widths: new pages, restructured layouts, making something responsive, or a layout that breaks on mobile. Covers the page column, insets and spacing, what each row does when the screen narrows, grids, sidebars, tables, forms and long content, with wireframes for eight common screens (app shell, settings, dashboard, list and detail, data table, pricing, sign-in, landing sections). Framework-agnostic."
 ---
 
 # Responsive layout

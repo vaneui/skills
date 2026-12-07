@@ -1,6 +1,6 @@
 ---
 name: frontend-development
-description: Use when writing or changing web UI: a page, screen, component, form, table, dashboard or app, in any framework or in plain HTML and CSS. Follows the project's design system and component library when there is one, picks a specific visual direction when there is not, then builds to a floor of semantic HTML, keyboard and screen reader access, contrast, responsive layout, loading, empty and error states, performance and clear copy, and checks the result in a browser. Based on Anthropic's frontend-design skill.
+description: "Use when writing or changing web UI: a page, screen, component, form, table, dashboard or app, in any framework or in plain HTML and CSS. Follows the project's design system and component library when there is one, picks a specific visual direction when there is not, then builds to a floor of semantic HTML, keyboard and screen reader access, contrast, responsive layout, loading, empty and error states, performance and clear copy, and checks the result in a browser. Based on Anthropic's frontend-design skill."
 license: Apache-2.0. Complete terms in LICENSE.txt, changes in NOTICE.md
 ---
 

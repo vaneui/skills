@@ -26,10 +26,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - The `vaneui` plugin starts an exact `@vaneui/mcp` release (`npx -y @vaneui/mcp@1.3.11`) instead of whatever is newest on npm at each start, and the daily sync moves it to each new release. The Claude plugin directory accepts only pinned packages.
+- Both plugins have a square icon with a solid background for their listing, and links to their docs and to GitHub issues for support. The `vaneui` icon used to be transparent, so its dark mark did not show on a dark background. The `vaneui` plugin declares the host its MCP server is downloaded from (`registry.npmjs.org`).
 - `ui-check` and the skills that point to it check phones at 360px instead of 390px, the narrowest common phone width. Table values and header buttons that fit at 390px can wrap or overflow at 360px and 375px.
 
 ### Fixed
 
+- `frontend-development`, `responsive-layout` and `ui-check`: the `description` in the frontmatter held `: ` without quotes, which a strict YAML parser rejects, so a tool that reads it that way could not load the skill. The descriptions are quoted now, and `scripts/check.mjs` fails on unquoted frontmatter values that a YAML parser would reject.
 - `vaneui` references and checker data: a page that documents several components (Menu, Avatar, Breadcrumb, SegmentedControl) listed one component's props for all of them, so the checker told people to drop `sm`, `wFull` or `noShadow` from a Menu and missed the dropdown's own defaults. Each component now has its own prop list and checker entry.
 - `vaneui-review` checker: an element in the second branch of a ternary (`{busy ? <Text /> : <Card />}`) was never looked at as a child, so a stacked `Row` whose `Card` sits there was not reported.
 - `vaneui-review` checker: no `aria-label` request for a Spinner or Progress marked `aria-hidden`, no raw-layout report for a grid with a custom template or more than six columns, and a padded `Stack` inside a Card or Modal part (`CardBody`, `ModalBody`, ...) is now reported like one inside the surface.
