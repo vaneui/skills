@@ -8,5 +8,8 @@
   },
   "repository": "https://github.com/vaneui/skills",
   "license": "MIT AND Apache-2.0",
-  "keywords": ["frontend", "ui", "responsive", "layout", "accessibility", "design"]
+  "keywords": ["frontend", "ui", "responsive", "layout", "accessibility", "design"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/vaneui/skills/tree/main/plugins/web-ui",
+  "supportUrl": "https://github.com/vaneui/skills/issues"
 }

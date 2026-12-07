@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Checks every skill in plugins/*/skills/: the SKILL.md frontmatter, that SKILL.md stays short
-// enough to load in full, that each `references/...` path SKILL.md names exists, and
-// that every relative Markdown link in the skill resolves to a file inside the skill's folder.
-// It also checks that every package a plugin's .mcp.json starts with `npx` has an exact
-// version, which the Claude plugin directory requires.
+// Checks every skill in plugins/*/skills/: the SKILL.md frontmatter (read as strictly as a YAML
+// parser reads it), that SKILL.md stays short enough to load in full, that each `references/...`
+// path SKILL.md names exists, and that every relative Markdown link in the skill resolves to a
+// file inside the skill's folder. It also checks that every package a plugin's .mcp.json starts
+// with `npx` has an exact version, which the Claude plugin directory requires.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -25,6 +25,29 @@ function walk(dir) {
   );
 }
 
+/**
+ * The string a one-line YAML scalar holds, or null when a strict YAML parser would reject it
+ * or read it as something other than a string. The Claude plugin directory blocks a skill whose
+ * frontmatter does not parse, while Claude Code's own loader is lenient, so the check is stricter
+ * than `claude plugin validate`.
+ * @param {string} raw
+ * @returns {string | null}
+ */
+function frontmatterValue(raw) {
+  const value = raw.trimEnd();
+  if (value.startsWith('"')) {
+    if (!/^"(?:[^"\\]|\\.)*"$/.test(value)) return null;
+    try {
+      return JSON.parse(value);
+    } catch {
+      return null;
+    }
+  }
+  if (value.startsWith("'")) return /^'(?:[^']|'')*'$/.test(value) ? value.slice(1, -1).replaceAll("''", "'") : null;
+  if (/^[-?:,[\]{}#&*!|>%@`]/.test(value) || / #|: |:$/.test(value)) return null;
+  return value;
+}
+
 const skillDirs = fs.readdirSync(pluginsDir).flatMap((plugin) => {
   const skills = path.join(pluginsDir, plugin, "skills");
   return fs.existsSync(skills) ? fs.readdirSync(skills).map((name) => ({ name, dir: path.join(skills, name) })) : [];
@@ -42,13 +65,32 @@ for (const { name, dir } of skillDirs) {
   const fm = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!fm) errors.push(`${name}/SKILL.md: no frontmatter`);
   else {
-    const fields = Object.fromEntries(
-      fm[1].split("\n").map((l) => /^(\w+):\s*(.*)$/.exec(l)).filter((m) => m !== null).map((m) => [m[1], m[2]]),
-    );
-    if (fields.name !== name) errors.push(`${name}/SKILL.md: name "${fields.name}" must match the folder name`);
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.name ?? "")) errors.push(`${name}/SKILL.md: name must be kebab-case`);
-    if (!fields.description) errors.push(`${name}/SKILL.md: no description`);
-    else if (fields.description.length > 1024) errors.push(`${name}/SKILL.md: description over 1024 characters`);
+    /** @type {Record<string, string>} */
+    const fields = {};
+    const unreadable = new Set();
+    for (const line of fm[1].split("\n")) {
+      const m = /^([\w-]+):[ \t]*(.*)$/.exec(line);
+      if (!m) {
+        errors.push(`${name}/SKILL.md: frontmatter line "${line.slice(0, 40)}" is not "key: value" on one line`);
+        continue;
+      }
+      const value = frontmatterValue(m[2]);
+      if (value === null) {
+        errors.push(
+          `${name}/SKILL.md: ${m[1]} is not valid YAML as written (a plain value can't hold ": " or " #", ` +
+            `or start with a YAML indicator); put it in double quotes`,
+        );
+        unreadable.add(m[1]);
+      } else fields[m[1]] = value;
+    }
+    if (!unreadable.has("name")) {
+      if (fields.name !== name) errors.push(`${name}/SKILL.md: name "${fields.name}" must match the folder name`);
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(fields.name ?? "")) errors.push(`${name}/SKILL.md: name must be kebab-case`);
+    }
+    if (!unreadable.has("description")) {
+      if (!fields.description) errors.push(`${name}/SKILL.md: no description`);
+      else if (fields.description.length > 1024) errors.push(`${name}/SKILL.md: description over 1024 characters`);
+    }
   }
   const lines = text.split("\n").length;
   if (lines > MAX_SKILL_LINES) errors.push(`${name}/SKILL.md: ${lines} lines, keep it under ${MAX_SKILL_LINES}`);

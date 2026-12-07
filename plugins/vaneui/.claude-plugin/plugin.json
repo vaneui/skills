@@ -9,5 +9,11 @@
   "homepage": "https://vaneui.com/docs/getting-started/ai-assistants",
   "repository": "https://github.com/vaneui/skills",
   "license": "MIT",
-  "keywords": ["vaneui", "react", "tailwind", "ui", "components", "design-system"]
+  "keywords": ["vaneui", "react", "tailwind", "ui", "components", "design-system"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://vaneui.com/docs/getting-started/ai-assistants",
+  "supportUrl": "https://github.com/vaneui/skills/issues",
+  "network": {
+    "hosts": ["registry.npmjs.org"]
+  }
 }
