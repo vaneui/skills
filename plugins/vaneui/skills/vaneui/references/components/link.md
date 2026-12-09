@@ -211,6 +211,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Disabled**: `disabled`
 - **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
 - **Font Style**: `italic`, `notItalic`
+- **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Color**: `inheritColor`, `noInheritColor`
 - **Inherit Size**: `inheritSize`*, `noInheritSize`

@@ -78,11 +78,11 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 |---|---|
 | Action | `Button` (`href` makes it a link) |
 | Icon-only action | `IconButton` with an `aria-label` |
-| Sidebar, header or tab navigation | `NavLink` (`active` sets `aria-current="page"`). Add `wFit` in a horizontal row. `glide` on the `Row` / `Col` around them slides one pill between the links |
+| Sidebar, header or tab navigation | `NavLink` (`active` sets `aria-current="page"`). Add `wFit` in a horizontal row. `indicatorStart` / `indicatorBottom` mark the current link (a straight bar inside a rounded link, a rail on the edge of a `sharp` one). `glide` on the `Row` / `Col` around them slides one pill between the links |
 | Link inside text | `Link` (`external` adds `target` and `rel`) |
 | Bordered content block | `Card` with `CardHeader`, `CardBody`, `CardFooter`. `href` makes the whole card a link |
 | Page section, page width | `Section` > `Container` |
-| Horizontal / vertical layout | `Row` / `Col` (no padding) or `Stack` (padded) |
+| Horizontal / vertical layout | `Row` / `Col` (no padding) or `Stack` (padded). `divided` draws 1px lines between the children instead of the gap; `minW0` lets a flex child with long text shrink |
 | Equal columns | `Grid2` to `Grid6` (`divided` draws 1px lines instead of the gap) |
 | Headings, body text | `PageTitle` (h1), `SectionTitle` (h2), `Title` (h3), `Text` (p) |
 | Status label / tag | `Badge` / `Chip` (`<Badge success dot>` adds a status dot) |
@@ -94,13 +94,14 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Controls | `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` + `RadioGroup`, `Switch` |
 | One choice out of a few (a filter, a view switch) | `SegmentedControl` + `SegmentedControlItem`, with an `aria-label`. `value` / `defaultValue` / `onChange` as on `RadioGroup` |
 | Message | `Alert` (`role="alert"`, read out at once). A notice that is there when the page loads takes `polite` (`role="status"`) |
+| Numbers in columns, KPI figures, counters | `tabularNums` (digits of one width, inherited): set it once on the `Table`, `Card`, `Grid` or `Row` around the figures |
 | Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`; `indeterminate` for unknown length) |
 | Loading placeholder | `skeleton` on a component or a container: text turns into bars and controls into shapes in the same layout. `Skeleton` for an area with no component (a chart) |
 | Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` |
 | Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups |
 | Floating panel | `PopupTrigger` (placement in `popupProps`) or `Popup` with `anchorRef` |
 | Hover hint | `Tooltip` |
-| Table | `Table` with `Thead`, `Tbody`, `Tr`, `Th`, `Td`. An appearance on `Table` reaches its rows |
+| Table | `Table` with `Thead`, `Tbody`, `Tr`, `Th`, `Td`. An appearance on `Table` reaches its rows. Cells sit at the top: `alignMiddle` on the `Table` centers them all |
 | List | `List` + `ListItem` (`listDecimal` for `<ol>`) |
 | Separator, image | `Divider`, `Img` |
 

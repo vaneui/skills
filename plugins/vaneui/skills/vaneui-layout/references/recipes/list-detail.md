@@ -22,7 +22,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
         <Col noGap overflowYAuto>
           {messages.map((m) => (
             <NavLink key={m.id} href={`/inbox/${m.id}`} active={m.id === selectedId} sharp>
-              <Col xs flex1 className="min-w-0">
+              <Col xs flex1 minW0>
                 <Row justifyBetween>
                   <Text sm fontSemibold>{m.from}</Text>
                   <Text xs secondary>{m.date}</Text>
@@ -33,7 +33,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
           ))}
         </Col>
       </Col>
-      <Stack tag="main" flex1 tabletHide={!selected} className="min-w-0">
+      <Stack tag="main" flex1 tabletHide={!selected} minW0>
         {selected ? (
           <Col>
             <Button href="/inbox" tabletShow ghost secondary>Back to inbox</Button>
@@ -52,5 +52,5 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
 
 - **Two screens on small widths:** the list is `tabletHide` once an item is selected and the detail is `tabletHide` while nothing is, so a phone shows one pane at a time. Boolean props take expressions.
 - **List width:** `w-80 noShrink` on desktop, `tabletWFull` when it is the only pane.
-- **Rows:** `NavLink` marks the selected item (`aria-current="page"`); the subject is `truncate` with `min-w-0` on its column, so long subjects end in an ellipsis instead of widening the pane.
+- **Rows:** `NavLink` marks the selected item (`aria-current="page"`); the subject is `truncate` with `minW0` on its column, so long subjects end in an ellipsis instead of widening the pane.
 - **Back button:** `tabletShow`, so it only appears when the list is hidden. The URL holds the selection, so a deep link opens the detail directly.

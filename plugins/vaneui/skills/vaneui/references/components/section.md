@@ -198,6 +198,10 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 </Section>
 ```
 
+## Numbers and narrow sections
+
+`tabularNums` gives every digit the same width in the text inside the Section (the setting is inherited), and `minW0` lets a Section in a flex row shrink below its content. Both need `@vaneui/ui` 1.9.0 or later.
+
 ## Frequently asked questions
 
 ### Why doesn't my Section paint a background?
@@ -219,7 +223,9 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Min W**: `minW0`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Scroll Shadow**: `scrollShadow`
 - **Shape**: `pill`, `sharp`*, `rounded`, `squircle`

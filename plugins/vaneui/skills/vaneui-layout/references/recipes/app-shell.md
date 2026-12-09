@@ -45,7 +45,7 @@ export function AppShell({ current = "/projects", children }: { current?: string
             </NavLink>
           ))}
         </Stack>
-        <Stack tag="main" flex1 className="min-w-0">
+        <Stack tag="main" flex1 minW0>
           <Row justifyBetween flexWrap>
             <PageTitle>Projects</PageTitle>
             <Button filled>New project</Button>
@@ -61,4 +61,4 @@ export function AppShell({ current = "/projects", children }: { current?: string
 - **Header:** `sticky primary` keeps it on top with a painted surface, so content does not show through. `z-10` has no prop.
 - **Sidebar:** `Stack sm noGap` pads the column once; `NavLink` is `wFull` already. `noShrink` and `w-60` hold its width; `tabletHide` removes it below 1024px.
 - **Phone menu:** the `IconButton` is `tabletShow`, so it appears exactly when the sidebar hides. Keep both lists built from the same array.
-- **Content:** `Stack tag="main" flex1` pads the page once. `min-w-0` lets long content shrink instead of widening the page. Put `Col` (not `Stack`) inside it.
+- **Content:** `Stack tag="main" flex1` pads the page once. `minW0` lets long content shrink instead of widening the page. Put `Col` (not `Stack`) inside it.

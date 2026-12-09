@@ -294,6 +294,17 @@ import { Card, Title, Text } from '@vaneui/ui';
 </Card>
 ```
 
+## Equal-width digits and narrow cards
+
+`tabularNums` gives every digit the same width, and the setting is inherited, so `<Card tabularNums>` keeps the figures inside it aligned and a counter that updates in place does not shift. `minW0` lets a Card in a flex row shrink below its content instead of pushing the row wider. Both need `@vaneui/ui` 1.9.0 or later.
+
+```tsx
+<Card tabularNums>
+  <Text sm secondary>Open tickets</Text>
+  <Title>1,284</Title>
+</Card>
+```
+
 ## Customizing
 
 Set app-wide Card defaults with `ThemeProvider`'s `themeDefaults`:
@@ -328,7 +339,9 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Aspect**: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Min W**: `minW0`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Scroll Fade**: `scrollFade`
 - **Scroll Shadow**: `scrollShadow`

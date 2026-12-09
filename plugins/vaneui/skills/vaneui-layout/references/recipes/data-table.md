@@ -57,7 +57,7 @@ export function Orders() {
                     <Td>{o.customer}</Td>
                     <Td className="whitespace-nowrap">{o.date}</Td>
                     <Td><Badge {...tone[o.status]}>{o.status}</Badge></Td>
-                    <Td textRight className="whitespace-nowrap tabular-nums">{o.total}</Td>
+                    <Td textRight tabularNums className="whitespace-nowrap">{o.total}</Td>
                   </Tr>
                 ))}
               </Tbody>
@@ -72,7 +72,7 @@ export function Orders() {
                 </Row>
                 <Row justifyBetween>
                   <Text sm secondary>{o.customer}</Text>
-                  <Text sm fontSemibold className="tabular-nums">{o.total}</Text>
+                  <Text sm fontSemibold tabularNums>{o.total}</Text>
                 </Row>
               </Card>
             ))}
@@ -93,7 +93,7 @@ export function Orders() {
 
 - **Two renderings of the rows:** the table is `mobileHide`, the card list is `mobileShow`, so a phone gets cards with the order, status, customer and total. Keep the table if people compare many columns; then drop the card list and let `overflowXAuto` scroll it inside its card.
 - **Table surface:** `Card noPadding overflowXAuto`, so the table reaches the card's edges and a narrow tablet scrolls the table, never the page.
-- **Numbers:** totals are `textRight` with `tabular-nums`, and the header cell above them is `textRight` too.
+- **Numbers:** totals are `textRight` with `tabularNums`, and the header cell above them is `textRight` too.
 - **Status:** one map from status to appearance, spread onto `Badge`, so the same color shows in the table and in the cards.
 - **Filters:** `Row mobileStack itemsStretch`. The search `Input` is full width by default and takes the free space. `Select` is full width by default too, so the selects are `wFit noShrink` beside it and `mobileWFull` once the row stacks; without `wFit` two full-width selects push the row past the window.
 - **Pagination:** a `Row tag="nav"` with `aria-label`; `flexWrap` lets the count and the buttons wrap instead of squeezing.

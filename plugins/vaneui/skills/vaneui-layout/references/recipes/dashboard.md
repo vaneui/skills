@@ -37,19 +37,19 @@ export function Dashboard() {
               <option value="90">Last 90 days</option>
             </Select>
           </Row>
-          <Grid4 className="max-tablet:grid-cols-2">
+          <Grid4 tabularNums className="max-tablet:grid-cols-2">
             {stats.map((s) => (
               <Card key={s.label}>
                 <Col xs>
                   <Text sm secondary>{s.label}</Text>
-                  <Title xl tag="p" className="tabular-nums">{s.value}</Title>
+                  <Title xl tag="p">{s.value}</Title>
                   <Text xs success={s.up} danger={!s.up}>{s.change}</Text>
                 </Col>
               </Card>
             ))}
           </Grid4>
           <Row tabletStack itemsStretch>
-            <Card flex1 className="min-w-0">
+            <Card flex1 minW0>
               <Title>Revenue by month</Title>
               <Row xs itemsEnd className="h-48" role="img" aria-label="Revenue grew from 42 to 92 thousand dollars over 12 months">
                 {bars.map((v, i) => (
@@ -63,7 +63,7 @@ export function Dashboard() {
                 {customers.map((c) => (
                   <Row key={c.name} justifyBetween>
                     <Text sm>{c.name}</Text>
-                    <Text sm fontSemibold className="tabular-nums">{c.amount}</Text>
+                    <Text sm fontSemibold tabularNums>{c.amount}</Text>
                   </Row>
                 ))}
               </Col>
@@ -102,6 +102,6 @@ export function Dashboard() {
 
 - **Period picker:** `Select` is full width by default; `wFit noShrink` keeps it beside the title, and `flexWrap` on the row moves it under the title when the title is long.
 - **Stat cards:** `Grid4` goes 4, 3, 2 columns on its own; four cards would leave one alone at tablet width, so `max-tablet:grid-cols-2` makes it 4, 2, 2. Change the count to match the number of cards.
-- **Chart and list:** `Row tabletStack itemsStretch`. The chart card is `flex1 min-w-0`; the list card has a fixed width (`w-80`) on desktop and `tabletWFull` once the row stacks.
+- **Chart and list:** `Row tabletStack itemsStretch`. The chart card is `flex1 minW0`; the list card has a fixed width (`w-80`) on desktop and `tabletWFull` once the row stacks.
 - **Table:** a `Card noPadding overflowXAuto` holds it, so a narrow screen scrolls the table inside the card, never the page. Keep short cells on one line with `whitespace-nowrap` (`Td` has no prop for it).
-- **Numbers:** `tabular-nums` lines digits up; there is no prop for it.
+- **Numbers:** `tabularNums` gives every digit the same width, so figures line up; on the `Grid4` it reaches every card, and it is inherited by everything inside.

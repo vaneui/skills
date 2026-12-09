@@ -22,7 +22,7 @@ Name what the screen is for and open the closest recipe. Copy its structure, the
 | Sign-in | [sign-in.md](references/recipes/sign-in.md) | One narrow card centered in the window |
 | Landing sections | [landing.md](references/recipes/landing.md) | Header, hero, feature grid, call-to-action band, footer |
 
-The recipes are written for a project with its own Tailwind v4 build (the setup in the `vaneui` skill), and they use a few classes that no prop covers, such as `max-w-sm`, `min-h-dvh` and `tabular-nums`. The prebuilt `@vaneui/ui/css` holds only the classes VaneUI's own components use, so with it alone a class it does not hold does nothing, and the sign-in card fills the window. In a project without Tailwind, write them as `style`: `style={{ maxWidth: "24rem" }}`, `style={{ minHeight: "100dvh" }}`, `style={{ fontVariantNumeric: "tabular-nums" }}`.
+The recipes are written for a project with its own Tailwind v4 build (the setup in the `vaneui` skill), and they use a few classes that no prop covers, such as `max-w-sm` and `min-h-dvh`. The prebuilt `@vaneui/ui/css` holds only the classes VaneUI's own components use, so with it alone a class it does not hold does nothing, and the sign-in card fills the window. In a project without Tailwind, write them as `style`: `style={{ maxWidth: "24rem" }}`, `style={{ minHeight: "100dvh" }}`.
 
 If the `responsive-layout` skill is installed, its patterns show the same screens as desktop and phone sketches.
 
@@ -72,7 +72,7 @@ Pick the breakpoint by what fits: two cards side by side need about 700px (`mobi
 
 ## 5. Widths
 
-- Content that should take the free space: `flex1` plus `className="min-w-0"`, so long words and tables shrink it instead of widening the page.
+- Content that should take the free space: `flex1` plus `minW0`, so long words and tables shrink it instead of widening the page.
 - `flex1` and `noShrink` are on layout, form and interactive components, not on typography: `Text`, `Title` and `Link` do not take them. To size a piece of text, wrap it in a `Col flex1`.
 - A side column with a fixed width: `noShrink` plus a width class (`w-60`, `w-80`), and `tabletHide` or `tabletWFull` once the row stacks.
 - `Button`, `Badge` and `NavLink wFit` are fit width; `Input`, `Select` and `NavLink` are full width. A `Select` beside a search `Input` needs `wFit noShrink`, or the two push the row past the window. Add `mobileWFull` when the row stacks.
@@ -86,7 +86,7 @@ Never fix the height of anything that holds content. Use `min-h-dvh` for a full-
 
 ## 7. Classes that are fine
 
-These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `min-w-0`, `min-h-dvh`, `aspect-*`, `z-10`, `tabular-nums` for numbers, `text-balance` for headlines, `whitespace-nowrap` on a `Td`, and a grid count change (`max-tablet:grid-cols-2`). Everything else goes through props; see the `vaneui` skill. With the prebuilt `@vaneui/ui/css` and no Tailwind build, some of them do nothing (`max-w-sm`, `min-h-dvh`, `tabular-nums`): give those as `style` instead (see section 1).
+These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `min-h-dvh`, `aspect-*`, `z-10`, `text-balance` for headlines, `whitespace-nowrap` on a `Td`, and a grid count change (`max-tablet:grid-cols-2`). Everything else goes through props; see the `vaneui` skill. Since `@vaneui/ui` 1.9.0 that includes `min-w-0` (`minW0`), `tabular-nums` (`tabularNums`), `align-middle` on table cells (`alignMiddle` on the `Table`) and per-row border lines in a list (`divided` on the `Col`). With the prebuilt `@vaneui/ui/css` and no Tailwind build, some of them do nothing (`max-w-sm`, `min-h-dvh`): give those as `style` instead (see section 1).
 
 ## 8. Check before you finish
 

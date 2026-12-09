@@ -32,7 +32,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
                 <NavLink key={s.href} href={s.href} active={s.href === current} indicatorBottom ghost sharp wFit>{s.label}</NavLink>
               ))}
             </Row>
-            <Col flex1 lg className="min-w-0 max-w-2xl">
+            <Col flex1 lg minW0 className="max-w-2xl">
               <Col sm>
                 <Col xs>
                   <SectionTitle>Profile</SectionTitle>
@@ -76,7 +76,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
 
 - **Page column:** `Section` pads, `Container itemsStretch` sets the width and lets every child fill it, and `Col` (not `Stack`) holds the blocks, so there is one inset.
 - **Two navs:** the sidebar is `tabletHide`, the tab row is `tabletShow overflowXAuto`, so exactly one shows and the tabs scroll inside themselves on a phone.
-- **Form width:** `max-w-2xl` keeps fields readable on wide screens; `min-w-0` lets the column shrink.
+- **Form width:** `max-w-2xl` keeps fields readable on wide screens; `minW0` lets the column shrink.
 - **Field pairs:** `Grid2` puts first and last name side by side and stacks them below 768px.
 - **Actions:** `Row justifyEnd mobileStack itemsStretch` with `mobileWFull` on each `Button`: right-aligned on desktop, full-width and stacked on a phone. Buttons keep their fit width unless told otherwise.
 - **Forms:** every button has a `type`; `Field type="..."` renders its own input with label and help text.

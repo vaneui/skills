@@ -336,6 +336,27 @@ import { Stack, PageTitle, Text, Button } from '@vaneui/ui';
 </Stack>
 ```
 
+## Lines between children with divided
+
+`divided` draws a 1px line in the divider color between the children in place of the gap, and the children bring their own padding. Add `noPadding` to the Stack so only the lines separate the rows. A Stack wraps by default, and a wrapping Stack draws a line at the start of each new line, so give it `flexNoWrap` when its items may wrap. Needs `@vaneui/ui` 1.9.0 or later, and `Row`, `Col` and the Grids take `divided` too.
+
+```tsx
+<Stack divided noPadding flexNoWrap>
+  <Row paddingY justifyBetween>
+    <Text>Invoices</Text>
+    <Badge success>Paid</Badge>
+  </Row>
+  <Row paddingY justifyBetween>
+    <Text>Payment method</Text>
+    <Text secondary>Visa ending 4242</Text>
+  </Row>
+  <Row paddingY justifyBetween>
+    <Text>Billing email</Text>
+    <Text secondary>billing@northwind.example</Text>
+  </Row>
+</Stack>
+```
+
 ## Scroll shadow and edge fade
 
 `scrollShadow` fades a drop shadow in over the first 32px of page scroll, which suits a sticky Stack with a surface such as `primary`. `scrollFade` masks the edges of a scrolling Stack where more content is scrolled away. The Stack needs a height, `overflowYAuto` and `flexNoWrap`, because a Stack wraps by default. Both use CSS scroll-driven animations (Chrome 115, Safari 26, Firefox 159); a browser without them renders the Stack as without the props. Both need `@vaneui/ui` 1.8.6 or later.
@@ -374,8 +395,11 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Aspect**: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Divided**: `divided`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Min W**: `minW0`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Scroll Fade**: `scrollFade`
 - **Scroll Shadow**: `scrollShadow`

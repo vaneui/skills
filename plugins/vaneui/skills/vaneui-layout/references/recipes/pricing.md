@@ -28,7 +28,7 @@ export function Pricing() {
                   {p.popular && <Badge filled>Most popular</Badge>}
                 </Row>
                 <Row xs itemsBaseline>
-                  <Text xl fontBold className="tabular-nums">{p.price}</Text>
+                  <Text xl fontBold tabularNums>{p.price}</Text>
                   <Text sm secondary>per month</Text>
                 </Row>
                 <Text sm secondary>{p.note}</Text>
@@ -51,6 +51,6 @@ export function Pricing() {
 - **Equal heights:** the cards sit in a `Row itemsStretch`, so they share the tallest card's height. Inside each card the feature list's `Col flex1` takes the spare space and pushes the button to the bottom, so the buttons line up even when the lists differ.
 - **Equal widths:** `flex1` on each card on desktop. `mobileStack itemsStretch` stacks them on a phone and makes each one fill the width instead of shrinking to its content.
 - **Recommended plan:** a stronger border, a "Most popular" badge and the only filled button, so it does not rely on color alone.
-- **Price:** `Row itemsBaseline` keeps "per month" on the price's baseline; `tabular-nums` because there is no prop for it.
+- **Price:** `Row itemsBaseline` keeps "per month" on the price's baseline; `tabularNums` so the prices of the plans have digits of one width.
 - **Button:** `wFull` because Buttons are fit width by default; `md` for a larger target. With `href` it renders a link, so it needs no `type`.
 - With four plans, use `Grid4` instead of the row: it goes 4, 3, 2 columns, and on a phone add `max-mobile:grid-cols-1`.
