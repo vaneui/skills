@@ -1,6 +1,6 @@
 {
-  "name": "web-ui",
-  "displayName": "Web UI",
+  "name": "vaneui-web",
+  "displayName": "Web UI by VaneUI",
   "description": "Frontend development, responsive layout and a browser check of the rendered page at phone, tablet and desktop widths, for any framework or component library",
   "author": {
     "name": "VaneUI",
@@ -10,6 +10,6 @@
   "license": "MIT AND Apache-2.0",
   "keywords": ["frontend", "ui", "responsive", "layout", "accessibility", "design"],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://github.com/vaneui/skills/tree/main/plugins/web-ui",
+  "documentationUrl": "https://github.com/vaneui/skills/tree/main/plugins/vaneui-web",
   "supportUrl": "https://github.com/vaneui/skills/issues"
 }
