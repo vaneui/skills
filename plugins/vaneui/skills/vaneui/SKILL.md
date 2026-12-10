@@ -45,7 +45,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | size | `xs`, `sm`, `md`, `lg`, `xl` |
   | appearance | `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance` |
   | variant | `filled`, `outline`, `ghost` |
-  | shape | `pill`, `rounded`, `sharp` |
+  | shape | `squircle` (the default of every component that is not a pill), `rounded`, `pill`, `sharp` |
 
 - **Toggles come in pairs:** `gap`/`noGap`, `padding`/`noPadding`, `border`/`noBorder`, `shadow`/`noShadow`, `insetRing`/`noInsetRing`, `margin`/`noMargin`. Turn a default off with its pair (`<Col noGap>`), not with `gap={false}`. Border sides (`borderT`, `borderB`, `borderL`, ...) and margin sides (`marginT`, `marginB`, `marginX`, `marginY`) combine.
 - **Prop names mirror Tailwind classes in camelCase**: `itemsCenter`, `justifyBetween`, `fontSemibold`, `textCenter`, `wFull`, `overflowHidden`, `cursorPointer`, `whitespaceNowrap`.
@@ -54,19 +54,21 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 
   | Component | Defaults worth knowing |
   |---|---|
-  | Button, IconButton | `sm`, `primary`, `outline`, `rounded`, `fontSemibold`. A bare `<Button>` is small |
+  | Button, IconButton | `sm`, `primary`, `outline`, `squircle`, `fontMedium`. A bare `<Button>` is small |
   | Input, Select, Textarea, Field | `sm`, `primary`, `outline`, `wFull`. The same height as a bare `<Button>` |
-  | Card | `md`, `primary`, `outline`, `rounded`, `border`, `padding`, `gap`, column |
+  | Card | `md`, `primary`, `outline`, `squircle`, `border`, `padding`, `gap`, column |
   | Row | horizontal, `itemsCenter`, `gap`, `noPadding` |
   | Col | vertical, `gap`, `noPadding` |
   | Stack | vertical, `gap`, `padding`, `flexWrap` |
   | Section | `wFull`, vertical, `itemsStart`, `padding`, responsive sizing |
   | Container | `wFull`, vertical, `itemsCenter`, `noPadding` |
-  | Badge, Table | `sm`. Badge is also `secondary`, `pill`, `fontSemibold` |
-  | Chip | `secondary`, `rounded` |
+  | Badge, Table | `sm`. Badge is also `secondary`, `pill`, `fontMedium`; Table is `primary` |
+  | Alert | `primary`: a neutral strip. A status appearance (`danger`, ...) colors its leading icon and its title, or the text of a plain message |
+  | Chip | `secondary`, `squircle` |
   | Link | link color, `underline` |
-  | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color |
-  | Checkbox, Radio, Switch, Tooltip | `filled` |
+  | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color. At `md` they are app-screen sizes: `PageTitle` 30px, `SectionTitle` 20px, `Title` 18px |
+  | Checkbox, Radio, Switch | `filled`, `accent` (the accent color when checked) |
+  | Tooltip | `filled` |
   | NavLink, MenuItem, MenuLabel, Label, Tooltip, Breadcrumb, SegmentedControl | `sm` |
 
 - **Every component** takes `className` (merged last, so it wins), `ref` and `tag` (`<Stack tag="nav">`, `<Button tag={Link}>`), except `PopupTrigger`, which renders only its child, and `ModalCloseButton`, which has no `tag`. Boolean props never reach the DOM. Any other HTML attribute (`onClick`, `type`, `name`, `aria-*`) passes through.
@@ -84,7 +86,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Page section, page width | `Section` > `Container` |
 | Horizontal / vertical layout | `Row` / `Col` (no padding) or `Stack` (padded). `divided` draws 1px lines between the children instead of the gap; `minW0` lets a flex child with long text shrink |
 | Equal columns | `Grid2` to `Grid6` (`divided` draws 1px lines instead of the gap) |
-| Headings, body text | `PageTitle` (h1), `SectionTitle` (h2), `Title` (h3), `Text` (p) |
+| Headings, body text | `PageTitle` (h1), `SectionTitle` (h2), `Title` (h3), `Text` (p). For a marketing hero use `PageTitle lg` or `xl` (48 or 60px) and `SectionTitle lg` or `xl` (30 or 36px) |
 | Status label / tag | `Badge` / `Chip` (`<Badge success dot>` adds a status dot) |
 | Person or team picture | `Avatar` (`src`, else the initials of `name`); `AvatarGroup` overlaps several, `max` adds a "+N" |
 | Page trail | `Breadcrumb` + `BreadcrumbItem`. The last item is the current page |
@@ -132,7 +134,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 - `extraClasses` adds classes per prop: `{ button: { main: { primary: 'my-class' } } }`.
 - Nested providers merge by default. `mergeStrategy="replace"` starts from the built-in theme.
 - **Dark mode:** `<html data-theme="dark">` themes the whole page, including portaled Modal, Popup and Overlay. Set it in the server-rendered markup or in an inline `<head>` script to avoid a light flash. A `data-theme="dark"` wrapper themes only its subtree and needs a surface such as a `Card` or `<Section primary>`.
-- **Corner radius:** set `--br-scale` in CSS (1 by default) to make every corner in the library sharper or rounder (0 is square). `pill` and `sharp` keep their shape. Don't add `rounded-*` classes.
+- **Corner radius:** set `--br-scale` in CSS (1 by default) to make every corner in the library sharper or rounder (0 is square). `pill` and `sharp` keep their shape. Squircle corners are `--squircle-scale` (2.4) times the `rounded` radius where the browser supports `corner-shape`, else plain round. Don't add `rounded-*` classes.
 - **Brand colors:** re-declare `--color-*` tokens in CSS (see `references/guides/css-variables.md` and `dark-mode.md`), never hard-coded color classes.
 
 ## className is the last resort
