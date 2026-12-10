@@ -14,6 +14,6 @@ Install:
 /plugin install vaneui@vaneui
 ```
 
-The `web-ui` plugin in the same marketplace adds the general skills: `/plugin install web-ui@vaneui`. `vaneui-review` uses its `ui-check` script for the rendered check when it is installed.
+The `vaneui-web` plugin in the same marketplace adds the general skills: `/plugin install vaneui-web@vaneui`. `vaneui-review` uses its `ui-check` script for the rendered check when it is installed.
 
 Other agents can install the skills with `npx skills add vaneui/skills --skill vaneui vaneui-layout vaneui-review`.

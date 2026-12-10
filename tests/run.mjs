@@ -25,7 +25,7 @@ const run = (script, args) => JSON.parse(execFileSync(process.execPath, [path.jo
 /** @param {string[]} args */
 const vaneuiCheck = (args) => /** @type {CodeFinding[]} */ (run("plugins/vaneui/skills/vaneui-review/scripts/vaneui-check.mjs", args));
 /** @param {string[]} args */
-const uiCheck = (args) => /** @type {{ findings: { rule: string }[] }} */ (run("plugins/web-ui/skills/ui-check/scripts/ui-check.mjs", args)).findings;
+const uiCheck = (args) => /** @type {{ findings: { rule: string }[] }} */ (run("plugins/vaneui-web/skills/ui-check/scripts/ui-check.mjs", args)).findings;
 let failed = 0;
 
 /**

@@ -2,12 +2,13 @@
 
 ## What this is
 
-Agent skills for coding agents that build web UI, installed with `npx skills add vaneui/skills` or as Claude Code plugins (`/plugin marketplace add vaneui/skills`, then `/plugin install web-ui@vaneui` and `/plugin install vaneui@vaneui`). The repository root is the plugin marketplace, and it lists two plugins:
+Agent skills for coding agents that build web UI, installed with `npx skills add vaneui/skills` or as Claude Code plugins (`/plugin marketplace add vaneui/skills`, then `/plugin install vaneui-web@vaneui` and `/plugin install vaneui@vaneui`). The repository root is the plugin marketplace, and it lists two plugins:
 
-- `plugins/web-ui/`: skills for any framework or component library (`frontend-development`, `responsive-layout`, `ui-check`). They state outcomes and checks, never a library's classes or props, and defer to a component library's own skill for how to write the code.
+- `plugins/vaneui-web/`: skills for any framework or component library (`frontend-development`, `responsive-layout`, `ui-check`). They state outcomes and checks, never a library's classes or props, and defer to a component library's own skill for how to write the code.
 - `plugins/vaneui/`: skills for VaneUI (`vaneui`, `vaneui-layout`, `vaneui-review`) and the `@vaneui/mcp` docs server (`plugins/vaneui/.mcp.json`).
 - `plugins/<plugin>/skills/<name>/SKILL.md`: one folder per skill. `skills.sh.json` points the skills CLI at both skill folders, and Claude Code finds them through the plugins. Skill names are unique across the plugins.
 - `.claude-plugin/marketplace.json`: the marketplace. Each `plugins/<plugin>/.claude-plugin/plugin.json` has no `version` on purpose, so installed plugins follow the latest commit (the references change daily).
+- A plugin's `name` is its install id (`vaneui-web@vaneui`). To rename a plugin, add the old name to `renames` in `marketplace.json` so installed copies move over, and keep the old entries there. `vaneui-web` was `web-ui` until 2026-12.
 - Scripts live in the skill that uses them: `ui-check/scripts/ui-check.mjs` (needs `playwright` in the project it checks) and `vaneui-review/scripts/vaneui-check.mjs` (needs `typescript`; reads the generated `vaneui-data.json` next to it).
 - `tests/`: fixtures and `run.mjs`, which runs both scripts against them and runs the checker on the `vaneui-layout` recipes.
 - `evals/`: prompts and dated results of agent tests run with and without skills. Rerun them after a large change to a skill and add the new results.

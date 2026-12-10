@@ -7,8 +7,8 @@
   },
   "plugins": [
     {
-      "name": "web-ui",
-      "source": "./plugins/web-ui",
+      "name": "vaneui-web",
+      "source": "./plugins/vaneui-web",
       "description": "Frontend development, responsive layout and a browser check of the rendered page, for any framework"
     },
     {
@@ -16,5 +16,8 @@
       "source": "./plugins/vaneui",
       "description": "Writes, lays out and reviews React UI with VaneUI components, and connects the VaneUI docs MCP server"
     }
-  ]
+  ],
+  "renames": {
+    "web-ui": "vaneui-web"
+  }
 }

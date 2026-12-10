@@ -11,7 +11,7 @@
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-blue.svg?style=flat)](#install)
 [![VaneUI](https://img.shields.io/npm/v/%40vaneui/ui.svg?style=flat&label=%40vaneui%2Fui)](https://www.npmjs.com/package/@vaneui/ui)
 
-Agent skills for coding agents that build web interfaces. The **web-ui** skills work with any framework or component library: they plan the layout, set a quality floor and check the rendered page at phone, tablet and desktop widths. The **vaneui** skills add what is specific to [VaneUI](https://vaneui.com): the boolean-prop API (`<Button primary lg filled>`), page layouts written with its components, and a review with a code checker.
+Agent skills for coding agents that build web interfaces. The **vaneui-web** skills work with any framework or component library: they plan the layout, set a quality floor and check the rendered page at phone, tablet and desktop widths. The **vaneui** skills add what is specific to [VaneUI](https://vaneui.com): the boolean-prop API (`<Button primary lg filled>`), page layouts written with its components, and a review with a code checker.
 
 **[VaneUI docs](https://vaneui.com/docs)** · **[VaneUI on GitHub](https://github.com/vaneui/vaneui)** · **[MCP server](https://github.com/vaneui/mcp)** · **[llms.txt](https://vaneui.com/llms.txt)**
 
@@ -30,19 +30,19 @@ In Claude Code, the skills come as two plugins. `vaneui` also connects the [Vane
 
 ```
 /plugin marketplace add vaneui/skills
-/plugin install web-ui@vaneui
+/plugin install vaneui-web@vaneui
 /plugin install vaneui@vaneui
 ```
 
 ## Skills
 
-**For any web project** (plugin `web-ui`):
+**For any web project** (plugin `vaneui-web`):
 
 | Skill | What it does |
 |---|---|
-| [`frontend-development`](./plugins/web-ui/skills/frontend-development/SKILL.md) | Builds and changes frontends: follows the project's design system, or picks a specific direction for new UI, then builds to a floor of semantic HTML, keyboard access, contrast, states, performance and clear copy. Based on Anthropic's `frontend-design` skill. |
-| [`responsive-layout`](./plugins/web-ui/skills/responsive-layout/SKILL.md) | Lays out screens that hold up from 320 to 1280px: one page column, a spacing scale, what each row does when the screen narrows, and eight screen patterns with desktop and phone sketches. |
-| [`ui-check`](./plugins/web-ui/skills/ui-check/SKILL.md) | Opens the page in a real browser at 360, 768, 1024 and 1280px, saves screenshots and reports sideways scroll, clipped text, table values that wrap, squeezed icons, small tap targets, missing names, a missing main landmark, alerts read out on load, low contrast, blocks off the page column and hidden focus. Measures the design too: stray font families and sizes, near-duplicate colors, spacing off the scale, uneven gaps, edges out of line and numbers aligned left in tables, with an inventory of every font, color, radius and shadow. |
+| [`frontend-development`](./plugins/vaneui-web/skills/frontend-development/SKILL.md) | Builds and changes frontends: follows the project's design system, or picks a specific direction for new UI, then builds to a floor of semantic HTML, keyboard access, contrast, states, performance and clear copy. Based on Anthropic's `frontend-design` skill. |
+| [`responsive-layout`](./plugins/vaneui-web/skills/responsive-layout/SKILL.md) | Lays out screens that hold up from 320 to 1280px: one page column, a spacing scale, what each row does when the screen narrows, and eight screen patterns with desktop and phone sketches. |
+| [`ui-check`](./plugins/vaneui-web/skills/ui-check/SKILL.md) | Opens the page in a real browser at 360, 768, 1024 and 1280px, saves screenshots and reports sideways scroll, clipped text, table values that wrap, squeezed icons, small tap targets, missing names, a missing main landmark, alerts read out on load, low contrast, blocks off the page column and hidden focus. Measures the design too: stray font families and sizes, near-duplicate colors, spacing off the scale, uneven gaps, edges out of line and numbers aligned left in tables, with an inventory of every font, color, radius and shadow. |
 
 **For VaneUI projects** (plugin `vaneui`):
 
@@ -97,4 +97,4 @@ Do not edit `references/` by hand: fix the docs in [vaneui/vaneui](https://githu
 
 ## License
 
-[MIT](./LICENSE), except `frontend-development`, which is based on Anthropic's [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill and stays under the [Apache License 2.0](./plugins/web-ui/skills/frontend-development/LICENSE.txt). Its [notice](./plugins/web-ui/skills/frontend-development/NOTICE.md) lists the changes.
+[MIT](./LICENSE), except `frontend-development`, which is based on Anthropic's [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill and stays under the [Apache License 2.0](./plugins/vaneui-web/skills/frontend-development/LICENSE.txt). Its [notice](./plugins/vaneui-web/skills/frontend-development/NOTICE.md) lists the changes.

@@ -1,4 +1,4 @@
-# Web UI plugin
+# Web UI by VaneUI
 
 Skills for building web interfaces in any framework or component library.
 
@@ -10,7 +10,7 @@ Install:
 
 ```
 /plugin marketplace add vaneui/skills
-/plugin install web-ui@vaneui
+/plugin install vaneui-web@vaneui
 ```
 
 Other agents can install the skills with `npx skills add vaneui/skills --skill frontend-development responsive-layout ui-check`.
