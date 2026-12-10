@@ -143,7 +143,7 @@ The props you set on `Menu` reach the dropdown frame, so the popup takes the sha
 
 ```tsx
 <Row flexWrap>
-  <Menu trigger={<Button>rounded, the default</Button>}>
+  <Menu trigger={<Button>squircle, the default</Button>}>
     <MenuItem>Edit</MenuItem>
     <MenuItem>Duplicate</MenuItem>
   </Menu>
@@ -309,7 +309,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`
 - **Placement**: `placeTop`, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`*, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - **Scroll Fade**: `scrollFade`*
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
@@ -353,7 +353,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`
@@ -395,7 +395,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`

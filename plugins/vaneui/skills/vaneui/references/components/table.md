@@ -9,7 +9,7 @@ Use Table for data that readers compare across rows and down columns, such as a 
 
 ## Basic usage
 
-Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render semibold with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data.
+Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cells (`Th`) render medium weight with muted text, and every cell gets a bottom row rule. `Table` defaults to `sm`, `primary`, `outline`, `wFull`, `noBorder`, and `fontSans`. Add `scope="col"` to header cells so assistive technology associates each column with its data.
 
 ```tsx
 <Table>
@@ -37,7 +37,7 @@ Compose a table from `Table`, `Thead`, `Tbody`, `Tr`, `Th`, and `Td`. Header cel
 
 ## Sizes
 
-The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text.
+The size prop scales both text and cell padding, and it cascades from the table to every cell. Set it once on `Table` to size the whole table: `xs`, `sm` (default), `md`, `lg`, `xl`. The default has 14px text, 36px body rows under a 40px header row and 12px cell sides.
 
 ```tsx
 <Stack>
@@ -209,7 +209,7 @@ A single cell can override the table: `<Td alignBottom>` sits at the bottom edge
 
 ## Footer row
 
-Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the semibold treatment, so they read well for a total.
+Add a `Tfoot` for totals or summary rows. Header cells (`Th`) carry the medium-weight treatment, so they read well for a total.
 
 ```tsx
 <Table>
@@ -346,7 +346,7 @@ Give the `Tr` an appearance and a variant, such as `<Tr filled info>` or `<Tr da
 
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
-- **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Hoverable**: `hoverable`

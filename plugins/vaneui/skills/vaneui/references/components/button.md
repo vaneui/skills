@@ -27,7 +27,7 @@ Button triggers an action when the user clicks it; each `appearance` prop maps t
 
 ## Sizes
 
-Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables.
+Buttons come in five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives font-size, padding, gap, and border-radius simultaneously via CSS variables. The heights are 24, 32, 36, 40 and 48px from `xs` to `xl`, shared with Input, Select and the SegmentedControl track, and the text is 14px up to `lg` and 16px at `xl`.
 
 ```tsx
 <Row flexWrap>
@@ -65,7 +65,7 @@ Buttons can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Button supports three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+Button supports four shapes: `squircle` (default, a smooth corner that matches `rounded` in browsers without `corner-shape`), `rounded`, `pill`, and `sharp`.
 
 ```tsx
 <Row flexWrap>
@@ -104,7 +104,7 @@ The same size matrix paired with an inline icon.
 
 ## Font weights
 
-Buttons default to `fontSemibold`. Use any of the standard weight props to override.
+Buttons default to `fontMedium`. Use any of the standard weight props to override.
 
 ```tsx
 <Row flexWrap>
@@ -245,10 +245,10 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
 - **Font Style**: `italic`, `notItalic`
-- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`*, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`*, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`

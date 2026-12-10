@@ -236,7 +236,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 
 - **Aspect**: `aspectSquare`, `aspectVideo`, `aspectAuto`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`*

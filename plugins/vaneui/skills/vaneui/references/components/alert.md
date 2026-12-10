@@ -5,7 +5,7 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/alert/Al
 since: 1.1.0
 ---
 
-Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `info` appearance unless another is set. A note that is part of the page from the first render fits a [Card](./card.md), and an error about one input fits the `error` prop of [Field](./field.md). A message the user must answer before continuing belongs in a [Modal](./modal.md).
+Alert shows messages such as a save confirmation, a failed payment or an upload error. It renders a full-width `<div>` laid out as a flex row, in the `primary` appearance (a neutral bordered strip) unless another is set. A status appearance colors its leading icon and its title, the first `Text` of the message block, and the `Text` after the title is secondary. A plain message with neither takes the status color itself. A note that is part of the page from the first render fits a [Card](./card.md), and an error about one input fits the `error` prop of [Field](./field.md). A message the user must answer before continuing belongs in a [Modal](./modal.md).
 
 ## Basic usage
 
@@ -76,7 +76,7 @@ For a message of several lines, or more than one button, put the buttons in the 
 
 ## With an icon
 
-A leading icon spans one text line, so it centres on the first line of the message. The Alert sets its width from the size prop: 20px at `md`. An icon with a `size-*` class keeps that size.
+A leading icon spans one text line, so it centres on the first line of the message. The Alert sets its width from the size prop: 16px at `md`. An icon with a `size-*` class keeps that size.
 
 ```tsx
 <Alert info>
@@ -95,11 +95,11 @@ Alert text renders in the sans font (`fontSans`, the default) with body line-hei
 
 ## Shapes
 
-Alert is `rounded` by default. `sharp` suits an alert pinned to the edge of a panel, where a radius would leave a gap against the edge.
+Alert is `squircle` by default (`rounded` draws plain round corners). `sharp` suits an alert pinned to the edge of a panel, where a radius would leave a gap against the edge.
 
 ```tsx
 <Col>
-  <Alert>Rounded, the default</Alert>
+  <Alert>Squircle, the default</Alert>
   <Alert sharp>Sharp</Alert>
   <Alert pill>Pill</Alert>
 </Col>
@@ -113,11 +113,11 @@ A `Text` that carries the message, on its own or in a `Col`, follows the Alert's
 
 | Size | Text | Radius | Padding | Gap | Icon |
 |------|------|--------|---------|-----|------|
-| `xs` | 12px | 6px | 8px | 6px | 17px |
-| `sm` | 13px | 7px | 12px | 8px | 19px |
-| `md` | 14px | 8px | 16px | 12px | 20px |
-| `lg` | 16px | 10px | 20px | 16px | 23px |
-| `xl` | 18px | 12px | 24px | 20px | 26px |
+| `xs` | 12px | 6px | 8px | 6px | 14px |
+| `sm` | 13px | 8px | 10px | 6px | 15px |
+| `md` | 14px | 9px | 12px | 8px | 16px |
+| `lg` | 16px | 10px | 16px | 12px | 18px |
+| `xl` | 18px | 12px | 20px | 16px | 21px |
 
 ```tsx
 <Col>
@@ -147,13 +147,13 @@ Alert is an inline message: it renders in the page flow where you place it, and 
 
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
-- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`*, `inheritAppearance`
+- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`

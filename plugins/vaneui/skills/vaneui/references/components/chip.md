@@ -65,11 +65,12 @@ Chips can be styled as `filled`, `outline` (default), or `ghost`.
 
 ## Shapes
 
-Chips support three border-radius styles: `rounded` (default), `pill`, and `sharp`.
+Chips support four shapes: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx
 <Row flexWrap>
-  <Chip>rounded</Chip>
+  <Chip>squircle</Chip>
+  <Chip rounded>rounded</Chip>
   <Chip pill>pill</Chip>
   <Chip sharp>sharp</Chip>
 </Row>
@@ -226,7 +227,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`*, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`

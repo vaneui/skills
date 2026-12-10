@@ -36,7 +36,7 @@ An icon-only button has no visible text, so assistive technology has nothing to 
 
 ## Sizes
 
-IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives the button's dimensions, padding, and border-radius; the aspect ratio stays square at every size.
+IconButton supports five sizes: `xs`, `sm` (default), `md`, `lg`, `xl`. Size drives the button's dimensions, padding, and border-radius; the aspect ratio stays square at every size. The sides are 24, 32, 36, 40 and 48px from `xs` to `xl`, the same heights as Button.
 
 ```tsx
 <Row flexWrap itemsEnd>
@@ -90,13 +90,13 @@ IconButton renders as `outline` (default) or `filled`.
 
 ## Shapes
 
-IconButton supports `rounded` (default), `pill`, and `sharp`. `pill` is especially well suited to icon-only buttons.
+IconButton supports `squircle` (default), `rounded`, `pill`, and `sharp`. `pill` is especially well suited to icon-only buttons.
 
 ```tsx
 <Row flexWrap>
   <Col itemsCenter>
     <IconButton filled aria-label="Favorite"><Star /></IconButton>
-    <Text sm secondary>rounded</Text>
+    <Text sm secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
     <IconButton pill filled aria-label="Favorite"><Star /></IconButton>
@@ -208,7 +208,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`

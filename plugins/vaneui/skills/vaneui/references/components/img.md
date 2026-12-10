@@ -34,13 +34,13 @@ Always pass a descriptive `alt` attribute. Use an empty `alt=""` for decorative 
 
 ## Shapes
 
-Control border radius with `rounded` (default), `pill` (great for avatars), and `sharp`.
+Control border radius with `squircle` (default), `rounded`, `pill` (great for avatars), and `sharp`.
 
 ```tsx
 <Row flexWrap>
   <Col itemsCenter>
-    <Img src={placeholderSrc} alt="Rounded image" />
-    <Text sm secondary>rounded (default)</Text>
+    <Img src={placeholderSrc} alt="Squircle image" />
+    <Text sm secondary>squircle (default)</Text>
   </Col>
   <Col itemsCenter>
     <Img pill src={avatarSrc} alt="Avatar" />
@@ -216,7 +216,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Aspect**: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`

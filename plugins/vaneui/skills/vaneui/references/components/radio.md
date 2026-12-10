@@ -48,12 +48,12 @@ Inside a `Field`, the group is labelled by reference with `aria-labelledby`, bec
 
 ## Appearances
 
-Radio takes the same appearance props as Checkbox: the appearance colours the box border, the selected fill and the focus ring. Set it on the `Label` too when you want the text to match.
+Radio takes the same appearance props as Checkbox: the appearance colours the box border, the selected fill and the focus ring. A selected Radio is blue (`accent`) by default, and an unselected one keeps a neutral border. Set it on the `Label` too when you want the text to match.
 
 ```tsx
 <Row flexWrap>
-  <Label row itemsCenter><Radio name="a-primary" defaultChecked/> primary (default)</Label>
-  <Label row itemsCenter accent><Radio accent name="a-accent" defaultChecked/> accent</Label>
+  <Label row itemsCenter><Radio name="a-default" defaultChecked/> accent (default)</Label>
+  <Label row itemsCenter><Radio primary name="a-primary" defaultChecked/> primary</Label>
   <Label row itemsCenter secondary><Radio secondary name="a-secondary" defaultChecked/> secondary</Label>
   <Label row itemsCenter tertiary><Radio tertiary name="a-tertiary" defaultChecked/> tertiary</Label>
   <Label row itemsCenter success><Radio success name="a-success" defaultChecked/> success</Label>
@@ -65,7 +65,7 @@ Radio takes the same appearance props as Checkbox: the appearance colours the bo
 
 ## Shapes
 
-Radio is `pill` by default, which is what distinguishes it from a Checkbox at a glance. `rounded` and `sharp` are available, but a square radio reads as a checkbox, so reach for them only when the surrounding design demands it.
+Radio is `pill` by default, which is what distinguishes it from a Checkbox at a glance. `squircle`, `rounded` and `sharp` are available, but a square radio reads as a checkbox, so reach for them only when the surrounding design demands it.
 
 ```tsx
 <Row flexWrap>
@@ -77,7 +77,7 @@ Radio is `pill` by default, which is what distinguishes it from a Checkbox at a 
 
 ## Variants
 
-Radio is `filled` by default: the box fills with the appearance colour when selected. `outline` keeps the box transparent and colours the dot instead.
+Radio is `filled` by default: the box fills with the appearance colour (`accent` by default) when selected. `outline` keeps the box transparent and colours the dot instead.
 
 ```tsx
 <Row flexWrap>
@@ -160,7 +160,7 @@ Yes. Radios that share a `name` are mutually exclusive in the browser, as in the
 
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
-- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Appearance**: `primary`, `accent`*, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Disabled**: `disabled`
 - **Read Only**: `readOnly`
 - **Shape**: `pill`*, `sharp`, `rounded`, `squircle`

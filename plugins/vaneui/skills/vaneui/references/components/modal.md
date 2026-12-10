@@ -11,7 +11,7 @@ Use Modal when the user has to finish or dismiss a task before returning to the 
 
 A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. This one has no header, so `aria-label` gives the dialog its accessible name.
 
-Modal content defaults: `md`, `primary`, `outline`, `rounded`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
+Modal content defaults: `md`, `primary`, `outline`, `squircle`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
 
 ```tsx
 const [open, setOpen] = useState(false);
@@ -207,7 +207,7 @@ return (
 
 ## Shape, variant and appearance
 
-These apply to the modal panel, not the backdrop. Modal is `rounded`, `outline` and `primary` by default.
+These apply to the modal panel, not the backdrop. Modal is `squircle`, `outline` and `primary` by default.
 
 ```tsx
 const [shape, setShape] = useState('');
@@ -504,7 +504,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Font Style**: `italic`, `notItalic`
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`*
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`

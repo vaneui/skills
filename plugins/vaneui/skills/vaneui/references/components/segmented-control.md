@@ -114,7 +114,7 @@ Where the browser supports CSS anchor positioning (Safari 26, Firefox 147 and Ch
 
 ## Shapes
 
-`rounded` is the default. `pill` and `sharp` reach the track and the segments together.
+`squircle` is the default. `rounded`, `pill` and `sharp` reach the track and the segments together.
 
 ```tsx
 <Col>
@@ -239,7 +239,7 @@ Boolean props by category, one list for each of `SegmentedControl`, `SegmentedCo
 - **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`
 - **Variant**: `filled`, `outline`*, `ghost`
@@ -261,7 +261,7 @@ Boolean props by category, one list for each of `SegmentedControl`, `SegmentedCo
 - **Font Style**: `italic`, `notItalic`
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`*, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`

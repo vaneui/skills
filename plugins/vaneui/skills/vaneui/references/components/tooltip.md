@@ -40,7 +40,7 @@ A tooltip that only opens on hover is invisible to keyboard users, so Tooltip op
 
 ## Sizes
 
-Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`, and the text sits one font step under a Button of the same size. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](./button.md#how-button-centers-its-label) explains.
+Tooltip defaults to `sm`. Its text, padding and corner radius follow its own size, `xs` to `xl`. The text runs 10, 12, 12, 12 and 14px, 2px under the text of a Button of the same size, and a one-line tooltip is a little shorter than that Button. The tooltip does not shrink on phones. Text placed directly in the tooltip is centered by the height of its capital letters, in the `<span class="vane-text-run">` that [How Button centers its label](./button.md#how-button-centers-its-label) explains.
 
 ```tsx
 <Row flexWrap>
@@ -199,7 +199,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`
 - **Placement**: `placeTop`*, `placeTopStart`, `placeTopEnd`, `placeBottom`, `placeBottomStart`, `placeBottomEnd`, `placeLeft`, `placeLeftStart`, `placeLeftEnd`, `placeRight`, `placeRightStart`, `placeRightEnd`
 - **Scroll Fade**: `scrollFade`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`

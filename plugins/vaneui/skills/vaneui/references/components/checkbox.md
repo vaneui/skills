@@ -71,12 +71,12 @@ Setting the size on the Label is the usual route, but the Checkbox takes its own
 
 ## Appearances
 
-Different color appearances applied to the Checkbox; always place inside a Label.
+Different color appearances applied to the Checkbox; always place inside a Label. A checked Checkbox is blue (`accent`) by default, and `primary` gives the near-black ink look. An unchecked box keeps a neutral border whatever its appearance.
 
 ```tsx
 <Row flexWrap>
-  <Label row itemsCenter htmlFor="appearance-primary">
-    <Checkbox id="appearance-primary" defaultChecked/>
+  <Label row itemsCenter primary htmlFor="appearance-primary">
+    <Checkbox primary id="appearance-primary" defaultChecked/>
     Enable primary style
   </Label>
   <Label row itemsCenter accent htmlFor="appearance-accent">
@@ -116,13 +116,13 @@ Different color appearances applied to the Checkbox; always place inside a Label
 
 ## Shapes
 
-Checkboxes support border radius styles: `rounded` (default), `pill`, and `sharp`.
+Checkboxes support border radius styles: `squircle` (default), `rounded`, `pill`, and `sharp`.
 
 ```tsx
 <Row flexWrap>
   <Label row itemsCenter htmlFor="shape-rounded">
     <Checkbox id="shape-rounded" defaultChecked/>
-    Rounded (default)
+    Squircle (default)
   </Label>
   <Label row itemsCenter htmlFor="shape-pill">
     <Checkbox pill id="shape-pill" defaultChecked/>
@@ -137,7 +137,7 @@ Checkboxes support border radius styles: `rounded` (default), `pill`, and `sharp
 
 ## Variants
 
-Checkbox is `filled` by default: the box fills with the appearance colour when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
+Checkbox is `filled` by default: the box fills with the appearance colour (blue, `accent`, by default) when checked. `outline` and `ghost` keep the box unfilled and draw its border and the mark in the appearance colour. Before `@vaneui/ui` 1.6.0, a checked `outline` box lost its border and a checked `ghost` box showed no mark.
 
 ```tsx
 <Row flexWrap>
@@ -292,10 +292,10 @@ A checked Checkbox adds its `value` to the form data, or `"on"` when it has no `
 
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
-- **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Appearance**: `primary`, `accent`*, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Disabled**: `disabled`
 - **Read Only**: `readOnly`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
 - **Validity**: `invalid`

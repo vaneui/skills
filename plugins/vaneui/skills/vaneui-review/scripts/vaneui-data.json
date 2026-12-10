@@ -9,7 +9,7 @@
     "outline",
     "overflowHidden",
     "primary",
-    "rounded"
+    "squircle"
    ],
    "props": [
     "absolute",
@@ -134,14 +134,14 @@
     "flex",
     "fontSans",
     "gap",
-    "info",
     "itemsStart",
     "md",
     "outline",
     "padding",
+    "primary",
     "responsiveSizing",
-    "rounded",
     "row",
+    "squircle",
     "wFull"
    ],
    "props": [
@@ -229,12 +229,12 @@
   },
   "Avatar": {
    "defaults": [
-    "border",
     "fontMedium",
     "inlineFlex",
     "itemsCenter",
     "justifyCenter",
     "md",
+    "noBorder",
     "noInsetRing",
     "noShrink",
     "outline",
@@ -369,8 +369,8 @@
   },
   "Badge": {
    "defaults": [
+    "fontMedium",
     "fontSans",
-    "fontSemibold",
     "gap",
     "hFit",
     "inlineFlex",
@@ -736,8 +736,8 @@
    "defaults": [
     "cursorPointer",
     "focusVisible",
+    "fontMedium",
     "fontSans",
-    "fontSemibold",
     "gap",
     "hFit",
     "inlineFlex",
@@ -748,8 +748,8 @@
     "outline",
     "padding",
     "primary",
-    "rounded",
     "sm",
+    "squircle",
     "textCenter",
     "transition",
     "wFit",
@@ -883,7 +883,7 @@
     "padding",
     "primary",
     "responsiveSizing",
-    "rounded"
+    "squircle"
    ],
    "props": [
     "absolute",
@@ -984,6 +984,7 @@
   },
   "Checkbox": {
    "defaults": [
+    "accent",
     "border",
     "cursorPointer",
     "filled",
@@ -991,8 +992,7 @@
     "md",
     "noInsetRing",
     "noShadow",
-    "primary",
-    "rounded"
+    "squircle"
    ],
    "props": [
     "absolute",
@@ -1080,8 +1080,8 @@
     "noShadow",
     "outline",
     "padding",
-    "rounded",
     "secondary",
+    "squircle",
     "transition",
     "wFit",
     "whitespaceNowrap"
@@ -1213,8 +1213,8 @@
     "noInsetRing",
     "outline",
     "padding",
-    "rounded",
     "secondary",
+    "squircle",
     "transition",
     "wFit",
     "whitespaceNowrap"
@@ -2163,7 +2163,7 @@
     "noShrink",
     "noTransition",
     "outline",
-    "rounded",
+    "squircle",
     "wFit"
    ],
    "props": [
@@ -2225,8 +2225,8 @@
     "outline",
     "padding",
     "primary",
-    "rounded",
     "sm",
+    "squircle",
     "transition",
     "wFit"
    ],
@@ -2352,7 +2352,7 @@
     "md",
     "objectCover",
     "outline",
-    "rounded"
+    "squircle"
    ],
    "props": [
     "absolute",
@@ -2429,8 +2429,8 @@
     "outline",
     "padding",
     "primary",
-    "rounded",
     "sm",
+    "squircle",
     "transition",
     "wFull"
    ],
@@ -2555,16 +2555,16 @@
   },
   "Kbd": {
    "defaults": [
-    "border",
-    "fontMono",
-    "fontSemibold",
+    "fontMedium",
+    "fontSans",
     "hFit",
     "inline",
     "md",
+    "noBorder",
     "outline",
     "padding",
-    "rounded",
     "secondary",
+    "squircle",
     "transition",
     "wFit",
     "whitespaceNowrap"
@@ -3199,9 +3199,9 @@
     "outline",
     "placeBottomStart",
     "primary",
-    "rounded",
     "scrollFade",
     "shadow",
+    "squircle",
     "wFit"
    ],
    "props": [
@@ -3337,8 +3337,8 @@
     "outline",
     "padding",
     "primary",
-    "rounded",
     "sm",
+    "squircle",
     "textLeft",
     "transition",
     "wFull"
@@ -3471,9 +3471,9 @@
     "noShadow",
     "outline",
     "padding",
-    "rounded",
     "secondary",
     "sm",
+    "squircle",
     "textLeft",
     "wFull"
    ],
@@ -3605,8 +3605,8 @@
     "primary",
     "relative",
     "responsiveSizing",
-    "rounded",
     "shadow",
+    "squircle",
     "wFull"
    ],
    "props": [
@@ -3728,8 +3728,8 @@
     "outline",
     "padding",
     "primary",
-    "rounded",
     "sm",
+    "squircle",
     "textLeft",
     "transition",
     "wFull"
@@ -4059,8 +4059,8 @@
     "placeBottom",
     "primary",
     "responsiveSizing",
-    "rounded",
     "shadow",
+    "squircle",
     "wFit"
    ],
    "props": [
@@ -4224,6 +4224,7 @@
   },
   "Radio": {
    "defaults": [
+    "accent",
     "border",
     "cursorPointer",
     "filled",
@@ -4231,8 +4232,7 @@
     "md",
     "noInsetRing",
     "noShadow",
-    "pill",
-    "primary"
+    "pill"
    ],
    "props": [
     "absolute",
@@ -4650,8 +4650,8 @@
     "outline",
     "padding",
     "primary",
-    "rounded",
     "sm",
+    "squircle",
     "wFit"
    ],
    "props": [
@@ -4722,8 +4722,8 @@
     "padding",
     "primary",
     "relative",
-    "rounded",
     "sm",
+    "squircle",
     "transition",
     "whitespaceNowrap"
    ],
@@ -4827,8 +4827,8 @@
     "outline",
     "padding",
     "primary",
-    "rounded",
     "sm",
+    "squircle",
     "transition",
     "wFull"
    ],
@@ -4955,8 +4955,8 @@
    "defaults": [
     "block",
     "md",
-    "rounded",
     "skeleton",
+    "squircle",
     "wFull"
    ],
    "props": [
@@ -5149,6 +5149,7 @@
   },
   "Switch": {
    "defaults": [
+    "accent",
     "border",
     "cursorPointer",
     "filled",
@@ -5157,7 +5158,6 @@
     "noInsetRing",
     "noShadow",
     "pill",
-    "primary",
     "transition"
    ],
    "props": [
@@ -5238,7 +5238,7 @@
     "fontSans",
     "noBorder",
     "outline",
-    "secondary",
+    "primary",
     "sm",
     "wFull"
    ],
@@ -5404,8 +5404,8 @@
     "padding",
     "primary",
     "resizeY",
-    "rounded",
     "sm",
+    "squircle",
     "transition",
     "wFull"
    ],
@@ -5667,9 +5667,9 @@
     "noInsetRing",
     "placeTop",
     "primary",
-    "rounded",
     "shadow",
     "sm",
+    "squircle",
     "wFit"
    ],
    "props": [

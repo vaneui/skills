@@ -5,11 +5,11 @@ sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/kbd/Kbd.
 since: 0.9.0
 ---
 
-Use Kbd for the keys a reader presses and [Code](./code.md) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. Its keycap edge comes from a bottom border twice as thick as the other three sides.
+Use Kbd for the keys a reader presses and [Code](./code.md) for inline source or literal values. Kbd renders the native `<kbd>` element, with a font one step smaller than Code at the same size. It is a flat gray key with no border.
 
 ## Basic usage
 
-Display keyboard keys with the `Kbd` component. Kbd defaults to a monospace font, a border, and `md` size.
+Display keyboard keys with the `Kbd` component. Kbd defaults to a flat gray key with medium-weight text in the UI font (`fontSans`, `fontMedium`), no border (`noBorder`), and `md` size. In 14px UI text it is a 20px key with 12px text. `border` adds an edge and `fontMono` the monospace font.
 
 ```tsx
 <Row flexWrap>
@@ -71,7 +71,8 @@ Different color appearances for keyboard keys.
 
 ```tsx
 <Row itemsCenter flexWrap>
-  <Kbd>rounded, the default</Kbd>
+  <Kbd>squircle, the default</Kbd>
+  <Kbd rounded>rounded</Kbd>
   <Kbd sharp>sharp</Kbd>
   <Kbd pill>pill</Kbd>
 </Row>
@@ -79,7 +80,7 @@ Different color appearances for keyboard keys.
 
 ## Variants
 
-Kbd is `outline` by default, which is what gives it the raised key edge. `filled` trades that for a solid block.
+Kbd is `outline` by default, a flat gray key. `filled` paints a solid block.
 
 ```tsx
 <Row itemsCenter flexWrap>
@@ -116,7 +117,7 @@ Kbd elements blend naturally within text content.
 
 ## In heading context
 
-Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its keycap look at body, subheading, section heading, and page title sizes.
+Kbd uses an em-based geometry pipeline: its font-size, padding, and border-radius all scale proportionally to the surrounding text. The same `<Kbd>` keeps its look at body, subheading, section heading, and page title sizes.
 
 ```tsx
 <Col>
@@ -148,12 +149,12 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Disabled**: `disabled`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
-- **Font Family**: `fontSans`, `fontSerif`, `fontMono`*, `fontHeading`
+- **Font Family**: `fontSans`*, `fontSerif`, `fontMono`, `fontHeading`
 - **Font Style**: `italic`, `notItalic`
-- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`, `fontSemibold`*, `fontBold`, `fontExtrabold`, `fontBlack`
+- **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`, `fontMedium`*, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
-- **Shape**: `pill`, `sharp`, `rounded`*, `squircle`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
@@ -162,7 +163,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
-- **Border**: `border`*, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
 - **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
 - **Display**: `inline`*, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
