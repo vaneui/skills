@@ -2,7 +2,7 @@
   "mcpServers": {
     "vaneui": {
       "command": "npx",
-      "args": ["-y", "@vaneui/mcp@1.3.12"]
+      "args": ["-y", "@vaneui/mcp@1.3.13"]
     }
   }
 }
