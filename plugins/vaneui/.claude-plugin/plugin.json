@@ -4,6 +4,7 @@
   "description": "Writes React UI with VaneUI (@vaneui/ui): the boolean-prop API, page layouts that hold up on phones, forms, theming and dark mode, a code review with a checker, plus the VaneUI docs MCP server",
   "author": {
     "name": "VaneUI",
+    "email": "hello@vaneui.com",
     "url": "https://vaneui.com"
   },
   "homepage": "https://vaneui.com/docs/getting-started/ai-assistants",

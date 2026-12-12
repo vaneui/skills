@@ -3,6 +3,7 @@
   "description": "Agent skills for building web UI, with or without VaneUI, and the VaneUI docs MCP server",
   "owner": {
     "name": "VaneUI",
+    "email": "hello@vaneui.com",
     "url": "https://vaneui.com"
   },
   "plugins": [
