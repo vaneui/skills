@@ -29,6 +29,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Both plugins have a square icon with a solid background for their listing, and links to their docs and to GitHub issues for support. The `vaneui` icon used to be transparent, so its dark mark did not show on a dark background. The `vaneui` plugin declares the host its MCP server is downloaded from (`registry.npmjs.org`).
 - `ui-check` and the skills that point to it check phones at 360px instead of 390px, the narrowest common phone width. Table values and header buttons that fit at 390px can wrap or overflow at 360px and 375px.
 - The general plugin is now `vaneui-web` (shown as "Web UI by VaneUI", folder `plugins/vaneui-web`) instead of `web-ui`. The Claude plugin directory holds a name made only of generic words for a reviewer and refuses one that another publisher already uses. The marketplace maps the old name to the new one (`renames`), so an installed `web-ui@vaneui` becomes `vaneui-web@vaneui` when the marketplace updates. The skills keep their names.
+- The marketplace owner and both plugin authors carry the contact address hello@vaneui.com next to the vaneui.com link, so a plugin directory can show where to write. Before, they had a name and a URL only.
 
 ### Fixed
 

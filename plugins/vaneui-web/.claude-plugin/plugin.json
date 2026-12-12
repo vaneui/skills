@@ -4,6 +4,7 @@
   "description": "Frontend development, responsive layout and a browser check of the rendered page at phone, tablet and desktop widths, for any framework or component library",
   "author": {
     "name": "VaneUI",
+    "email": "hello@vaneui.com",
     "url": "https://vaneui.com"
   },
   "repository": "https://github.com/vaneui/skills",
