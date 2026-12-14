@@ -77,7 +77,7 @@ Pick the breakpoint by what fits: two cards side by side need about 700px (`mobi
 - A side column with a fixed width: `noShrink` plus a width class (`w-60`, `w-80`), and `tabletHide` or `tabletWFull` once the row stacks.
 - `Button`, `Badge` and `NavLink wFit` are fit width; `Input`, `Select` and `NavLink` are full width. A `Select` beside a search `Input` needs `wFit noShrink`, or the two push the row past the window. Add `mobileWFull` when the row stacks.
 - Readable widths: a form column `max-w-2xl`, a sign-in card `wFull max-w-sm`.
-- Grids collapse on their own: `Grid2` 2, 2, 1; `Grid3` 3, 2, 1; `Grid4` 4, 3, 2; `Grid5` 5, 3, 2; `Grid6` 6, 4, 2 (desktop, tablet, phone). Pick the grid whose counts the item count fills, or change one step with a class: four stat cards in `Grid4 className="max-tablet:grid-cols-2"` go 4, 2, 2. There is no prop for that yet.
+- Grids collapse on their own: `Grid2` 2, 2, 1; `Grid3` 3, 2, 1; `Grid4` 4, 2, 2; `Grid5` 5, 3, 2; `Grid6` 6, 4, 2 (desktop, tablet, phone). Pick the grid whose counts the item count fills. `noCollapse` keeps the count at every width (three short figures stay three across on a phone), and `autoFit` fits the columns to the grid's own width, at least `--grid-min` (12rem) wide, for a grid in a sidebar or a card. Change one step with a class only when neither fits: `Grid3 className="max-tablet:grid-cols-1"` goes 3, 1, 1. `noCollapse` and `autoFit` need `@vaneui/ui` 1.12.0.
 - Rows of cards share a height through `itemsStretch`. To line up buttons at the bottom, give the part above them `Col flex1`.
 
 ## 6. Heights
@@ -86,7 +86,7 @@ Never fix the height of anything that holds content. Use `min-h-dvh` for a full-
 
 ## 7. Classes that are fine
 
-These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `min-h-dvh`, `aspect-*`, `z-10`, `text-balance` for headlines, `whitespace-nowrap` on a `Td`, and a grid count change (`max-tablet:grid-cols-2`). Everything else goes through props; see the `vaneui` skill. Since `@vaneui/ui` 1.9.0 that includes `min-w-0` (`minW0`), `tabular-nums` (`tabularNums`), `align-middle` on table cells (`alignMiddle` on the `Table`) and per-row border lines in a list (`divided` on the `Col`). With the prebuilt `@vaneui/ui/css` and no Tailwind build, some of them do nothing (`max-w-sm`, `min-h-dvh`): give those as `style` instead (see section 1).
+These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `min-h-dvh`, `aspect-*`, `z-10`, `text-balance` for headlines, `whitespace-nowrap` on a `Td`, and a grid count step that `noCollapse` and `autoFit` do not cover (`max-tablet:grid-cols-1`). Everything else goes through props; see the `vaneui` skill. Since `@vaneui/ui` 1.9.0 that includes `min-w-0` (`minW0`), `tabular-nums` (`tabularNums`), `align-middle` on table cells (`alignMiddle` on the `Table`) and per-row border lines in a list (`divided` on the `Col`). With the prebuilt `@vaneui/ui/css` and no Tailwind build, some of them do nothing (`max-w-sm`, `min-h-dvh`): give those as `style` instead (see section 1).
 
 ## 8. Check before you finish
 
