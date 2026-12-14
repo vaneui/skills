@@ -82,7 +82,7 @@ Pick the breakpoint by what fits: two cards side by side need about 700px (`mobi
 
 ## 6. Heights
 
-Never fix the height of anything that holds content. Use `min-h-dvh` for a full-window screen, `aspect-video` for a visual, and let cards grow with their content.
+Never fix the height of anything that holds content. Use `min-h-dvh` for a full-window screen, `aspectVideo` (or `aspectSquare`) for a visual, and let cards grow with their content.
 
 ## 7. Classes that are fine
 

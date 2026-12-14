@@ -57,7 +57,7 @@ export function Landing() {
                 <Button href="/docs" secondary md mobileWFull>Read the docs</Button>
               </Row>
             </Col>
-            <Card flex1 secondary filled noPadding overflowHidden minW0 className="aspect-video" role="img" aria-label="Product screenshot" />
+            <Card flex1 secondary filled noPadding overflowHidden minW0 aspectVideo role="img" aria-label="Product screenshot" />
           </Row>
         </Container>
       </Section>
@@ -110,7 +110,7 @@ export function Landing() {
 
 - **Bands and column:** every band is a `Section` (full width, padded) holding a `Container itemsStretch`, so all content shares one left and right edge. A `Section` scales its padding down on tablets and phones.
 - **Header:** the links and the main action are `tabletHide`; the menu `IconButton` is `tabletShow` and holds the same links, so nothing is lost on a phone. `NavLink` is full width by default, so a horizontal nav needs `wFit`.
-- **Hero:** `Row tabletStack itemsStretch`, text first, so on a tablet or phone the headline comes before the visual and both fill the width. `minW0` on each half lets long words wrap. The visual keeps its shape with `aspect-video` instead of a fixed height.
+- **Hero:** `Row tabletStack itemsStretch`, text first, so on a tablet or phone the headline comes before the visual and both fill the width. `minW0` on each half lets long words wrap. The visual keeps its shape with `aspectVideo` instead of a fixed height.
 - **Hero actions:** `mobileStack itemsStretch` and `mobileWFull`, so on a phone both buttons fill the width, primary first.
 - **Features:** `Grid3` goes 3, 2, 1 columns on its own. Six cards fill every row at each count.
 - **Call to action:** `Section primary filled` paints the band; the content still sits in the column.
