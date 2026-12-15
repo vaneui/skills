@@ -180,7 +180,7 @@ return (
 );
 ```
 
-The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, the flex props (`flex1`, `flexAuto`, `flexNone`, `noShrink`), and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. So `<Input flex1 startSection={...}>` in a `Row` grows like a plain field; before `@vaneui/ui` 1.11.0 the flex props stayed on the `<input>` and the field kept its width. An invalid field shows the alert icon just inside an end section. [Field](./field.md) passes `startSection` and `endSection` to the Input it renders.
+The `<input>` stays the same node when a section appears or goes away, so the field keeps focus and its text. A button that removes itself, like Clear here, takes the focus with it, so its click handler moves focus back to the field. With a section, the wrapper becomes the box the sections sit in: `className`, `wFit` and the other width props, the flex props (`flex1`, `flexAuto`, `flexNone`, `noShrink`), the `alignSelf*` props (since 1.12.1), and the sizing part of `style` (width, margin, flex) go to the wrapper, and `ref` and the other attributes stay on the `<input>`. So `<Input flex1 startSection={...}>` in a `Row` grows like a plain field; before `@vaneui/ui` 1.11.0 the flex props stayed on the `<input>` and the field kept its width. An invalid field shows the alert icon just inside an end section. [Field](./field.md) passes `startSection` and `endSection` to the Input it renders.
 
 ## Customizing
 
@@ -232,13 +232,14 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - **Validity**: `invalid`
 - **Variant**: `filled`, `outline`*, `ghost`
+- **Align Self**: `alignSelfAuto`, `alignSelfStart`, `alignSelfEnd`, `alignSelfCenter`, `alignSelfStretch`, `alignSelfBaseline`
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
 - **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`*, `noFocusVisible`
 - **Gap**: `gap`, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

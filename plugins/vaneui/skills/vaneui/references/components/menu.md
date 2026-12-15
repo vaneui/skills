@@ -325,7 +325,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Gap**: `gap`, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`*
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
@@ -368,7 +368,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`*, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
@@ -410,7 +410,7 @@ Boolean props by category, one list for each of `Menu`, `MenuItem`, `MenuLabel`.
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

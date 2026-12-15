@@ -192,6 +192,7 @@ Pass `responsiveSizing={false}`. `responsiveSizing` is on by default for the hea
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`*
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Family**: `fontSans`, `fontSerif`, `fontMono`, `fontHeading`*
 - **Font Style**: `italic`, `notItalic`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
@@ -200,18 +201,20 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Inherit Size**: `inheritSize`, `noInheritSize`
 - **Letter Spacing**: `trackingTighter`, `trackingTight`*, `trackingNormal`, `trackingWide`, `trackingWider`, `trackingWidest`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
 - **Sr Only**: `srOnly`
 - **Text Align**: `textLeft`*, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Text Wrap**: `textBalance`, `textPretty`
 - **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 - **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

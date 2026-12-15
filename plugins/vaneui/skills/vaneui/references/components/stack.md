@@ -399,6 +399,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Min H**: `minHDvh`
 - **Min W**: `minW0`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Scroll Fade**: `scrollFade`
@@ -411,11 +412,12 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

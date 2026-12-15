@@ -124,6 +124,16 @@ Use `row` for horizontal layout. `gap` is already on by default; pair with `noPa
 </Col>
 ```
 
+## Full-height pages with minHDvh
+
+`minHDvh` makes the Section at least as tall as the visible viewport (`min-height: 100dvh`) and lets it grow with its content, for a sign-in or error page that centres its card with `itemsCenter justifyCenter`. `hDvh` makes it exactly that tall, for an app shell whose panes scroll on their own. Both follow a phone's browser bars, where `hScreen` (`100vh`) runs under them. Row, Col, Stack, Card, Container and the Grids take them too (from `@vaneui/ui` 1.12.1).
+
+```tsx
+<Section minHDvh itemsCenter justifyCenter>
+  <Card>...</Card>
+</Section>
+```
+
 ## Responsive breakpoints
 
 Use `mobileStack` or `tabletStack` to switch from row to column layout on smaller screens.
@@ -225,6 +235,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Min H**: `minHDvh`
 - **Min W**: `minW0`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Scroll Shadow**: `scrollShadow`
@@ -239,7 +250,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`*, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

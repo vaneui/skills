@@ -341,6 +341,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
+- **Min H**: `minHDvh`
 - **Min W**: `minW0`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Scroll Fade**: `scrollFade`
@@ -358,7 +359,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

@@ -50,7 +50,7 @@ export function Landing() {
         <Container itemsStretch>
           <Row tabletStack itemsStretch xl>
             <Col flex1 justifyCenter minW0>
-              <PageTitle lg className="text-balance">Ship the dashboard this week</PageTitle>
+              <PageTitle lg textBalance>Ship the dashboard this week</PageTitle>
               <Text lg secondary>Components that read like the design, so the first version is close to the final one.</Text>
               <Row mobileStack itemsStretch>
                 <Button href="/signup" filled md mobileWFull>Start free</Button>
@@ -115,4 +115,4 @@ export function Landing() {
 - **Features:** `Grid3` goes 3, 2, 1 columns on its own. Six cards fill every row at each count.
 - **Call to action:** `Section primary filled` paints the band; the content still sits in the column.
 - **Footer links:** `NavLink wFit`, not `Link`: a bare text link is about 22px tall, under the 24px touch target, and `NavLink` adds padding.
-- Headings use `text-balance` (no prop) so a two-line headline breaks evenly.
+- Headings use `textBalance` so a two-line headline breaks evenly.

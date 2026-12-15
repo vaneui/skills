@@ -23,7 +23,7 @@ function MenuIcon() {
 
 export function AppShell({ current = "/projects", children }: { current?: string; children?: ReactNode }) {
   return (
-    <Col noGap className="min-h-dvh">
+    <Col noGap minHDvh>
       <Row tag="header" justifyBetween sticky primary borderB padding className="z-10">
         <Row sm>
           <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><MenuIcon /></IconButton>}>

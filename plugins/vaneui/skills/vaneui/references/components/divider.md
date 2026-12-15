@@ -130,6 +130,17 @@ Pass `vertical` to render a vertical separator. Useful for inline navigation or 
 </Row>
 ```
 
+## A divider that fills a row
+
+`flex1` makes a horizontal Divider take the free room in a `Row`, for a line after a date heading or between a label and its value (from `@vaneui/ui` 1.12.1). Give the label `noShrink` so the line never squeezes it.
+
+```tsx
+<Row>
+  <Text sm secondary noShrink>12 December</Text>
+  <Divider flex1 />
+</Row>
+```
+
 ## Separating list items
 
 Use `Divider` between items in a `Stack` or `Col` to group related rows.
@@ -181,12 +192,14 @@ Dividers also work as section breaks between larger blocks of content.
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`*
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`*
+- **Shrink**: `noShrink`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

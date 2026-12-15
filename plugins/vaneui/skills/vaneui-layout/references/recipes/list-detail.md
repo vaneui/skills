@@ -14,7 +14,7 @@ const messages = [
 export function Inbox({ selectedId }: { selectedId?: string }) {
   const selected = messages.find((m) => m.id === selectedId);
   return (
-    <Row noGap itemsStretch className="min-h-dvh">
+    <Row noGap itemsStretch minHDvh>
       <Col tag="nav" aria-label="Messages" noGap borderR noShrink tabletHide={!!selected} tabletWFull className="w-80">
         <Stack sm borderB>
           <Input type="search" aria-label="Search mail" placeholder="Search mail" />

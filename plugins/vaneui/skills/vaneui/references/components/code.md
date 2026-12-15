@@ -141,7 +141,7 @@ Code is for inline snippets: it renders a `<code>` whose text does not wrap. For
 
 ### Why does inline code overflow its container on a phone?
 
-Code defaults to `whitespaceNowrap`, so a long command or package name never breaks and can run past a narrow column. Pass `whitespaceNormal` to let it wrap at spaces, and add `breakWords` or `breakAll` for a long string with no spaces, such as a URL or a hash. Code takes the same `whitespace` and `wordBreak` props as the other inline components.
+Code defaults to `whitespaceNowrap`, so a long command or package name never breaks and can run past a narrow column. Pass `whitespaceNormal` to let it wrap at spaces, and add `breakWords` or `breakAll` for a long string with no spaces, such as a URL or a hash. Code takes the same `whitespace` and `wordBreak` props as the other inline components. To keep it on one line in a `Row` instead, pass `truncate minW0`: the Code shrinks with the row and ends in an ellipsis (from `@vaneui/ui` 1.12.1).
 
 ### Why is inline code gray when I set no appearance?
 
@@ -158,6 +158,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Font Style**: `italic`, `notItalic`
 - **Font Weight**: `fontThin`, `fontExtralight`, `fontLight`, `fontNormal`*, `fontMedium`, `fontSemibold`, `fontBold`, `fontExtrabold`, `fontBlack`
 - **Inherit Size**: `inheritSize`, `noInheritSize`
+- **Min W**: `minW0`
 - **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
 - **Shape**: `pill`, `sharp`, `rounded`, `squircle`*
 - **Shrink**: `noShrink`
@@ -166,6 +167,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
+- **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Word Break**: `breakNormal`, `breakWords`, `breakAll`, `breakKeep`
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
@@ -174,7 +176,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
 - **Gap**: `gap`, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

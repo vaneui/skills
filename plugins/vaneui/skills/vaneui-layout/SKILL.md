@@ -22,7 +22,7 @@ Name what the screen is for and open the closest recipe. Copy its structure, the
 | Sign-in | [sign-in.md](references/recipes/sign-in.md) | One narrow card centered in the window |
 | Landing sections | [landing.md](references/recipes/landing.md) | Header, hero, feature grid, call-to-action band, footer |
 
-The recipes are written for a project with its own Tailwind v4 build (the setup in the `vaneui` skill), and they use a few classes that no prop covers, such as `max-w-sm` and `min-h-dvh`. The prebuilt `@vaneui/ui/css` holds only the classes VaneUI's own components use, so with it alone a class it does not hold does nothing, and the sign-in card fills the window. In a project without Tailwind, write them as `style`: `style={{ maxWidth: "24rem" }}`, `style={{ minHeight: "100dvh" }}`.
+The recipes are written for a project with its own Tailwind v4 build (the setup in the `vaneui` skill), and they use a few classes that no prop covers, such as `max-w-sm`. The prebuilt `@vaneui/ui/css` holds only the classes VaneUI's own components use, so with it alone a class it does not hold does nothing, and the sign-in card fills the window. In a project without Tailwind, write them as `style`: `style={{ maxWidth: "24rem" }}`.
 
 If the `responsive-layout` skill is installed, its patterns show the same screens as desktop and phone sketches.
 
@@ -41,7 +41,7 @@ If the `responsive-layout` skill is installed, its patterns show the same screen
 - Every block shares the `Container`'s edges. A band with a background (`<Section primary filled>`) spans the window; its content still goes in a `Container`.
 - Without `itemsStretch`, `Container` and `Section` shrink their children to content width.
 - One inset per level. `Section`, `Card` and `Stack` pad; `Container`, `Col`, `Row` and `Grid*` do not. Inside a padded surface use `Col`, never `Stack`. Use `Stack` only for a padded region that sits outside any other padded surface, such as a sidebar or the `main` area of an app shell.
-- In an app shell the page fills the window instead: `Col noGap className="min-h-dvh"` > header `Row` and a `Row noGap itemsStretch flex1` holding the sidebar `Stack` and the `main` `Stack`.
+- In an app shell the page fills the window instead: `Col noGap minHDvh` > header `Row` and a `Row noGap itemsStretch flex1` holding the sidebar `Stack` and the `main` `Stack`.
 
 ## 3. Spacing comes from size props
 
@@ -82,11 +82,11 @@ Pick the breakpoint by what fits: two cards side by side need about 700px (`mobi
 
 ## 6. Heights
 
-Never fix the height of anything that holds content. Use `min-h-dvh` for a full-window screen, `aspectVideo` (or `aspectSquare`) for a visual, and let cards grow with their content.
+Never fix the height of anything that holds content. Use `minHDvh` (`min-height: 100dvh`) for a full-window screen, `aspectVideo` (or `aspectSquare`) for a visual, and let cards grow with their content.
 
 ## 7. Classes that are fine
 
-These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `min-h-dvh`, `aspect-*`, `z-10`, `text-balance` for headlines, `whitespace-nowrap` on a `Td`, and a grid count step that `noCollapse` and `autoFit` do not cover (`max-tablet:grid-cols-1`). Everything else goes through props; see the `vaneui` skill. Since `@vaneui/ui` 1.9.0 that includes `min-w-0` (`minW0`), `tabular-nums` (`tabularNums`), `align-middle` on table cells (`alignMiddle` on the `Table`) and per-row border lines in a list (`divided` on the `Col`). With the prebuilt `@vaneui/ui/css` and no Tailwind build, some of them do nothing (`max-w-sm`, `min-h-dvh`): give those as `style` instead (see section 1).
+These have no prop, so `className` is the right place: widths and max widths (`w-80`, `max-w-sm`), `aspect-*`, `z-10`, `whitespace-nowrap` on a `Td`, and a grid count step that `noCollapse` and `autoFit` do not cover (`max-tablet:grid-cols-1`). Everything else goes through props; see the `vaneui` skill. Since `@vaneui/ui` 1.9.0 that includes `min-w-0` (`minW0`), `tabular-nums` (`tabularNums`), `align-middle` on table cells (`alignMiddle` on the `Table`) and per-row border lines in a list (`divided` on the `Col`), and since 1.12.1 `min-h-dvh` (`minHDvh`) and `text-balance` for headlines (`textBalance`). With the prebuilt `@vaneui/ui/css` and no Tailwind build, some of them do nothing (`max-w-sm`): give those as `style` instead (see section 1).
 
 ## 8. Check before you finish
 

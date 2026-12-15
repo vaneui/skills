@@ -244,7 +244,7 @@ No. Select is a native `<select>`: typing jumps to the first option that starts 
 
 ### How do I make a Select narrower?
 
-Pass the width in `className`, for example `className="w-48"`. Select is `wFull` by default, and `className` and the width props go to the wrapper that holds the field and its chevron, so the chevron stays at the field's edge. Since `@vaneui/ui` 1.8.0 the sizing part of `style` (width, margin, flex) goes to that wrapper too, so `style={{ width: 200 }}` narrows the field and keeps the chevron with it. Since 1.11.0 the flex props (`flex1`, `flexAuto`, `flexNone`) go to the wrapper as well, so `<Select flex1>` grows in a `Row` like an Input next to it. The rest of `style` stays on the `<select>`.
+Pass the width in `className`, for example `className="w-48"`. Select is `wFull` by default, and `className` and the width props go to the wrapper that holds the field and its chevron, so the chevron stays at the field's edge. Since `@vaneui/ui` 1.8.0 the sizing part of `style` (width, margin, flex) goes to that wrapper too, so `style={{ width: 200 }}` narrows the field and keeps the chevron with it. Since 1.11.0 the flex props (`flex1`, `flexAuto`, `flexNone`) go to the wrapper as well, so `<Select flex1>` grows in a `Row` like an Input next to it, and since 1.12.1 `alignSelfCenter` and the other `alignSelf*` props go there too. The rest of `style` stays on the `<select>`.
 
 ### How do I clear a Select back to its placeholder?
 
@@ -273,13 +273,14 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
 - **Validity**: `invalid`
 - **Variant**: `filled`, `outline`*, `ghost`
+- **Align Self**: `alignSelfAuto`, `alignSelfStart`, `alignSelfEnd`, `alignSelfCenter`, `alignSelfStretch`, `alignSelfBaseline`
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
 - **Cursor**: `cursorPointer`*, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
 - **Focus Visible**: `focusVisible`*, `noFocusVisible`
 - **Gap**: `gap`, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
-- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
 - **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`

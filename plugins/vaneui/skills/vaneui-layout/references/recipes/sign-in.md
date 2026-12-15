@@ -7,7 +7,7 @@ import { Button, Card, Col, Field, Link, Row, Section, Text, Title } from "@vane
 
 export function SignIn() {
   return (
-    <Section itemsCenter justifyCenter className="min-h-dvh">
+    <Section itemsCenter justifyCenter minHDvh>
       <Card tag="form" onSubmit={(e) => e.preventDefault()} wFull className="max-w-sm">
         <Col>
           <Col xs>
@@ -28,7 +28,7 @@ export function SignIn() {
 }
 ```
 
-- **Centering:** `Section itemsCenter justifyCenter` with `min-h-dvh`. A minimum height, never a fixed one, and dynamic viewport units, so a phone's on-screen keyboard does not hide the button.
+- **Centering:** `Section itemsCenter justifyCenter minHDvh`. A minimum height (`min-height: 100dvh`), never a fixed one, and dynamic viewport units, so a phone's on-screen keyboard does not hide the button.
 - **Width:** `wFull max-w-sm` on the card. `Section` aligns children to their content width by default, so the card needs `wFull` to fill a phone; the max width stops it on desktop. The `Section` keeps its side padding, so the card never touches the screen edge.
 - **One inset:** the card pads and the `Col` inside it has none.
 - **Fields:** `Field type="email"` and `type="password"` render the input with its label; `autoComplete` lets password managers fill them.
