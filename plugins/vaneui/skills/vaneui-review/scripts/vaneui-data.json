@@ -1223,8 +1223,7 @@
     "secondary",
     "squircle",
     "transition",
-    "wFit",
-    "whitespaceNowrap"
+    "wFit"
    ],
    "props": [
     "absolute",
