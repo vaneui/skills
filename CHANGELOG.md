@@ -30,6 +30,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `ui-check` and the skills that point to it check phones at 360px instead of 390px, the narrowest common phone width. Table values and header buttons that fit at 390px can wrap or overflow at 360px and 375px.
 - The general plugin is now `vaneui-web` (shown as "Web UI by VaneUI", folder `plugins/vaneui-web`) instead of `web-ui`. The Claude plugin directory holds a name made only of generic words for a reviewer and refuses one that another publisher already uses. The marketplace maps the old name to the new one (`renames`), so an installed `web-ui@vaneui` becomes `vaneui-web@vaneui` when the marketplace updates. The skills keep their names.
 - The marketplace owner and both plugin authors carry the contact address hello@vaneui.com next to the vaneui.com link, so a plugin directory can show where to write. Before, they had a name and a URL only.
+- `vaneui` and `vaneui-layout` skills follow `@vaneui/ui` 1.13: `Code` wraps with its sentence (`whitespaceNowrap` keeps a snippet on one line), a `SegmentedControl` in a narrow container shrinks its segments and ends a long label in an ellipsis, so its labels stay short, and `aria-current="page"` on a `MenuItem` marks the current page of a navigation menu.
 
 ### Fixed
 
@@ -41,3 +42,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `ui-check`: an element whose outline is removed (`outline: none`) with nothing in its place is now reported as `focus-hidden`; the outline's width and color still changed on focus, so it used to pass.
 - `vaneui` skill: the rule that every component renders an `<a>` with `href` was wrong. It now lists the sixteen that do, plus `Link`, and says what to do on the others.
 - `vaneui-layout` skill: says the recipes are written for a Tailwind v4 build and how to write their few plain classes as `style` with the prebuilt stylesheet, where those classes do nothing.
+- `vaneui-layout` skill: said that `Text`, `Title` and `Link` take no `flex1` or `noShrink` and that text must be wrapped in a `Col flex1` to size it. They take both since `@vaneui/ui` 1.12.1, and so does `Divider`.

@@ -73,10 +73,11 @@ Pick the breakpoint by what fits: two cards side by side need about 700px (`mobi
 ## 5. Widths
 
 - Content that should take the free space: `flex1` plus `minW0`, so long words and tables shrink it instead of widening the page.
-- `flex1` and `noShrink` are on layout, form and interactive components, not on typography: `Text`, `Title` and `Link` do not take them. To size a piece of text, wrap it in a `Col flex1`.
+- `flex1` and `noShrink` work on layout, form and interactive components, and on `Text`, `Title`, `Link` and `Divider` too: `<Text flex1>` takes the free room in a `Row`, `<Text noShrink>` keeps a short label whole, `<Divider flex1 />` draws a line to the end of the row.
 - A side column with a fixed width: `noShrink` plus a width class (`w-60`, `w-80`), and `tabletHide` or `tabletWFull` once the row stacks.
 - `Button`, `Badge` and `NavLink wFit` are fit width; `Input`, `Select` and `NavLink` are full width. A `Select` beside a search `Input` needs `wFit noShrink`, or the two push the row past the window. Add `mobileWFull` when the row stacks.
 - Readable widths: a form column `max-w-2xl`, a sign-in card `wFull max-w-sm`.
+- A `SegmentedControl` never runs past its container: in a phone's card its segments shrink and a long label ends in an ellipsis. Keep each label to a short word (`Day`, `Week`), or give the control `wFull` on a row of its own.
 - Grids collapse on their own: `Grid2` 2, 2, 1; `Grid3` 3, 2, 1; `Grid4` 4, 2, 2; `Grid5` 5, 3, 2; `Grid6` 6, 4, 2 (desktop, tablet, phone). Pick the grid whose counts the item count fills. `noCollapse` keeps the count at every width (three short figures stay three across on a phone), and `autoFit` fits the columns to the grid's own width, at least `--grid-min` (12rem) wide, for a grid in a sidebar or a card. Change one step with a class only when neither fits: `Grid3 className="max-tablet:grid-cols-1"` goes 3, 1, 1. `noCollapse` and `autoFit` need `@vaneui/ui` 1.12.0.
 - Rows of cards share a height through `itemsStretch`. To line up buttons at the bottom, give the part above them `Col flex1`.
 

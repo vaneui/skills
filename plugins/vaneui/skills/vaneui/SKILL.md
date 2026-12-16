@@ -91,16 +91,16 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Person or team picture | `Avatar` (`src`, else the initials of `name`); `AvatarGroup` overlaps several, `max` adds a "+N" |
 | Page trail | `Breadcrumb` + `BreadcrumbItem`. The last item is the current page |
 | Expandable sections (FAQ, settings groups) | `Accordion` + `AccordionItem` (`title`; one item open at a time unless `multiple`). Keep buttons out of the `title` |
-| Inline code, shortcut, highlight | `Code`, `Kbd`, `Mark` |
+| Inline code, shortcut, highlight | `Code` (wraps with the sentence around it; `whitespaceNowrap` keeps a short snippet on one line), `Kbd`, `Mark` |
 | Form field with label, help and error | `Field` around a control, or `<Field type="email" label="Email" />` |
 | Controls | `Input`, `Textarea`, `Select`, `Checkbox`, `Radio` + `RadioGroup`, `Switch` |
-| One choice out of a few (a filter, a view switch) | `SegmentedControl` + `SegmentedControlItem`, with an `aria-label`. `value` / `defaultValue` / `onChange` as on `RadioGroup` |
+| One choice out of a few (a filter, a view switch) | `SegmentedControl` + `SegmentedControlItem`, with an `aria-label`. `value` / `defaultValue` / `onChange` as on `RadioGroup`. In a narrow container the segments shrink and a long label ends in an ellipsis, so keep the labels short |
 | Message | `Alert` (`role="alert"`, read out at once). A notice that is there when the page loads takes `polite` (`role="status"`) |
 | Numbers in columns, KPI figures, counters | `tabularNums` (digits of one width, inherited): set it once on the `Table`, `Card`, `Grid` or `Row` around the figures |
 | Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`; `indeterminate` for unknown length) |
 | Loading placeholder | `skeleton` on a component or a container: text turns into bars and controls into shapes in the same layout. `Skeleton` for an area with no component (a chart) |
 | Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` |
-| Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups |
+| Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups. In a navigation menu, `aria-current="page"` on a `MenuItem` marks the current page like an active `NavLink` |
 | Floating panel | `PopupTrigger` (placement in `popupProps`) or `Popup` with `anchorRef` |
 | Hover hint | `Tooltip` |
 | Table | `Table` with `Thead`, `Tbody`, `Tr`, `Th`, `Td`. An appearance on `Table` reaches its rows. Cells sit at the top: `alignMiddle` on the `Table` centers them all |
