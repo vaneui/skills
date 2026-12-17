@@ -100,9 +100,9 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`; `indeterminate` for unknown length) |
 | Loading placeholder | `skeleton` on a component or a container: text turns into bars and controls into shapes in the same layout. `Skeleton` for an area with no component (a chart) |
 | Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` |
-| Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups. In a navigation menu, `aria-current="page"` on a `MenuItem` marks the current page like an active `NavLink` |
-| Floating panel | `PopupTrigger` (placement in `popupProps`) or `Popup` with `anchorRef` |
-| Hover hint | `Tooltip` |
+| Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups. The trigger is a `Button` or `IconButton` (an `Avatar` or `Badge` goes inside one: as the trigger itself it gets no `aria-expanded` and a keyboard cannot reach it). In a navigation menu, `aria-current="page"` on a `MenuItem` marks the current page like an active `NavLink` |
+| Floating panel | `PopupTrigger` (placement in `popupProps`) or `Popup` with `anchorRef`. An `Input` trigger (suggestions on focus) gets `aria-controls` only; `role="combobox"` on it adds `aria-expanded` |
+| Hover hint | `Tooltip`; around a `Menu` or `PopupTrigger` it moves onto their trigger |
 | Table | `Table` with `Thead`, `Tbody`, `Tr`, `Th`, `Td`. An appearance on `Table` reaches its rows. Cells sit at the top: `alignMiddle` on the `Table` centers them all |
 | List | `List` + `ListItem` (`listDecimal` for `<ol>`) |
 | Separator, image | `Divider`, `Img` |
