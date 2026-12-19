@@ -66,7 +66,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | Alert | `primary`: a neutral strip. A status appearance (`danger`, ...) colors its leading icon and its title, or the text of a plain message |
   | Chip | `secondary`, `squircle` |
   | Link | link color, `underline` |
-  | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color. At `md` they are app-screen sizes: `PageTitle` 30px, `SectionTitle` 20px, `Title` 18px |
+  | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color. At `md` they are app-screen sizes: `PageTitle` 30px, `SectionTitle` 20px, `Title` 18px. They, `NavLink`, `MenuItem` and table cells align to `textStart`, which flips under `dir="rtl"`; `textLeft` is a physical side |
   | Checkbox, Radio, Switch | `filled`, `accent` (the accent color when checked) |
   | Tooltip | `filled` |
   | NavLink, MenuItem, MenuLabel, Label, Tooltip, Breadcrumb, SegmentedControl | `sm` |
@@ -133,7 +133,8 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 - `ThemeProvider themeDefaults` changes defaults for every instance. Components with parts use the nested form: `{ button: { main: { filled: true } } }`, `{ card: { main: { shadow: true } } }`. Components without parts use the flat form: `{ badge: { success: true } }`. `IconButton` has its own `iconButton` node, so set both when they should match. A path that matches no theme node does nothing.
 - `extraClasses` adds classes per prop: `{ button: { main: { primary: 'my-class' } } }`.
 - Nested providers merge by default. `mergeStrategy="replace"` starts from the built-in theme.
-- **Dark mode:** `<html data-theme="dark">` themes the whole page, including portaled Modal, Popup and Overlay. Set it in the server-rendered markup or in an inline `<head>` script to avoid a light flash. A `data-theme="dark"` wrapper themes only its subtree and needs a surface such as a `Card` or `<Section primary>`.
+- **Dark mode:** `<html data-theme="dark">` themes the whole page, including portaled Modal, Popup and Overlay. Set it in the server-rendered markup or in an inline `<head>` script to avoid a light flash. A `data-theme="dark"` wrapper themes only its subtree and needs a surface such as a `Card` or `<Section primary>`. A Modal, Popup, Menu or Tooltip opened inside such a wrapper takes its `data-theme`, direction, seed colors and corner scales, but other tokens you set on a wrapper (a `--color-*` under your own class) do not reach a portaled overlay: declare them on a `data-theme` selector or on `:root`.
+- **On a fill** (a filled `Card`, `Section` or `Alert`), what paints no surface of its own (`Text`, the titles, `Link`, `Label`) and every `ghost` component take the fill's text color, and ghost ones its hover and pressed colors too, so their appearance does not show there: `<Button ghost danger>` looks like `<Button ghost>`. For a colored action on a fill, use an outline or filled `Button`, which keeps its colors.
 - **Corner radius:** set `--br-scale` in CSS (1 by default) to make every corner in the library sharper or rounder (0 is square). `pill` and `sharp` keep their shape. Squircle corners are `--squircle-scale` (2.4) times the `rounded` radius where the browser supports `corner-shape`, else plain round. Don't add `rounded-*` classes.
 - **Brand colors:** re-declare `--color-*` tokens in CSS (see `references/guides/css-variables.md` and `dark-mode.md`), never hard-coded color classes.
 

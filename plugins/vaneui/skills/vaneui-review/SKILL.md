@@ -37,7 +37,8 @@ The checker reads code, not intent. Read the changed files once more for what it
 - Defaults set through `ThemeProvider themeDefaults` change what counts as a default. A prop that turns a theme default back on is not redundant.
 - A Button beside an Input should have the same size. Both default to `sm`, so give them the same size prop when you change one (`<Button md>` next to `<Input md>`).
 - Fields in one `Row` where only some have help or error text need `<Row itemsStart>`.
-- Overlays (`Modal`, `Popup`, `Menu`) render in a portal: dark mode on a wrapper `div` does not reach them, only `data-theme` on `<html>` does.
+- Overlays (`Modal`, `Popup`, `Menu`, `Tooltip`) render in a portal. They take the `data-theme`, direction, seed colors and corner scales of the place they open from, but other tokens set on a wrapper (a `--color-*` under a class of your own) do not reach them: those belong on a `data-theme` selector or on `:root`.
+- On a filled `Card`, `Section` or `Alert`, a `ghost` component takes the fill's colors, so `<Button ghost danger>` there does not look like a danger action. Use an outline or filled `Button` for a colored action on a fill.
 - Only one stylesheet: `@vaneui/ui/css`, or `@vaneui/ui/tokens` plus `@vaneui/ui/vars` in a Tailwind build. Never both setups.
 - An `Alert` that is on the page when it loads (a notice, a banner) takes `polite`. The default `role="alert"` makes a screen reader read it out at once, over everything else; keep it for a message that answers what the user just did, such as a failed save.
 
