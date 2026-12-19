@@ -3382,7 +3382,7 @@
     "primary",
     "sm",
     "squircle",
-    "textLeft",
+    "textStart",
     "transition",
     "wFull"
    ],
@@ -3517,7 +3517,7 @@
     "secondary",
     "sm",
     "squircle",
-    "textLeft",
+    "textStart",
     "wFull"
    ],
    "props": [
@@ -3773,7 +3773,7 @@
     "primary",
     "sm",
     "squircle",
-    "textLeft",
+    "textStart",
     "transition",
     "wFull"
    ],
@@ -3968,7 +3968,7 @@
     "md",
     "outline",
     "responsiveSizing",
-    "textLeft",
+    "textStart",
     "trackingTight",
     "wFit"
    ],
@@ -4582,7 +4582,7 @@
     "md",
     "outline",
     "responsiveSizing",
-    "textLeft",
+    "textStart",
     "wFit"
    ],
    "props": [
@@ -5352,7 +5352,7 @@
     "md",
     "noMargin",
     "outline",
-    "textLeft",
+    "textStart",
     "wFit"
    ],
    "props": [
@@ -5626,7 +5626,7 @@
     "md",
     "outline",
     "responsiveSizing",
-    "textLeft",
+    "textStart",
     "wFit"
    ],
    "props": [
