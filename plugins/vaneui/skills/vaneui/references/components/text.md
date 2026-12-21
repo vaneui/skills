@@ -297,6 +297,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Sr Only**: `srOnly`
 - **Text Align**: `textLeft`, `textCenter`, `textRight`, `textJustify`, `textStart`*, `textEnd`
 - **Text Decoration**: `underline`, `lineThrough`, `noUnderline`, `overline`
+- **Text Role**: `lead`, `label`, `caption`, `metric`
 - **Text Transform**: `uppercase`, `lowercase`, `capitalize`, `normalCase`
 - **Text Wrap**: `textBalance`, `textPretty`
 - **Truncate**: `truncate`, `lineClamp2`, `lineClamp3`, `lineClamp4`, `lineClamp5`, `noTruncate`
