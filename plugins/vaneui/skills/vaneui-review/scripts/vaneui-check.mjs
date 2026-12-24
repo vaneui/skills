@@ -66,8 +66,9 @@ const files = (inputs.length ? inputs : ["."]).flatMap((t) => collect(t, []));
 // them, so CardHeader, CardBody and CardFooter are the padded surfaces there (Modal likewise).
 /** @type {Set<string | undefined>} */
 const LAYOUT_SURFACES = new Set(["Card", "Stack", "CardHeader", "CardBody", "CardFooter", "ModalHeader", "ModalBody", "ModalFooter"]);
-const CONTROL_PROPS = ["type", "textInput", "textarea", "select", "checkbox", "switch", "radiogroup"];
-const STACK_PROPS = ["mobileStack", "tabletStack", "desktopStack"];
+// A renamed prop is listed under both names: the old one still works.
+const CONTROL_PROPS = ["type", "textInput", "textarea", "select", "checkbox", "switch", "radioGroup", "radiogroup"];
+const STACK_PROPS = ["mobileStack", "tabletStack", "laptopStack", "desktopStack"];
 const ALIGN_PROPS = ["itemsStretch", "itemsStart", "itemsEnd", "itemsBaseline"];
 /** @type {Set<string | undefined>} */
 const FILL_KIDS = new Set(["Card", "Stack", "Col", "Section", "Grid2", "Grid3", "Grid4", "Grid5", "Grid6", "Field", "Input", "Textarea", "Select", "Table", "Alert"]);
@@ -141,6 +142,11 @@ for (const file of files) {
   const hasSpread = (n) => opening(n).attributes.properties.some(ts.isJsxSpreadAttribute);
   /** @param {JsxAttr | undefined} a */
   const stringValue = (a) => (a?.initializer && ts.isStringLiteral(a.initializer) ? a.initializer.text : undefined);
+  /**
+   * The element the `as` prop names (`tag` is its old name, and `as` wins).
+   * @param {JsxEl} n
+   */
+  const renders = (n) => stringValue(attr(n, "as") ?? attr(n, "tag"));
   /** @param {JsxEl} n */
   const classTokens = (n) => {
     const a = attr(n, "className");
@@ -195,7 +201,7 @@ for (const file of files) {
     if (!isElement(node)) return ts.forEachChild(node, (c) => walk(c, ancestors));
     const name = component(node);
     const tag = tagText(node);
-    const isForm = tag === "form" || stringValue(attr(node, "tag")) === "form";
+    const isForm = tag === "form" || renders(node) === "form";
     if (name && data.components[name]) {
       const { defaults, props } = data.components[name];
 
@@ -246,7 +252,7 @@ for (const file of files) {
         report(node, "no-name", `<${name}> needs an aria-label so screen readers can announce it`);
       }
 
-      if ((name === "Button" || name === "IconButton") && !has(node, "type") && !has(node, "href") && ancestors.some((a) => tagText(a) === "form" || stringValue(attr(a, "tag")) === "form")) {
+      if ((name === "Button" || name === "IconButton") && !has(node, "type") && !has(node, "href") && ancestors.some((a) => tagText(a) === "form" || renders(a) === "form")) {
         report(node, "button-type", `<${name}> inside a form has no type, so it submits the form; add type="button", or type="submit" on the one that submits`);
       }
 
@@ -257,7 +263,7 @@ for (const file of files) {
       const host = [...ancestors].reverse().find((a) =>
         INTERACTIVE.has(component(a)) || ["a", "button", "Link"].includes(tagText(a)) || (component(a) === "Card" && has(a, "href")));
       if (host && (INTERACTIVE.has(name) || name === "Input")) {
-        report(node, "nested-interactive", `<${name}> inside <${tagText(host)}> nests one interactive element in another; use the tag and href props on one element instead`);
+        report(node, "nested-interactive", `<${name}> inside <${tagText(host)}> nests one interactive element in another; use the as and href props on one element instead`);
       }
     } else if (/^(div|section|main|header|footer|nav|aside|article|ul)$/.test(tag)) {
       const tokens = classTokens(node);

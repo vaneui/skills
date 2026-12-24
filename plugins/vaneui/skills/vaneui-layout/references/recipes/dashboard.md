@@ -42,7 +42,7 @@ export function Dashboard() {
               <Card key={s.label}>
                 <Col xs>
                   <Text sm secondary>{s.label}</Text>
-                  <Title xl tag="p">{s.value}</Title>
+                  <Title xl as="p">{s.value}</Title>
                   <Text xs success={s.up} danger={!s.up}>{s.change}</Text>
                 </Col>
               </Card>

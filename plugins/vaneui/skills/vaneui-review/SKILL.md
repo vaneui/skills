@@ -27,7 +27,7 @@ node <skill-dir>/scripts/vaneui-check.mjs src
 | `no-name` | An `IconButton` or `ModalCloseButton` has no accessible name, or a `Spinner` or `Progress` has no label. One with `aria-hidden` is left alone, since the control around it gives the name. | Add `aria-label`. |
 | `button-type` | A `Button` inside a form has no `type`, so the browser treats it as submit. | `type="button"` on every button that does not submit, `type="submit"` on the one that does. |
 | `clickable-card` | `<Card onClick>` cannot be reached with the keyboard. | `href` for navigation; a `Button` inside for an action. |
-| `nested-interactive` | A button or link sits inside another link or button, including a `Card` with `href`. | One element: `<Button href="/docs" tag={Link}>`. |
+| `nested-interactive` | A button or link sits inside another link or button, including a `Card` with `href`. | One element: `<Button href="/docs" as={Link}>`. |
 | `raw-layout` | A `div` with `flex` or `grid` classes in a file that already uses VaneUI. A grid template that no Grid component has (`grid-cols-[1fr_auto]`, more than six columns, `grid-rows-*`) is left alone. | `Row`, `Col`, `Stack` or `Grid2` to `Grid6`. |
 
 Fix every finding unless it is intended, run the checker again until it is clean, and mention any finding you kept on purpose and why.

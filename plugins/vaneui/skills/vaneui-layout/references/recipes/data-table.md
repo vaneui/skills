@@ -77,7 +77,7 @@ export function Orders() {
               </Card>
             ))}
           </Col>
-          <Row tag="nav" aria-label="Pagination" justifyBetween flexWrap>
+          <Row as="nav" aria-label="Pagination" justifyBetween flexWrap>
             <Text sm secondary>Showing 1 to 4 of 128</Text>
             <Row sm>
               <Button type="button" secondary disabled>Previous</Button>
@@ -96,4 +96,4 @@ export function Orders() {
 - **Numbers:** totals are `textRight` with `tabularNums`, and the header cell above them is `textRight` too.
 - **Status:** one map from status to appearance, spread onto `Badge`, so the same color shows in the table and in the cards.
 - **Filters:** `Row mobileStack itemsStretch`. The search `Input` is full width by default and takes the free space. `Select` is full width by default too, so the selects are `wFit noShrink` beside it and `mobileWFull` once the row stacks; without `wFit` two full-width selects push the row past the window.
-- **Pagination:** a `Row tag="nav"` with `aria-label`; `flexWrap` lets the count and the buttons wrap instead of squeezing.
+- **Pagination:** a `Row as="nav"` with `aria-label`; `flexWrap` lets the count and the buttons wrap instead of squeezing.

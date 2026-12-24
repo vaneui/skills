@@ -72,7 +72,8 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | Tooltip | `filled` |
   | NavLink, MenuItem, MenuLabel, Label, Tooltip, Breadcrumb, SegmentedControl | `sm` |
 
-- **Every component** takes `className` (merged last, so it wins), `ref` and `tag` (`<Stack tag="nav">`, `<Button tag={Link}>`), except `PopupTrigger`, which renders only its child, and `ModalCloseButton`, which has no `tag`. Boolean props never reach the DOM. Any other HTML attribute (`onClick`, `type`, `name`, `aria-*`) passes through.
+- **Every component** takes `className` (merged last, so it wins), `ref` and `as` (`<Stack as="nav">`, `<Button as={Link}>`), except `PopupTrigger`, which renders only its child, and `ModalCloseButton`, which has no `as`. Boolean props never reach the DOM. Any other HTML attribute (`onClick`, `type`, `name`, `aria-*`) passes through.
+- **Old prop names** still work but are deprecated, so write the new one: `tag` is now `as`, `startSection` / `endSection` are `prefix` / `suffix`, `popup` on `PopupTrigger` is `content`, `desktopHide` / `Show` / `Stack` / `WFull` are `laptop*`, `flexNoWrap` is `flexNowrap`, `radiogroup` is `radioGroup`. When the installed version has no `DeprecatedKeys` export, it knows the old names only.
 - **`href` renders an `<a>` only on** `Button`, `IconButton`, `NavLink`, `MenuItem`, `Badge`, `Chip`, `Code`, `Card`, `Row`, `Col`, `Stack`, `Text`, `Title`, `SectionTitle`, `PageTitle` and `BreadcrumbItem`; `Link` is always an `<a>`. Every other component keeps its own element, so `<Section href>` or `<Alert href>` is a `<div href>` that goes nowhere: put a `Link` or a `Button href` inside it instead.
 
 ## Choosing components
@@ -114,20 +115,20 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 - Structure a page as `Section` > `Container` > `Row` / `Col` / `Stack` > content.
 - Inside a `Card`, use `Col` rather than `Stack`: the Card already pads, and a Stack would add a second inset. A Card whose direct children are `CardHeader` / `CardBody` / `CardFooter` drops its own padding.
 - `Container` and `Section` align children to the cross axis, so a child shrinks to its content. Add `itemsStretch` on the parent or `wFull` on the child to fill the width.
-- **Responsive is desktop-first.** Base styles are for desktop. `mobileStack` / `tabletStack` / `desktopStack` turn a `Row` into a column below 768 / 1024 / 1280px (no effect on components that are already columns). A stacked Row keeps `itemsCenter`, so add `itemsStretch` for full-width children. `mobileHide`, `tabletHide`, `desktopHide` hide below the width; `mobileShow`, `tabletShow`, `desktopShow` show only below it; `mobileWFull` and friends make a component full width below it.
+- **Responsive is desktop-first.** Base styles are for desktop. `mobileStack` / `tabletStack` / `laptopStack` turn a `Row` into a column below 768 / 1024 / 1280px (no effect on components that are already columns). A stacked Row keeps `itemsCenter`, so add `itemsStretch` for full-width children. `mobileHide`, `tabletHide`, `laptopHide` hide below the width; `mobileShow`, `tabletShow`, `laptopShow` show only below it; `mobileWFull` and friends make a component full width below it.
 - Padded surfaces (`Section`, `Card`, `Stack`, `Container`, `Modal`, `Popup`) shrink their padding on tablet and mobile on their own.
 - Text and headings have no margin by default. Add `marginT` / `marginB` / `marginY` for prose rhythm.
 
 ## Forms
 
 - Prefer `Field`: it generates the id, points the label at the control, links help and error text with `aria-describedby`, and marks the control invalid when `error` is set. An empty string for `error` means no error.
-- A `Field` renders a control only when it gets one: a `type` (`<Field type="text" label="Name" />`, `type="email"`, `type="password"`), a control boolean (`textarea`, `select`, `checkbox`, `switch`, `radiogroup`), or a control as its child (`<Field label="Name"><Input /></Field>`). `<Field label="Name" name="name" />` renders only the label.
+- A `Field` renders a control only when it gets one: a `type` (`<Field type="text" label="Name" />`, `type="email"`, `type="password"`), a control boolean (`textarea`, `select`, `checkbox`, `switch`, `radioGroup`), or a control as its child (`<Field label="Name"><Input /></Field>`). `<Field label="Name" name="name" />` renders only the label.
 - A control VaneUI does not ship (a date picker, a masked input) gets the Field's id and ARIA wiring by spreading `useFieldControlProps(props)`.
 - `Button` sets no `type`, so inside a `<form>` every button submits. Pass `type="button"` on every button that does not submit and `type="submit"` on the one that does.
 - `Label` stacks the label above the field. Use `<Label row>` for an inline control such as a Checkbox.
 - `Button`, `Input`, `Select` and `Textarea` all default to `sm`, so they line up with no size prop. When you change one, give the others the same size (`<Button md>` next to `<Input md>`).
 - Mark an invalid control with `invalid` (`<Input invalid />`).
-- `startSection` / `endSection` put an icon, a prefix, a unit or a button inside an `Input` (`Select` takes `startSection`), and the field keeps room for them. `<Textarea autosize>` grows with its text.
+- `prefix` / `suffix` put an icon, some text, a unit or a button inside an `Input` (`Select` takes `prefix`), and the field keeps room for them. `<Textarea autosize>` grows with its text.
 - In a `Row` of Fields where only some have help or error text, use `<Row itemsStart>`.
 
 ## Theming
@@ -155,11 +156,11 @@ Use `className` only for what props do not cover: an exact width or height (`w-6
 // Right
 <Row>
 <Button danger filled pill fontBold>
-<Button href="/docs" tag={Link}>Docs</Button>
+<Button href="/docs" as={Link}>Docs</Button>
 <Card href="/page">
 ```
 
-Other mistakes to avoid: `Button` for sidebar items (use `NavLink`), `Text tag="a"` (use `Link`), `div` wrappers with flex classes (use `Row` / `Col` / `Stack`), and `<Stack mobileStack>` (already a column).
+Other mistakes to avoid: `Button` for sidebar items (use `NavLink`), `Text as="a"` (use `Link`), `div` wrappers with flex classes (use `Row` / `Col` / `Stack`), and `<Stack mobileStack>` (already a column).
 
 ## Before you finish
 
