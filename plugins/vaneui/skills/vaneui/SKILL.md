@@ -65,7 +65,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | Container | `wFull`, vertical, `itemsCenter`, `noPadding` |
   | Badge, Table | `sm`. Badge is also `secondary`, `pill`, `fontMedium`; Table is `primary` |
   | Alert | `primary`: a neutral strip. A status appearance (`danger`, ...) colors its leading icon and its title, or the text of a plain message |
-  | Chip | `secondary`, `squircle` |
+  | Chip | `secondary`, `squircle`, `fontMedium`. As tall as a `Badge` of its size |
   | Link | link color, `underline` |
   | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color. At `md` they are app-screen sizes: `PageTitle` 30px, `SectionTitle` 20px, `Title` 18px. They, `NavLink`, `MenuItem` and table cells align to `textStart`, which flips under `dir="rtl"`; `textLeft` is a physical side |
   | Checkbox, Radio, Switch | `filled`, `accent` (the accent color when checked) |
@@ -102,7 +102,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 | Numbers in columns, KPI figures, counters | `tabularNums` (digits of one width, inherited): set it once on the `Table`, `Card`, `Grid` or `Row` around the figures |
 | Busy / progress | `Spinner` (give it an `aria-label`) / `Progress` (`value`, `max`, `aria-label`; `indeterminate` for unknown length) |
 | Loading placeholder | `skeleton` on a component or a container: text turns into bars and controls into shapes in the same layout. `Skeleton` for an area with no component (a chart) |
-| Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` |
+| Dialog | `Modal` with `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton` (it takes the size one below the Modal's; don't size it) |
 | Dropdown menu | `Menu` with `trigger`, `MenuItem`, `MenuLabel`, `Divider` between groups. The trigger is a `Button` or `IconButton` (an `Avatar` or `Badge` goes inside one: as the trigger itself it gets no `aria-expanded` and a keyboard cannot reach it). In a navigation menu, `aria-current="page"` on a `MenuItem` marks the current page like an active `NavLink` |
 | Floating panel | `PopupTrigger` (placement in `popupProps`) or `Popup` with `anchorRef`. An `Input` trigger (suggestions on focus) gets `aria-controls` only; `role="combobox"` on it adds `aria-expanded` |
 | Hover hint | `Tooltip`; around a `Menu` or `PopupTrigger` it moves onto their trigger |
@@ -116,7 +116,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
 - Inside a `Card`, use `Col` rather than `Stack`: the Card already pads, and a Stack would add a second inset. A Card whose direct children are `CardHeader` / `CardBody` / `CardFooter` drops its own padding.
 - `Container` and `Section` align children to the cross axis, so a child shrinks to its content. Add `itemsStretch` on the parent or `wFull` on the child to fill the width.
 - **Responsive is desktop-first.** Base styles are for desktop. `mobileStack` / `tabletStack` / `laptopStack` turn a `Row` into a column below 768 / 1024 / 1280px (no effect on components that are already columns). A stacked Row keeps `itemsCenter`, so add `itemsStretch` for full-width children. `mobileHide`, `tabletHide`, `laptopHide` hide below the width; `mobileShow`, `tabletShow`, `laptopShow` show only below it; `mobileWFull` and friends make a component full width below it.
-- Padded surfaces (`Section`, `Card`, `Stack`, `Container`, `Modal`, `Popup`) shrink their padding on tablet and mobile on their own.
+- Padded surfaces (`Section`, `Card`, `Stack`, `Container`, `Modal`, `Popup`, `Alert`, the rows of an `Accordion`) shrink their padding on tablet and mobile on their own. A Card and a Modal pad 24px at `md` on a desktop, a Popup and an Alert 16px, and every surface has 12px corners at `md`.
 - Text and headings have no margin by default. Add `marginT` / `marginB` / `marginY` for prose rhythm.
 
 ## Forms

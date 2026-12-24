@@ -1076,7 +1076,7 @@
   },
   "Chip": {
    "defaults": [
-    "fontNormal",
+    "fontMedium",
     "fontSans",
     "gap",
     "hFit",
@@ -2247,6 +2247,7 @@
    "defaults": [
     "cursorPointer",
     "focusVisible",
+    "fontMedium",
     "hFit",
     "inlineFlex",
     "insetRing",
@@ -3506,6 +3507,7 @@
   "MenuLabel": {
    "defaults": [
     "flex",
+    "fontMedium",
     "fontSans",
     "gap",
     "itemsCenter",
