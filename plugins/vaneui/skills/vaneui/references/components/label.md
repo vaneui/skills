@@ -179,7 +179,7 @@ Use appearances to indicate field status: `danger` for errors, `success` for val
 
 ```tsx
 <Col>
-  <Field label={<>Username <Text tag="span" danger inheritSize aria-hidden>*</Text></>}>
+  <Field label={<>Username <Text as="span" danger inheritSize aria-hidden>*</Text></>}>
     <Input placeholder="Choose a username" required />
   </Field>
   <Label success fontSemibold>
@@ -251,15 +251,15 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`*, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`, `noInsetRing`
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

@@ -293,11 +293,11 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Skeleton**: `skeleton`*
 - **Display**: `inline`, `block`*, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`

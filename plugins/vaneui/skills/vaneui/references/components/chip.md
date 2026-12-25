@@ -104,7 +104,7 @@ Drop an icon directly inside the chip. `gap` is on by default, so spacing is aut
 ```tsx
 <Row flexWrap>
   <Chip info><Heart/> Favorite</Chip>
-  <Chip success><CheckSquare/> Verified</Chip>
+  <Chip success><SquareCheck/> Verified</Chip>
   <Chip danger><X/> Blocked</Chip>
 </Row>
 ```
@@ -149,7 +149,7 @@ return (
 
 ## As Link
 
-Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `tag="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
+Pass `href` to render the chip as an `<a>`, useful for clickable tag listings. When `href` is set, the chip gains a keyboard focus-visible outline by default, and so does a chip with `onClick` or `as="button"`. Opt out with `noFocusVisible`. A linked chip tints on hover.
 
 ```tsx
 <Row flexWrap>
@@ -213,7 +213,7 @@ What you add:
 
 - `aria-pressed` on a Chip that toggles a filter, as the [clickable chips](#clickable-chips) demo does. VaneUI does not set it.
 - A name for a row of filter chips, so a screen reader says what they filter: `<Row role="group" aria-label="Filter by topic">`.
-- `type="button"` on a Chip with `tag="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
+- `type="button"` on a Chip with `as="button"`, and on a remove IconButton, inside a `<form>` (see [Why does removing a Chip submit my form?](#why-does-removing-a-chip-submit-my-form)).
 - Space around a linked or clickable Chip: at `xs` and `sm` it is 16 and 20px tall, under the 24px target size. The default `md` is 24px tall.
 
 See [Accessibility](../guides/accessibility.md) for the checks every screen needs.
@@ -251,7 +251,7 @@ Chip defaults to the `secondary` appearance, while Button, Card and the form con
 
 ### Why does removing a Chip submit my form?
 
-The remove control in [removable chips](#removable-chips) is an `IconButton`, and IconButton sets no `type`. Inside a `<form>`, the browser treats a button with no `type` as a submit button, so a click on it submits the form. Pass `type="button"` to the IconButton. A Chip with `tag="button"` also renders a `<button>` with no `type` and needs the same fix.
+The remove control in [removable chips](#removable-chips) is an `IconButton`, and IconButton sets no `type`. Inside a `<form>`, the browser treats a button with no `type` as a submit button, so a click on it submits the form. Pass `type="button"` to the IconButton. A Chip with `as="button"` also renders a `<button>` with no `type` and needs the same fix.
 
 ### How do I let a long Chip label wrap?
 
@@ -285,18 +285,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`*, `noInsetRing`
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transition**: `transition`*, `noTransition`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`*, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

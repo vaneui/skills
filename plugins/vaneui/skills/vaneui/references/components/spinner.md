@@ -151,5 +151,5 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Skeleton**: `skeleton`
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Display**: `inline`, `block`, `inlineBlock`*, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`

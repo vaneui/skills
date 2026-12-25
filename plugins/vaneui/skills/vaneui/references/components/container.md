@@ -184,10 +184,10 @@ The canonical page layout: a Section owns vertical padding and full-width backgr
 
 ## Container keyboard and screen reader support
 
-Container renders a `<div>` with no role and handles no keys, so a screen reader reads straight through it and Tab moves to the links and controls inside it in markup order. VaneUI adds no landmark; the `tag` prop adds one where the page needs it:
+Container renders a `<div>` with no role and handles no keys, so a screen reader reads straight through it and Tab moves to the links and controls inside it in markup order. VaneUI adds no landmark; the `as` prop adds one where the page needs it:
 
-- `tag="main"` on the Container, or on the Section around it, that holds the page's main content, once per page, so screen reader users can jump to it.
-- `tag="nav"` with an `aria-label` on a Container that holds navigation links. The label tells two navigations on one page apart, such as "Main" and "Footer".
+- `as="main"` on the Container, or on the Section around it, that holds the page's main content, once per page, so screen reader users can jump to it.
+- `as="nav"` with an `aria-label` on a Container that holds navigation links. The label tells two navigations on one page apart, such as "Main" and "Footer".
 
 Keep the markup in the order the content is read. A reversed direction or a class that reorders items changes only what is seen, so the Tab order and what a screen reader reads stop matching the screen. See [Accessibility](../guides/accessibility.md) for what every screen needs.
 
@@ -210,7 +210,7 @@ Pass your own max-width class, such as `className="max-w-[68rem]"`: it replaces 
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Breakpoint**: `laptopStack`, `tabletStack`, `mobileStack`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -230,18 +230,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`*
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`, `noInsetRing`*
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

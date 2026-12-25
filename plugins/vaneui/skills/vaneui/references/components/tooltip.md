@@ -170,7 +170,7 @@ A Tooltip can be the trigger of a [Menu](./menu.md) or a `PopupTrigger`. The ref
 The Tooltip can also wrap the `Menu` or `PopupTrigger` itself. It then moves onto their trigger, so the result is the same. This needs `@vaneui/ui` 1.13.2 or later; before it, the tooltip landed on the menu's dropdown or was dropped, and never showed.
 
 ```tsx
-<PopupTrigger popup={<Text sm>Display settings</Text>}>
+<PopupTrigger content={<Text sm>Display settings</Text>}>
   <Tooltip content="Settings">
     <IconButton aria-label="Settings"><Settings /></IconButton>
   </Tooltip>
@@ -271,7 +271,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Gap**: `gap`, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`*
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Justify Self**: `justifySelfAuto`, `justifySelfStart`, `justifySelfEnd`, `justifySelfCenter`, `justifySelfStretch`
@@ -279,11 +279,11 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
 - **Position**: `relative`, `absolute`, `fixed`*, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`, `noInsetRing`*
 - **Shadow**: `shadow`*, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transition**: `transition`, `noTransition`
 - **Transparent**: `transparent`
 - **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

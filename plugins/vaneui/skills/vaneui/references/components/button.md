@@ -92,7 +92,7 @@ Drop an icon directly inside the button. `gap` is on by default, so spacing is a
 <Row flexWrap>
   <Button><Download/> Download</Button>
   <Button success filled><Check/> Saved</Button>
-  <Button danger><Trash2/> Delete</Button>
+  <Button danger><Trash/> Delete</Button>
   <Button secondary>Next <ArrowRight/></Button>
 </Row>
 ```
@@ -170,13 +170,13 @@ return (
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the button as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the button as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Button } from '@vaneui/ui';
 
-<Button href="/docs" tag={Link}>Documentation</Button>
+<Button href="/docs" as={Link}>Documentation</Button>
 ```
 
 ## How Button centers its label
@@ -295,7 +295,7 @@ Give both the same size prop. `Button`, `IconButton`, `Input` and `Select` all d
 
 ### Can I wrap a Button in a Next.js Link?
 
-No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does not allow and which confuses keyboard and screen reader users. Pass `href` and `tag={Link}` to the Button instead, so it renders a single anchor through Next.js `Link`, as [Next.js Link integration](#next-js-link-integration) shows. A Button that only runs code takes `onClick` and no `href`.
+No. A `<button>` inside an `<a>` nests two interactive elements, which HTML does not allow and which confuses keyboard and screen reader users. Pass `href` and `as={Link}` to the Button instead, so it renders a single anchor through Next.js `Link`, as [Next.js Link integration](#next-js-link-integration) shows. A Button that only runs code takes `onClick` and no `href`.
 
 ## All props
 
@@ -325,18 +325,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Focus Visible**: `focusVisible`*, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`*, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`*, `noInsetRing`
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transition**: `transition`*, `noTransition`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`*, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

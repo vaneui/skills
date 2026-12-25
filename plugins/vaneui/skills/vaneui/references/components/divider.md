@@ -207,7 +207,7 @@ Dividers also work as section breaks between larger blocks of content.
 
 **Do:** use `filled` on a filled surface, and the inherited color elsewhere.
 
-**Don't:** color a Divider with a status appearance for decoration, because a status color tells the reader something happened ([Color](../guides/color.md#status-needs-a-word-or-an-icon)).
+**Don't:** color a Divider with a status appearance for decoration, because a status color tells the reader something happened ([Color](../guides/color.md#pick-an-appearance-for-what-it-means)).
 
 ## Divider keyboard and screen reader support
 
@@ -228,14 +228,14 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Orientation**: `horizontal`*, `vertical`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transparent**: `transparent`
 - **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`

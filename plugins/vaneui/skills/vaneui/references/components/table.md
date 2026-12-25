@@ -404,8 +404,8 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Variant**: `filled`, `outline`*, `ghost`
 - **Vertical Align**: `alignTop`, `alignMiddle`, `alignBottom`, `alignBaseline`
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`

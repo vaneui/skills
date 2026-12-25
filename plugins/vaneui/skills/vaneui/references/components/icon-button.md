@@ -16,7 +16,7 @@ Drop an icon directly inside the `IconButton`. Each `appearance` prop maps to a 
   <IconButton aria-label="Favorite"><Star /></IconButton>
   <IconButton secondary aria-label="Like"><Heart /></IconButton>
   <IconButton success aria-label="Confirm"><Check /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
   <IconButton warning aria-label="Notifications"><Bell /></IconButton>
   <IconButton info aria-label="Show info"><Info /></IconButton>
 </Row>
@@ -69,7 +69,7 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton aria-label="Favorite"><Star /></IconButton>
     <IconButton secondary aria-label="Like"><Heart /></IconButton>
     <IconButton success aria-label="Confirm"><Check /></IconButton>
-    <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton danger aria-label="Delete"><Trash /></IconButton>
     <IconButton warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton info aria-label="Show info"><Info /></IconButton>
   </Row>
@@ -77,7 +77,7 @@ IconButton renders as `outline` (default) or `filled`.
     <IconButton filled aria-label="Favorite"><Star /></IconButton>
     <IconButton filled secondary aria-label="Like"><Heart /></IconButton>
     <IconButton filled success aria-label="Confirm"><Check /></IconButton>
-    <IconButton filled danger aria-label="Delete"><Trash2 /></IconButton>
+    <IconButton filled danger aria-label="Delete"><Trash /></IconButton>
     <IconButton filled warning aria-label="Notifications"><Bell /></IconButton>
     <IconButton filled info aria-label="Show info"><Info /></IconButton>
   </Row>
@@ -122,20 +122,20 @@ Pass `href` to render the IconButton as an `<a>` for navigation. Use `disabled` 
     <ExternalLink />
   </IconButton>
   <IconButton disabled aria-label="Favorite"><Star /></IconButton>
-  <IconButton filled danger disabled aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton filled danger disabled aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the IconButton as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the IconButton as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { IconButton } from '@vaneui/ui';
-import { Settings } from 'react-feather';
+import { Settings } from 'lucide-react';
 
-<IconButton href="/settings" tag={Link} aria-label="Settings"><Settings /></IconButton>
+<IconButton href="/settings" as={Link} aria-label="Settings"><Settings /></IconButton>
 ```
 
 ## Loading state
@@ -145,7 +145,7 @@ Set `loading` to replace the icon with a spinner and auto-disable the button.
 ```tsx
 <Row flexWrap>
   <IconButton loading aria-label="Refreshing"><RefreshCw /></IconButton>
-  <IconButton loading filled danger aria-label="Deleting"><Trash2 /></IconButton>
+  <IconButton loading filled danger aria-label="Deleting"><Trash /></IconButton>
   <IconButton loading lg aria-label="Saving"><Star /></IconButton>
 </Row>
 ```
@@ -182,7 +182,7 @@ An icon-only button has no visible text, so assistive technology has nothing to 
 <Row flexWrap>
   <IconButton aria-label="Add to favorites"><Star /></IconButton>
   <IconButton secondary aria-label="Like"><Heart /></IconButton>
-  <IconButton danger aria-label="Delete"><Trash2 /></IconButton>
+  <IconButton danger aria-label="Delete"><Trash /></IconButton>
 </Row>
 ```
 
@@ -251,18 +251,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Focus Visible**: `focusVisible`*, `noFocusVisible`
 - **Gap**: `gap`, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`*, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`*, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`*, `noInsetRing`
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transition**: `transition`*, `noTransition`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

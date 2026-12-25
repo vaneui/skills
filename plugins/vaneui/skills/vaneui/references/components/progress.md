@@ -220,9 +220,9 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Shape**: `pill`*, `sharp`, `rounded`, `squircle`
 - **Size**: `xs`, `sm`, `md`*, `lg`, `xl`
 - **Skeleton**: `skeleton`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Overflow**: `overflowAuto`, `overflowHidden`*, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transition**: `transition`*, `noTransition`
 - **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`

@@ -296,7 +296,7 @@ A Grid renders a `<div>` with no role and handles no keys. It is a layout grid, 
 What you add:
 
 - A heading in each card cell, so screen reader users can move from cell to cell by heading.
-- List semantics for a set of items the reader counts, such as products or plans: `tag="ul"` and `role="list"` on the Grid and `tag="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
+- List semantics for a set of items the reader counts, such as products or plans: `as="ul"` and `role="list"` on the Grid and `as="li"` on each cell, so a screen reader announces how many there are. The `role` keeps the list in Safari, which drops it from a list without bullets.
 
 See [Accessibility](../guides/accessibility.md) for what every screen needs.
 
@@ -354,16 +354,16 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex Direction**: `row`, `column`, `rowReverse`, `columnReverse`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

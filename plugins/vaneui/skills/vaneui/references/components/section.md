@@ -179,15 +179,15 @@ Use `mobileStack` or `tabletStack` to switch from row to column layout on smalle
 
 ## Semantic tag
 
-Section renders as `<div>` by default. Pass `tag="section"` for a semantic `<section>` element, or `tag="header"` / `tag="footer"` / `tag="aside"` for other landmarks.
+Section renders as `<div>` by default. Pass `as="section"` for a semantic `<section>` element, or `as="header"` / `as="footer"` / `as="aside"` for other landmarks.
 
 ```tsx
 <Col>
-  <Section tag="section" border>
+  <Section as="section" border>
     <Title>Semantic section</Title>
     <Text>Renders as &lt;section&gt; in the DOM.</Text>
   </Section>
-  <Section tag="header" secondary filled>
+  <Section as="header" secondary filled>
     <Title>Page header</Title>
     <Text>Renders as &lt;header&gt;.</Text>
   </Section>
@@ -225,7 +225,7 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 
 **Do:** alternate plain bands with a `secondary filled` band to break up a long page.
 
-**Don't:** color bands with `success`, `danger` or another status appearance for variety, because a status color tells the reader something happened ([Color](../guides/color.md#status-needs-a-word-or-an-icon)).
+**Don't:** color bands with `success`, `danger` or another status appearance for variety, because a status color tells the reader something happened ([Color](../guides/color.md#pick-an-appearance-for-what-it-means)).
 
 **Do:** change a band's padding with a size prop (`<Section lg>`), which keeps the steps for tablet and phone.
 
@@ -233,11 +233,11 @@ The canonical full-bleed page band: a Section owns the outer padding and backgro
 
 **Do:** open each band with a heading (`SectionTitle`), in order under the page's one `PageTitle`.
 
-**Don't:** use `tag="section"` on bands that hold only layout, because a `<section>` with no heading to name it adds nothing for a screen reader.
+**Don't:** use `as="section"` on bands that hold only layout, because a `<section>` with no heading to name it adds nothing for a screen reader.
 
 ## Section keyboard and screen reader support
 
-Section renders a `<div>` and handles no keys: Tab moves through the links and controls inside it in markup order. A band becomes a landmark through `tag`, as [Should a Section render as a `<section>` element?](#should-a-section-render-as-a-section-element) explains: `tag="section"` with `aria-labelledby` pointing at the band's heading, or `tag="header"` and `tag="footer"` outside `<main>`.
+Section renders a `<div>` and handles no keys: Tab moves through the links and controls inside it in markup order. A band becomes a landmark through `as`, as [Should a Section render as a `<section>` element?](#should-a-section-render-as-a-section-element) explains: `as="section"` with `aria-labelledby` pointing at the band's heading, or `as="header"` and `as="footer"` outside `<main>`.
 
 What you add:
 
@@ -246,7 +246,7 @@ What you add:
 - Markup in reading order: `row` with `tabletStack` keeps the order of the children, and Tab follows the markup whatever the layout.
 
 ```tsx
-<Section tag="section" aria-labelledby="pricing-title">
+<Section as="section" aria-labelledby="pricing-title">
   <SectionTitle id="pricing-title">Pricing</SectionTitle>
 </Section>
 ```
@@ -265,14 +265,14 @@ Pass a class that sets the whole value, such as `py-16`, `px-8` or `p-12`. The t
 
 ### Should a Section render as a `<section>` element?
 
-Use `tag="section"` when the band has its own heading, and point `aria-labelledby` at that heading's `id`: a `<section>` with an accessible name is exposed as a region landmark, while one without a name is no different from a `<div>`. Bands that only hold layout can stay `<div>`. For the site header and footer outside `<main>`, `tag="header"` and `tag="footer"` give the banner and contentinfo landmarks.
+Use `as="section"` when the band has its own heading, and point `aria-labelledby` at that heading's `id`: a `<section>` with an accessible name is exposed as a region landmark, while one without a name is no different from a `<div>`. Bands that only hold layout can stay `<div>`. For the site header and footer outside `<main>`, `as="header"` and `as="footer"` give the banner and contentinfo landmarks.
 
 ## All props
 
 Boolean props by category. `*` marks a default; pass at most one value per category.
 
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
-- **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Breakpoint**: `laptopStack`, `tabletStack`, `mobileStack`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -292,18 +292,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`*, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`*
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`, `noInsetRing`*
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

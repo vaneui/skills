@@ -150,14 +150,14 @@ Put the Breadcrumb above the page title, so the trail reads first and the title 
 
 ## Next.js Link integration
 
-Pass the router's link component through `tag`, like on [Button](./button.md) and [NavLink](./navlink.md). The item keeps its styles and `aria-current`, and the router handles the click:
+Pass the router's link component through `as`, like on [Button](./button.md) and [NavLink](./navlink.md). The item keeps its styles and `aria-current`, and the router handles the click:
 
 ```tsx
 import Link from "next/link";
 
 <Breadcrumb>
-  <BreadcrumbItem tag={Link} href="/">Home</BreadcrumbItem>
-  <BreadcrumbItem tag={Link} href="/docs">Docs</BreadcrumbItem>
+  <BreadcrumbItem as={Link} href="/">Home</BreadcrumbItem>
+  <BreadcrumbItem as={Link} href="/docs">Docs</BreadcrumbItem>
   <BreadcrumbItem>Button</BreadcrumbItem>
 </Breadcrumb>
 ```
@@ -192,7 +192,7 @@ import Link from "next/link";
 
 Breadcrumb renders a `<nav>` landmark with `aria-label="Breadcrumb"` around an `<ol>`, with one `<li>` per item. It handles no keys of its own:
 
-- **Links:** an item with `href` is a native `<a>` (or the component you pass in `tag`), so Tab reaches it, Enter follows it, and it shows a focus ring from the keyboard.
+- **Links:** an item with `href` is a native `<a>` (or the component you pass in `as`), so Tab reaches it, Enter follows it, and it shows a focus ring from the keyboard.
 - **Text items:** an item without `href`, such as the current page, is a `<span>` and takes no focus.
 - **Current page:** the last item, or the one with `current`, gets `aria-current="page"`, which a screen reader reads with the item.
 - **Separators:** the chevron, or your `separator`, is `aria-hidden`, so a "/" is never read out.
@@ -241,12 +241,12 @@ Boolean props by category, one list for each of `Breadcrumb`, `BreadcrumbItem`. 
 - **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
 - **Skeleton**: `skeleton`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 
 ### BreadcrumbItem
 

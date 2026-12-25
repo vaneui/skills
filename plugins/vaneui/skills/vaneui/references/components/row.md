@@ -26,7 +26,7 @@ Row puts its children side by side at their own width and centers them on the cr
 - Cells that should share equal widths, such as a set of cards: [Grid](./grid.md).
 - Values compared across rows and down columns, with headers: [Table](./table.md).
 - One choice out of a few options shown side by side: [SegmentedControl](./segmented-control.md), which is a radio group to the keyboard and a screen reader.
-- Links that mark the current page, such as a tab bar: [NavLink](./navlink.md)s in a `Row` with `tag="nav"`.
+- Links that mark the current page, such as a tab bar: [NavLink](./navlink.md)s in a `Row` with `as="nav"`.
 
 ## Spacing
 
@@ -214,7 +214,7 @@ Use `mobileStack` to stack on mobile, or `tabletStack` to stack on tablet and be
 </Col>
 ```
 
-Breakpoints are desktop-first and exclusive: `mobileStack` collapses to a column below 768px, `tabletStack` below 1024px, `desktopStack` below 1280px. The boundary pixel itself stays in the row layout. Combining several stack props resolves to the widest, so `mobileStack tabletStack` stacks below 1024px. `*Stack` only affects row-direction components: it emits `flex-col`, so it is a no-op on `Col`, `Stack`, `Container`, and `Section`, which are already columns.
+Breakpoints are desktop-first and exclusive: `mobileStack` collapses to a column below 768px, `tabletStack` below 1024px, `laptopStack` below 1280px. The boundary pixel itself stays in the row layout. Combining several stack props resolves to the widest, so `mobileStack tabletStack` stacks below 1024px. `*Stack` only affects row-direction components: it emits `flex-col`, so it is a no-op on `Col`, `Stack`, `Container`, and `Section`, which are already columns.
 
 A stacked `Row` keeps its default `itemsCenter`, so stacked children shrink to content width. Add `itemsStretch` for full-width stacked cards.
 
@@ -273,7 +273,7 @@ Row composes naturally inside a Card to lay out header actions, button groups, o
 
 ## Lines between children with divided
 
-`divided` draws a 1px line in the divider color between the children, on the inline start of every child after the first, in place of the gap. The children bring their own padding. With `mobileStack`, `tabletStack` or `desktopStack` the lines turn horizontal below that width. The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top, and a wrapping Row draws one at the start of each new line. `tabularNums` keeps the figures the same width. Needs `@vaneui/ui` 1.9.0 or later, and `Col`, `Stack` and the Grids take `divided` too.
+`divided` draws a 1px line in the divider color between the children, on the inline start of every child after the first, in place of the gap. The children bring their own padding. With `mobileStack`, `tabletStack` or `laptopStack` the lines turn horizontal below that width. The line goes on every child after the first in the markup, so a hidden first child leaves a line at the top, and a wrapping Row draws one at the start of each new line. `tabularNums` keeps the figures the same width. Needs `@vaneui/ui` 1.9.0 or later, and `Col`, `Stack` and the Grids take `divided` too.
 
 ```tsx
 <Row divided mobileStack itemsStretch tabularNums>
@@ -313,7 +313,7 @@ A flex item does not shrink below its content's width, so a `Col` holding a long
 `glide` draws one pill for the [NavLink](./navlink.md)s that are direct children of the Row. The pill slides to the link under the pointer or keyboard focus and rests on the current one (`active`, or `aria-selected="true"`), in the tint each link would paint itself. With reduced motion it moves at once. A browser without CSS anchor positioning (before Safari 26 and Firefox 147) shows each link's own tint, as without `glide`. `glide` needs `@vaneui/ui` 1.8.6 or later, and `Col` takes it too.
 
 ```tsx
-<Row tag="nav" aria-label="Sections" glide flexWrap>
+<Row as="nav" aria-label="Sections" glide flexWrap>
   <NavLink href="#glide" active wFit>Overview</NavLink>
   <NavLink href="#glide" wFit>Reviews</NavLink>
   <NavLink href="#glide" wFit>Shipping</NavLink>
@@ -370,13 +370,13 @@ Add `href` to render the Row as an `<a>` tag, useful for clickable list rows. A 
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the Row as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the Row as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Row, Text, Badge } from '@vaneui/ui';
 
-<Row href="/inbox" tag={Link} justifyBetween padding border rounded>
+<Row href="/inbox" as={Link} justifyBetween padding border rounded>
   <Text fontSemibold>Inbox</Text>
   <Badge primary filled>12</Badge>
 </Row>
@@ -402,7 +402,7 @@ Row renders a `<div>` with no role and handles no keys: Tab moves through the li
 
 What you add:
 
-- `tag="nav"` and an `aria-label` for a Row of navigation links, as in the [glide example](#sliding-pill-with-glide), or `tag="header"` for the top bar of a page.
+- `as="nav"` and an `aria-label` for a Row of navigation links, as in the [glide example](#sliding-pill-with-glide), or `as="header"` for the top bar of a page.
 - Short text in a link Row: a label and one value, with no Button or field inside, so the link's name stays short.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Row that scrolls sideways with nothing focusable inside, as under [Fading the edges of a scrolling row](#fading-the-edges-of-a-scrolling-row).
 
@@ -428,7 +428,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 
 - **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Aspect**: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Breakpoint**: `laptopStack`, `tabletStack`, `mobileStack`
 - **Divided**: `divided`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
@@ -453,18 +453,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`, `noInsetRing`*
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

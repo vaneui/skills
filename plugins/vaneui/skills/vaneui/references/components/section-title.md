@@ -138,13 +138,13 @@ SectionTitle is left-aligned by default. Use `textCenter`, `textRight`, or `text
 
 ## Custom HTML tag
 
-Override the rendered tag with the `tag` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](./page-title.md) renders.
+Override the rendered tag with the `as` prop when the visual style of SectionTitle is wanted but a different semantic level is required. Keep one `<h1>` per page, the one [PageTitle](./page-title.md) renders.
 
 ```tsx
 <Col>
   <SectionTitle>Rendered as h2 (default)</SectionTitle>
-  <SectionTitle tag="h3">Rendered as h3</SectionTitle>
-  <SectionTitle tag="h4">Rendered as h4</SectionTitle>
+  <SectionTitle as="h3">Rendered as h3</SectionTitle>
+  <SectionTitle as="h4">Rendered as h4</SectionTitle>
 </Col>
 ```
 
@@ -211,7 +211,7 @@ Combine SectionTitle with Divider and content for a structured section.
 
 ## SectionTitle keyboard and screen reader support
 
-SectionTitle renders an `<h2>`; `tag` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users move through a page by its headings, and the h2s are the table of contents they hear.
+SectionTitle renders an `<h2>`; `as` changes the level, and `href` turns it into an `<a>` that is no longer a heading. It is not focusable and handles no keys. Screen reader users move through a page by its headings, and the h2s are the table of contents they hear.
 
 What you add:
 
@@ -262,13 +262,13 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`*
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`

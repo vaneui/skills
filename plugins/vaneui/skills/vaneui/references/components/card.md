@@ -251,7 +251,7 @@ Do not put a bordered Card inside a Card to group rows. Each level adds a border
 </Card>
 ```
 
-A Card may hold Cards in two cases. The first is the app frame: a `<Card tag="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](../guides/spacing-and-layout.md#grouping-without-nesting-cards).
+A Card may hold Cards in two cases. The first is the app frame: a `<Card as="main">` that holds the page's cards. The second is a set of objects the reader picks or opens, such as option cards or a quoted message, where each inner Card is a thing of its own (the plans under [Strong border for a selected card](#strong-border-for-a-selected-card) show such a set). Inside a Card, a `Row` or `Col` that holds Cards keeps the page gap, so the cards of a frame sit as far apart as on a page. See [Spacing and layout](../guides/spacing-and-layout.md#grouping-without-nesting-cards).
 
 ## As Link
 
@@ -278,13 +278,13 @@ The whole card becomes one link, so don't put a `Button`, `Link` or field inside
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the card as a Next.js `Link` for client-side navigation.
+Use the `as` prop to render the card as a Next.js `Link` for client-side navigation.
 
 ```tsx
 import Link from 'next/link';
 import { Card, Title, Text } from '@vaneui/ui';
 
-<Card href="/docs" tag={Link}>
+<Card href="/docs" as={Link}>
   <Title>Documentation</Title>
   <Text>Browse component guides and API reference.</Text>
 </Card>
@@ -340,7 +340,7 @@ What you add:
 
 - A heading in each Card (`Title`), so screen reader users can move from card to card by heading.
 - A short link card: a title and one line, since every word in it becomes part of the link's name.
-- `tag="article"` for a card that stands on its own, such as a post or a comment, and `tag="main"` for an app frame card.
+- `as="article"` for a card that stands on its own, such as a post or a comment, and `as="main"` for an app frame card.
 - `tabIndex={0}`, `role="region"` and an `aria-label` on a Card that scrolls with nothing focusable inside, as under [Scroll shadow and edge fade](#scroll-shadow-and-edge-fade).
 
 See [Accessibility](../guides/accessibility.md) for what every screen needs.
@@ -377,7 +377,7 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 
 - **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Aspect**: `aspectSquare`, `aspectVideo`, `aspectAuto`
-- **Breakpoint**: `desktopStack`, `tabletStack`, `mobileStack`
+- **Breakpoint**: `laptopStack`, `tabletStack`, `mobileStack`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
 - **Font Variant Numeric**: `tabularNums`, `proportionalNums`
 - **Margin**: `margin`, `marginX`, `marginY`, `marginT`, `marginB`, `noMargin`
@@ -400,18 +400,18 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Focus Visible**: `focusVisible`, `noFocusVisible`
 - **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Pointer Events**: `pointerEventsNone`, `pointerEventsAuto`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`*
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`, `noInsetRing`
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transparent**: `transparent`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
-- **Wrap**: `flexWrap`, `flexNoWrap`, `flexWrapReverse`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`

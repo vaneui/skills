@@ -15,7 +15,7 @@ Wrap any SVG inside `Icon` to apply consistent sizing and color inheritance.
 <Row flexWrap>
   <Icon><Star /></Icon>
   <Icon><Heart /></Icon>
-  <Icon><AlertCircle /></Icon>
+  <Icon><CircleExclamationPoint /></Icon>
   <Icon><Check /></Icon>
   <Icon><Info /></Icon>
 </Row>
@@ -115,11 +115,11 @@ Icons support `outline` (default, text color only) and `filled` (background fill
     <Text xs secondary>filled</Text>
   </Col>
   <Col itemsCenter>
-    <Icon danger><AlertCircle /></Icon>
+    <Icon danger><CircleExclamationPoint /></Icon>
     <Text xs secondary>outline</Text>
   </Col>
   <Col itemsCenter>
-    <Icon danger filled><AlertCircle /></Icon>
+    <Icon danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>filled</Text>
   </Col>
 </Row>
@@ -173,7 +173,7 @@ Add `padding` to give the icon a sized box, then combine `filled`, `border`, `in
     <Text xs secondary>filled + ring</Text>
   </Col>
   <Col itemsCenter>
-    <Icon lg padding pill danger filled><AlertCircle /></Icon>
+    <Icon lg padding pill danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>lg</Text>
   </Col>
 </Row>
@@ -188,12 +188,12 @@ That leaves the glyph in the "on this fill" colour with no fill of its own, so i
 ```tsx
 <Row flexWrap>
   <Col itemsCenter>
-    <Icon padding pill danger filled><AlertCircle /></Icon>
+    <Icon padding pill danger filled><CircleExclamationPoint /></Icon>
     <Text xs secondary>filled: paints its own surface</Text>
   </Col>
   <Card danger filled wFit>
     <Col itemsCenter>
-      <Icon padding pill danger filled transparent><AlertCircle /></Icon>
+      <Icon padding pill danger filled transparent><CircleExclamationPoint /></Icon>
       <Text xs>transparent: blends into a matching fill</Text>
     </Col>
   </Card>
@@ -211,7 +211,7 @@ Icons work naturally alongside text and inside buttons.
   <Row flexWrap>
     <Button><Search /> Search</Button>
     <Button success filled><Check /> Saved</Button>
-    <Button danger><AlertCircle /> Delete</Button>
+    <Button danger><CircleExclamationPoint /> Delete</Button>
   </Row>
   <Text><Icon xs info><Info /></Icon> Icon sizes are fixed per size prop; in body text use <Code>xs</Code> so the line keeps its height.</Text>
   <Row>
@@ -290,14 +290,14 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`*
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`*, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`*, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
 - **Ring**: `insetRing`, `noInsetRing`*
 - **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Transition**: `transition`, `noTransition`*
 - **Transparent**: `transparent`
 - **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`

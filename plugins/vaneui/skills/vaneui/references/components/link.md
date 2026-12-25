@@ -169,7 +169,7 @@ Combine links with icons using Row for visual navigation cues.
     <Link href="#">View documentation</Link>
   </Row>
   <Row>
-    <GitHub size={14} />
+    <GitBranch size={14} />
     <Link href="#">Source on GitHub</Link>
   </Row>
 </Col>
@@ -177,13 +177,13 @@ Combine links with icons using Row for visual navigation cues.
 
 ## Next.js Link integration
 
-Use the `tag` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`.
+Use the `as` prop to render the VaneUI Link as a Next.js `Link` for client-side navigation. Alias the Next.js import so it doesn't shadow `Link` from `@vaneui/ui`.
 
 ```tsx
 import NextLink from 'next/link';
 import { Link } from '@vaneui/ui';
 
-<Link href="/docs" tag={NextLink}>Documentation</Link>
+<Link href="/docs" as={NextLink}>Documentation</Link>
 ```
 
 ## Link do and don't
@@ -214,7 +214,7 @@ import { Link } from '@vaneui/ui';
 
 ## Link keyboard and screen reader support
 
-Link renders a native `<a>`, or the component `tag` names, such as a router link. The browser gives it its keys: Tab reaches it, and Enter follows it. A screen reader announces it as a link with its text as the name.
+Link renders a native `<a>`, or the component `as` names, such as a router link. The browser gives it its keys: Tab reaches it, and Enter follows it. A screen reader announces it as a link with its text as the name.
 
 VaneUI adds:
 
@@ -285,13 +285,13 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Display**: `inline`, `block`, `inlineBlock`, `flex`, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
 - **Focus Visible**: `focusVisible`*, `noFocusVisible`
 - **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
-- **Hide**: `desktopHide`, `tabletHide`, `mobileHide`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
 - **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
 - **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
 - **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
 - **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
 - **Responsive Sizing**: `responsiveSizing`
-- **Responsive Width**: `desktopWFull`, `tabletWFull`, `mobileWFull`
-- **Show**: `desktopShow`, `tabletShow`, `mobileShow`
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
 - **Whitespace**: `whitespaceNowrap`, `whitespaceNormal`, `whitespacePre`, `whitespacePreWrap`, `whitespacePreLine`, `whitespaceBreakSpaces`
 - **Width**: `wFull`, `wFit`*, `wAuto`, `wScreen`
