@@ -22,12 +22,12 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
             <Text secondary>Manage your profile, notifications and billing.</Text>
           </Col>
           <Row tabletStack itemsStretch lg>
-            <Col tag="nav" aria-label="Settings sections" noGap tabletHide noShrink className="w-56">
+            <Col as="nav" aria-label="Settings sections" noGap tabletHide noShrink className="w-56">
               {sections.map((s) => (
                 <NavLink key={s.href} href={s.href} active={s.href === current}>{s.label}</NavLink>
               ))}
             </Col>
-            <Row tag="nav" aria-label="Settings sections" noGap tabletShow overflowXAuto borderB>
+            <Row as="nav" aria-label="Settings sections" noGap tabletShow overflowXAuto borderB>
               {sections.map((s) => (
                 <NavLink key={s.href} href={s.href} active={s.href === current} indicatorBottom ghost sharp wFit>{s.label}</NavLink>
               ))}
@@ -38,7 +38,7 @@ export function SettingsPage({ current = "/settings/profile" }: { current?: stri
                   <SectionTitle>Profile</SectionTitle>
                   <Text secondary>This is how other people see you.</Text>
                 </Col>
-                <Card tag="form" onSubmit={(e) => e.preventDefault()}>
+                <Card as="form" onSubmit={(e) => e.preventDefault()}>
                   <Col>
                     <Grid2>
                       <Field type="text" label="First name" name="firstName" autoComplete="given-name" />

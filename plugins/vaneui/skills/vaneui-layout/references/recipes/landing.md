@@ -30,11 +30,11 @@ function MenuIcon() {
 export function Landing() {
   return (
     <Col noGap>
-      <Section tag="header" sm borderB>
+      <Section as="header" sm borderB>
         <Container itemsStretch>
           <Row justifyBetween>
             <Text fontBold>Acme</Text>
-            <Row tag="nav" aria-label="Main" xs tabletHide>
+            <Row as="nav" aria-label="Main" xs tabletHide>
               {nav.map((n) => <NavLink key={n.href} href={n.href} wFit>{n.label}</NavLink>)}
               <Button href="/signup" filled>Start free</Button>
             </Row>
@@ -46,7 +46,7 @@ export function Landing() {
         </Container>
       </Section>
 
-      <Section tag="main" lg>
+      <Section as="main" lg>
         <Container itemsStretch>
           <Row tabletStack itemsStretch xl>
             <Col flex1 justifyCenter minW0>
@@ -93,11 +93,11 @@ export function Landing() {
         </Container>
       </Section>
 
-      <Section tag="footer" sm borderT>
+      <Section as="footer" sm borderT>
         <Container itemsStretch>
           <Row justifyBetween mobileStack itemsStretch>
             <Text sm secondary>© 2026 Acme</Text>
-            <Row tag="nav" aria-label="Footer" noGap flexWrap>
+            <Row as="nav" aria-label="Footer" noGap flexWrap>
               {nav.map((n) => <NavLink key={n.href} href={n.href} secondary wFit>{n.label}</NavLink>)}
             </Row>
           </Row>

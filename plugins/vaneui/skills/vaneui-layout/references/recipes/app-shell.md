@@ -24,7 +24,7 @@ function MenuIcon() {
 export function AppShell({ current = "/projects", children }: { current?: string; children?: ReactNode }) {
   return (
     <Col noGap minHDvh>
-      <Row tag="header" justifyBetween sticky primary borderB padding className="z-10">
+      <Row as="header" justifyBetween sticky primary borderB padding className="z-10">
         <Row sm>
           <Menu trigger={<IconButton tabletShow ghost secondary aria-label="Open navigation"><MenuIcon /></IconButton>}>
             {nav.map((item) => (
@@ -38,14 +38,14 @@ export function AppShell({ current = "/projects", children }: { current?: string
         <Button ghost secondary>Help</Button>
       </Row>
       <Row noGap itemsStretch flex1>
-        <Stack tag="nav" aria-label="Main" sm noGap tabletHide borderR noShrink className="w-60">
+        <Stack as="nav" aria-label="Main" sm noGap tabletHide borderR noShrink className="w-60">
           {nav.map((item) => (
             <NavLink key={item.href} href={item.href} active={item.href === current}>
               {item.label}
             </NavLink>
           ))}
         </Stack>
-        <Stack tag="main" flex1 minW0>
+        <Stack as="main" flex1 minW0>
           <Row justifyBetween flexWrap>
             <PageTitle>Projects</PageTitle>
             <Button filled>New project</Button>
@@ -61,4 +61,4 @@ export function AppShell({ current = "/projects", children }: { current?: string
 - **Header:** `sticky primary` keeps it on top with a painted surface, so content does not show through. `z-10` has no prop.
 - **Sidebar:** `Stack sm noGap` pads the column once; `NavLink` is `wFull` already. `noShrink` and `w-60` hold its width; `tabletHide` removes it below 1024px.
 - **Phone menu:** the `IconButton` is `tabletShow`, so it appears exactly when the sidebar hides. Keep both lists built from the same array.
-- **Content:** `Stack tag="main" flex1` pads the page once. `minW0` lets long content shrink instead of widening the page. Put `Col` (not `Stack`) inside it.
+- **Content:** `Stack as="main" flex1` pads the page once. `minW0` lets long content shrink instead of widening the page. Put `Col` (not `Stack`) inside it.

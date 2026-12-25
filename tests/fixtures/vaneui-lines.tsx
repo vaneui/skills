@@ -1,6 +1,6 @@
 // Cases checked line by line: each line the checker must report ends with an `expect` comment
 // that names its rules, and every other line must be left alone.
-import { Button, Card, CardBody, Col, Menu, MenuItem, ModalBody, Row, Spinner, Stack, Text } from "@vaneui/ui";
+import { Button, Card, CardBody, Col, Field, Menu, MenuItem, ModalBody, Row, Spinner, Stack, Text } from "@vaneui/ui";
 
 export function Lines({ busy }: { busy: boolean }) {
   return (
@@ -38,6 +38,14 @@ export function Lines({ busy }: { busy: boolean }) {
       <Row mobileStack> {/* expect: stacked-row-shrinks */}
         {busy ? <Text>Loading</Text> : <Card>Ready</Card>}
       </Row>
+
+      {/* A renamed prop counts under its new name and its old one. */}
+      <Card as="form"><Button>Send</Button></Card> {/* expect: button-type */}
+      <Card tag="form"><Button>Send</Button></Card> {/* expect: button-type */}
+      <Row laptopStack><Card>Ready</Card></Row> {/* expect: stacked-row-shrinks */}
+      <Row desktopStack><Card>Ready</Card></Row> {/* expect: stacked-row-shrinks */}
+      <Field label="Plan" radioGroup />
+      <Field label="Plan" radiogroup />
     </Col>
   );
 }

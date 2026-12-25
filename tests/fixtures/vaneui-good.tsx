@@ -6,7 +6,7 @@ export function Good({ busy }: { busy: boolean }) {
   return (
     <Stack>
       <Title>Settings</Title>
-      <Card tag="form">
+      <Card as="form">
         <Col>
           <Field label="Name" type="text" />
           <Field label="Email" description="We never share it.">

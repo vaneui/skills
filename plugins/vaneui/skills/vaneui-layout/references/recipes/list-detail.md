@@ -15,7 +15,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
   const selected = messages.find((m) => m.id === selectedId);
   return (
     <Row noGap itemsStretch minHDvh>
-      <Col tag="nav" aria-label="Messages" noGap borderR noShrink tabletHide={!!selected} tabletWFull className="w-80">
+      <Col as="nav" aria-label="Messages" noGap borderR noShrink tabletHide={!!selected} tabletWFull className="w-80">
         <Stack sm borderB>
           <Input type="search" aria-label="Search mail" placeholder="Search mail" />
         </Stack>
@@ -33,7 +33,7 @@ export function Inbox({ selectedId }: { selectedId?: string }) {
           ))}
         </Col>
       </Col>
-      <Stack tag="main" flex1 tabletHide={!selected} minW0>
+      <Stack as="main" flex1 tabletHide={!selected} minW0>
         {selected ? (
           <Col>
             <Button href="/inbox" tabletShow ghost secondary>Back to inbox</Button>
