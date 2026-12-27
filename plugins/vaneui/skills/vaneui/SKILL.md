@@ -64,7 +64,7 @@ Wrap the app in `<ThemeProvider>`. Components ship with `'use client'`, so a Nex
   | Section | `wFull`, vertical, `itemsStart`, `padding`, responsive sizing |
   | Container | `wFull`, vertical, `itemsCenter`, `noPadding` |
   | Badge, Table | `sm`. Badge is also `secondary`, `pill`, `fontMedium`; Table is `primary` |
-  | Alert | `primary`: a neutral strip. A status appearance (`danger`, ...) colors its leading icon and its title, or the text of a plain message |
+  | Alert | `primary`: light gray with a border. A status appearance (`danger`, ...) tints it and colors its border, its leading icon and its title, or the text of a plain message |
   | Chip | `secondary`, `squircle`, `fontMedium`. As tall as a `Badge` of its size |
   | Link | link color, `underline` |
   | Text, Title, SectionTitle, PageTitle | `inheritAppearance`: they take the parent's color. At `md` they are app-screen sizes: `PageTitle` 30px, `SectionTitle` 20px, `Title` 18px. They, `NavLink`, `MenuItem` and table cells align to `textStart`, which flips under `dir="rtl"`; `textLeft` is a physical side |
