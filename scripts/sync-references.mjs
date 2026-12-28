@@ -1,22 +1,5 @@
 #!/usr/bin/env node
-// Rebuilds plugins/vaneui/skills/vaneui/references/ from the docs corpus of the VaneUI MCP server
-// (vaneui/mcp, `resources/`). That corpus is already filtered to what people who use
-// VaneUI need, and its own sync keeps it on the latest stable release, so this script
-// only reshapes it for a skill:
-//
-// - component pages go to components/, with a compact prop list appended from
-//   component-props.json (`*` marks a default). A page that documents several
-//   components (Menu, MenuItem and MenuLabel) has rows that name their component, and
-//   gets one list for each;
-// - guides go to guides/;
-// - component-usage.md and prop-to-tailwind-mapping.md stay at the top level;
-// - site links (/docs/...) point at the matching reference file, or at vaneui.com;
-// - `tsx demo` / `tsx hide` / `tsx setup` fences become plain `tsx`;
-// - the vaneui-review checker gets its data file: each component's defaults, and the
-//   Tailwind classes that have a prop (scripts/vaneui-data.json in that skill), keyed by
-//   the component a row names, or by the page's component when the rows name none.
-//
-// Usage: node scripts/sync-references.mjs <path to vaneui/mcp resources>
+// Usage: node scripts/sync-references.mjs <path to vaneui/mcp resources>. Rebuilds the skill's references.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -28,9 +11,7 @@ import path from "node:path";
 
 const SITE = "https://vaneui.com";
 const ROOT_FILES = ["component-usage.md", "prop-to-tailwind-mapping.md"];
-// Corpus files that do not belong in the skill: the library's own CLAUDE.md sections
-// repeat the rules in SKILL.md, and the AI-assistants page explains how to set up the
-// MCP server, which an agent that already has this skill does not need.
+// claude.md repeats SKILL.md, and ai-assistants.md explains the MCP setup, which this skill replaces.
 const SKIP_FILES = new Set(["claude.md", "ai-assistants.md"]);
 
 const source = process.argv[2];
@@ -59,9 +40,7 @@ for (const file of files) {
 }
 
 /**
- * A site link (/docs/<category>/<slug>, or ./<slug> relative to the page on the site)
- * becomes a relative link to the reference file, or a vaneui.com URL when the skill has
- * no copy of that page.
+ * A link to a page the skill has no copy of becomes a vaneui.com URL.
  * @param {string} text
  * @param {string} fromRel
  */
@@ -85,8 +64,7 @@ function plainFences(text) {
 }
 
 /**
- * The rows of a component-props.json entry by component, in page order. Rows of a page
- * with one props table name no component, and come back under `undefined`.
+ * Rows of a page with one props table come back under `undefined`.
  * @param {PropRow[]} entries
  */
 function byComponent(entries) {
@@ -176,8 +154,7 @@ for (const m of mapping.matchAll(/^\| `(\w+)` \| `([^`]+)`/gm)) {
   if (/[\s()[\]]/.test(cls) || classes[cls]) continue;
   classes[cls] = prop;
 }
-// Per component: its defaults, and which of the mapped props it takes (a class is only
-// reported when the component has the prop that replaces it).
+// A class is reported only when the component has the prop that replaces it.
 const mappedProps = new Set(Object.values(classes));
 /** @type {Record<string, { defaults: string[], props: string[] }>} */
 const components = {};

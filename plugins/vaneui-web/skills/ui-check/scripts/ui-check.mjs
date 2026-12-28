@@ -1,13 +1,5 @@
 #!/usr/bin/env node
-// Opens a page in Chromium at several widths and reports what a person would see go wrong:
-// horizontal overflow, clipped text, words split across lines, small tap targets, controls
-// without a name, low text contrast, blocks that leave the page column, focus that cannot be
-// seen, and console errors. It also measures design consistency (font families and sizes, colors,
-// spacing, gaps and edges) and prints an inventory of the fonts, colors, radii and shadows in use.
-//
-//   node ui-check.mjs <url> [--widths 360,768,1024,1280] [--out .ui-check] [--dark] [--json] [--strict]
-//
-// Needs Playwright with Chromium, resolved from the current project first.
+// Reports layout, contrast and focus problems of a page. Needs Playwright, from the current project first.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -15,8 +7,7 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
 /**
- * A finding from inside the page. `key` groups it across widths when its message carries counts
- * that change with the width.
+ * `key` groups a finding across widths when its message holds counts that change with the width.
  * @typedef {{ rule: string, where: string, message: string, key?: string }} PageFinding
  * @typedef {{ n: number, el: Element }} Tally How often a value is used, and the first element that uses it.
  * @typedef {{ value: string | number, uses: number }} Use
@@ -158,8 +149,7 @@ function inspect({ width, touch }) {
   // 3. Names and labels for interactive elements.
   const CONTROL = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="checkbox"], [role="switch"], [role="tab"], [role="menuitem"]';
   const interactive = shown.filter((el) => el.matches(`${CONTROL}, [tabindex]:not([tabindex="-1"])`));
-  // A box that scrolls and has a tabindex only so the keyboard can scroll it (a code block, a wide
-  // table) takes focus, but it is not something to tap.
+  // A box with a tabindex only for keyboard scrolling takes focus, but it is not something to tap.
   /** @param {Element} el */
   const scrollBox = (el) => {
     if (el.matches(CONTROL)) return false;
@@ -280,8 +270,7 @@ function inspect({ width, touch }) {
     }
   }
 
-  // 6. Blocks that leave the page column on narrow widths: a card or panel that is inset more than
-  //    its neighbours, or stacked siblings with different edges.
+  // 6. Blocks that leave the page column on narrow widths.
   /** @param {Element} el */
   const isSurface = (el) => {
     const s = getComputedStyle(el);
@@ -342,8 +331,7 @@ function inspect({ width, touch }) {
     }
   }
 
-  // 7. Split words: a short word or number broken across two lines because its box is too narrow
-  // (a price in a stat card that wraps as "$54,92" and "0"). Long strings such as URLs may break.
+  // 7. Split words: a price in a narrow stat card that wraps as "$54,92" and "0". URLs may break.
   const shownSet = new Set(shown);
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const range = document.createRange();
@@ -370,8 +358,7 @@ function inspect({ width, touch }) {
     }
   }
 
-  // 8. Tables: a short value in a cell (an ID, a date, an amount) that wraps onto a second line, and
-  //    a column of numbers aligned to the start, where digits of different lengths do not line up.
+  // 8. Tables: short values that wrap, and numbers aligned to the start.
   const ltr = getComputedStyle(document.body).direction !== "rtl";
   /** @param {Node} node */
   const linesOf = (node) => {
@@ -443,9 +430,7 @@ function inspect({ width, touch }) {
     }
   }
 
-  // 9. Squeezed icons: an icon drawn in a box narrower or shorter than its own shape, usually an
-  //    icon in a flex row that shrank to make room for its neighbours.
-  // An icon squeezed to no width at all is not in `shown`, so this walks every element.
+  // 9. Squeezed icons. One squeezed to no width is not in `shown`, so this walks every element.
   for (const el of all) {
     const tag = el.tagName.toLowerCase();
     if (tag !== "svg" && tag !== "img") continue;
@@ -469,8 +454,7 @@ function inspect({ width, touch }) {
     }
   }
 
-  // 10. Landmarks and live regions: a page with no main landmark, and an alert that is already on
-  //     the page when it loads, which screen readers read out at once and over anything else.
+  // 10. Landmarks and live regions. Screen readers read out an alert that is there on load at once.
   if (!document.querySelector("main, [role=main]")) {
     add("no-main", null, "the page has no main landmark; put the page's own content in <main> so screen reader users can jump to it");
   }
@@ -481,10 +465,7 @@ function inspect({ width, touch }) {
     add("alert-on-load", alerts[0], `${what} on the page when it loads, so screen readers interrupt with ${alerts.length > 1 ? "them" : "it"}; a notice takes role="status" or no live region, and role="alert" is for a message that answers what the user just did`);
   }
 
-  // 11. Design consistency: the fonts, sizes, weights, colors, radii, shadows and spacing the page
-  //    really uses, and the drift a person notices: too many font families, controls left in the
-  //    browser's font, sizes or colors that are almost but not quite the same, spacing off the 2px
-  //    grid, uneven gaps in a repeated list, and blocks that start a few pixels off a shared edge.
+  // 11. Design consistency: fonts, colors, spacing and edges that are almost but not quite the same.
   /**
    * @template K
    * @param {Map<K, Tally>} map
@@ -514,8 +495,7 @@ function inspect({ width, touch }) {
   const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim());
   const typeEls = [...new Set([...shown.filter(ownText), ...controls])];
 
-  // Controls do not inherit the page font: without `font: inherit` they render in the browser's
-  // own (13.33px Arial in Chromium), which reads as a different typeface next to the page text.
+  // Without `font: inherit` a control renders in the browser's own font, not the page's.
   /** @type {Set<Element>} */
   const defaultFont = new Set();
   for (const el of controls) {
@@ -567,8 +547,7 @@ function inspect({ width, touch }) {
     }
   }
 
-  // Colors in use, as text, backgrounds and borders. Two that differ by less than a person can see
-  // (CIE76 delta E under 1.5) are one color typed twice, often two definitions of one palette step.
+  // A CIE76 delta E under 1.5 is invisible, so the two colors are one color typed twice.
   /** @type {Map<string, Tally>} */
   const textColors = new Map();
   /** @type {Map<string, Tally>} */
@@ -609,8 +588,7 @@ function inspect({ width, touch }) {
       if ((prop === "marginLeft" || prop === "marginRight") && centered) continue;
       const v = parseFloat(s[prop]);
       if (!(v > 0)) continue;
-      // A value that is a simple fraction of the font size (0.5em, the browser's 0.67em heading
-      // margin) is set in em on purpose, so it is kept out of the 2px grid check.
+      // A simple fraction of the font size is set in em on purpose, so the 2px grid does not apply.
       const em = v / parseFloat(s.fontSize);
       const emBased = [8, 12].some((d) => Math.abs(em * d - Math.round(em * d)) < 0.05);
       tally(spacing, round(v, 0.01), el);
@@ -656,13 +634,11 @@ function inspect({ width, touch }) {
     add("near-colors", p.tb.el, `${p.b} (${p.tb.n}) and ${p.a} (${p.ta.n}) are almost the same color (delta E ${p.dE.toFixed(1)}); use one`, `${p.b}|${p.a}`);
   }
 
-  // Spacing off the 2px grid (13px, 15px, 10.5px) shows up as edges and gaps that never line up.
-  // Steps under 8px (the inside of a badge or a button) are too small to see.
+  // Steps under 8px, such as the inside of a badge, are too small to see.
   const offGrid = [...gridSpacing.entries()].filter(([v]) => v >= 8 && Math.abs(v - round(v, 2)) > 0.26).sort((a, b) => b[1].n - a[1].n);
   for (const [v, t] of offGrid.slice(0, 5)) add("off-grid-spacing", t.el, `uses ${fmt(v)} spacing (${t.n} times), off the 2px grid the rest of the page follows`, String(v));
 
-  // Uneven gaps: three or more siblings of one kind (list items, or the same tag and classes) in a
-  // column or a row, with gaps that differ by more than 2px.
+  // Uneven gaps: siblings of one kind whose gaps differ by more than 2px.
   /** @param {Element} el */
   const inFlow = (el) => {
     const s = getComputedStyle(el);
@@ -694,10 +670,7 @@ function inspect({ width, touch }) {
     }
   }
 
-  // Near-miss edges: blocks whose start edge is 2 to 4px off an edge that more blocks in the same
-  // card or panel share. Text counts from where its letters start; a card, image or control from
-  // its outer edge. Items that follow something on the same line (a nav item, the second card in a
-  // row) are left out.
+  // Near-miss edges: 2 to 4px off an edge that more blocks share. Text counts from its first letter.
   const rtl = getComputedStyle(document.body).direction === "rtl";
   /** @param {Element} el */
   const outOfFlow = (el) => {

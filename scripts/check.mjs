@@ -1,9 +1,5 @@
 #!/usr/bin/env node
-// Checks every skill in plugins/*/skills/: the SKILL.md frontmatter (read as strictly as a YAML
-// parser reads it), that SKILL.md stays short enough to load in full, that each `references/...`
-// path SKILL.md names exists, and that every relative Markdown link in the skill resolves to a
-// file inside the skill's folder. It also checks that every package a plugin's .mcp.json starts
-// with `npx` has an exact version, which the Claude plugin directory requires.
+// Checks each skill's frontmatter, length, reference paths and links, and that MCP packages are pinned.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -26,10 +22,7 @@ function walk(dir) {
 }
 
 /**
- * The string a one-line YAML scalar holds, or null when a strict YAML parser would reject it
- * or read it as something other than a string. The Claude plugin directory blocks a skill whose
- * frontmatter does not parse, while Claude Code's own loader is lenient, so the check is stricter
- * than `claude plugin validate`.
+ * Stricter than Claude Code: the Claude plugin directory blocks frontmatter that a YAML parser rejects.
  * @param {string} raw
  * @returns {string | null}
  */
@@ -115,8 +108,7 @@ for (const { name, dir } of skillDirs) {
   }
 }
 
-// Packages that a plugin's MCP servers start with npx need an exact version (`pkg@1.2.3`):
-// the Claude plugin directory blocks a range, `@latest` or no version.
+// The Claude plugin directory blocks a range, `@latest` or no version.
 for (const plugin of fs.readdirSync(pluginsDir)) {
   const file = path.join(pluginsDir, plugin, ".mcp.json");
   if (!fs.existsSync(file)) continue;

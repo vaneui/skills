@@ -1,11 +1,5 @@
 #!/usr/bin/env node
-// Pins the @vaneui/mcp version that the `vaneui` plugin starts (plugins/vaneui/.mcp.json).
-// The Claude plugin directory refuses a package that `npx` runs without an exact version, so
-// the daily sync workflow runs this with the latest release on npm:
-//
-//   node scripts/pin-mcp-version.mjs "$(npm view @vaneui/mcp version)"
-//
-// Usage: node scripts/pin-mcp-version.mjs <version>, where <version> is a release such as 1.3.11.
+// Usage: node scripts/pin-mcp-version.mjs <version>, a release of @vaneui/mcp such as 1.3.11.
 
 import fs from "node:fs";
 import path from "node:path";
