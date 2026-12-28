@@ -1,5 +1,4 @@
-// Cases checked line by line: each line the checker must report ends with an `expect` comment
-// that names its rules, and every other line must be left alone.
+// A line the checker must report ends with an `expect` comment that names its rules.
 import { Button, Card, CardBody, Col, Field, Menu, MenuItem, ModalBody, Row, Spinner, Stack, Text } from "@vaneui/ui";
 
 export function Lines({ busy }: { busy: boolean }) {

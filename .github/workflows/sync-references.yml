@@ -1,11 +1,6 @@
 name: Sync the Skill References
 
-# Rebuilds plugins/vaneui/skills/vaneui/references/ and the vaneui-review checker's data file
-# (component defaults and the class to prop map) from the docs corpus of the VaneUI MCP server
-# (vaneui/mcp, resources/ on main). That corpus follows the latest stable @vaneui/ui
-# release and the deployed docs, so the skill describes what `npm install @vaneui/ui`
-# gives. It also pins the @vaneui/mcp version that plugins/vaneui/.mcp.json starts to the
-# latest release on npm. When something changed and the checks pass, it commits it to main.
+# Rebuilds the references and the checker's data from vaneui/mcp, and pins the @vaneui/mcp version.
 on:
   # After the corpus sync in vaneui/mcp (04:23 UTC), off the top of the hour.
   schedule:
@@ -43,8 +38,7 @@ jobs:
       - name: Rebuild the references
         run: node scripts/sync-references.mjs .mcp-source/resources
 
-      # The plugin starts an exact @vaneui/mcp version (the Claude plugin directory requires
-      # one); move it to the latest release on npm.
+      # The Claude plugin directory requires an exact version.
       - name: Pin the MCP server version
         run: node scripts/pin-mcp-version.mjs "$(npm view @vaneui/mcp version)"
 

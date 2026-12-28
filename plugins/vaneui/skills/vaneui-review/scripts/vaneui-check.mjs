@@ -1,12 +1,5 @@
 #!/usr/bin/env node
-// Static checks for React code that uses @vaneui/ui. Prints one line per finding:
-//   path:line  rule  message
-//
-//   node vaneui-check.mjs [files or folders...] [--json] [--strict]
-//
-// Folders are searched for .tsx and .jsx files (node_modules, dist, build and dot folders are
-// skipped). Only components imported from @vaneui/ui are checked. Needs the `typescript` package,
-// resolved from the current project first.
+// Static checks for React code that uses @vaneui/ui. Needs `typescript`, from the current project first.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -62,8 +55,7 @@ function collect(target, files) {
 }
 const files = (inputs.length ? inputs : ["."]).flatMap((t) => collect(t, []));
 
-// Components that pad their content by default. A Card built from parts leaves the padding to
-// them, so CardHeader, CardBody and CardFooter are the padded surfaces there (Modal likewise).
+// A Card or Modal built from parts leaves the padding to them, so the parts count as padded surfaces.
 /** @type {Set<string | undefined>} */
 const LAYOUT_SURFACES = new Set(["Card", "Stack", "CardHeader", "CardBody", "CardFooter", "ModalHeader", "ModalBody", "ModalFooter"]);
 // A renamed prop is listed under both names: the old one still works.

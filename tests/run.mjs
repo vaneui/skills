@@ -1,8 +1,5 @@
 #!/usr/bin/env node
-// Runs the two checker scripts against the fixtures and compares the rules they report.
-//   node tests/run.mjs            both checkers
-//   node tests/run.mjs vaneui     only vaneui-check (needs typescript)
-//   node tests/run.mjs ui         only ui-check (needs playwright and Chromium)
+// Usage: node tests/run.mjs [vaneui|ui]. `vaneui` needs typescript, `ui` needs playwright and Chromium.
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
