@@ -2,14 +2,15 @@
 componentKey: modal
 importPath: 'import { Modal } from "@vaneui/ui"'
 sourceUrl: https://github.com/vaneui/vaneui/blob/main/src/components/ui/modal/Modal.tsx
-since: 0.9.0
+since: 1.0.0
+propsTables: Modal=modal.content, ModalHeader=modal.header, ModalBody=modal.body, ModalFooter=modal.footer, ModalCloseButton=modal.closeButton
 ---
 
 Use Modal when the user has to finish or dismiss a task before returning to the page, such as a confirmation, a short form or a detail view. While it is open, the rest of the page gets `inert` and `aria-hidden`. A panel that leaves the page usable belongs in a [Popup](./popup.md), and a message that needs no response in an [Alert](./alert.md).
 
 ## Basic usage
 
-A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. This one has no header, so `aria-label` gives the dialog its accessible name.
+A controlled modal opened by a Button. The Modal portals to `document.body`, traps focus inside the dialog while open, locks body scroll, and closes on overlay click or `Escape`. The `title` is also its accessible name, and a Modal without a title needs an `aria-label`.
 
 Modal content defaults: `md`, `primary`, `outline`, `squircle`, `shadow`, `flex column`, `gap`, `wFull`, `overflowAuto`, `relative`, `noPadding` (sub-components own their own padding).
 
@@ -18,19 +19,30 @@ const [open, setOpen] = useState(false);
 
 return (
   <>
-    <Button onClick={() => setOpen(true)}>Archive project</Button>
-    <Modal open={open} onClose={() => setOpen(false)} aria-label="Archive project">
-      <Stack>
-        <Text fontBold>Archive project</Text>
-        <Text>Archived projects leave your list. You can restore them later.</Text>
+    <Button onClick={() => setOpen(true)}>Publish post</Button>
+    <Modal
+      open={open}
+      onClose={() => setOpen(false)}
+      title="Publish post"
+      footer={
         <Row justifyEnd>
           <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Archive project</Button>
+          <Button filled onClick={() => setOpen(false)}>Publish post</Button>
         </Row>
-      </Stack>
+      }
+    >
+      <Text>Readers see the post on your blog right away.</Text>
     </Modal>
   </>
 );
+```
+
+## Anatomy
+
+A Modal built from parts shows a header with its close button, a body and a footer in one panel over a backdrop.
+
+```anatomy
+modal
 ```
 
 ## Modal, Popup, Alert or a page: choosing the right one
@@ -132,30 +144,7 @@ A passed `onClick` runs before the modal closes, and `event.preventDefault()` in
 
 ## Convenience props
 
-Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body.
-
-```tsx
-const [open, setOpen] = useState(false);
-
-return (
-  <>
-    <Button onClick={() => setOpen(true)}>Publish post</Button>
-    <Modal
-      open={open}
-      onClose={() => setOpen(false)}
-      title="Publish post"
-      footer={
-        <Row justifyEnd>
-          <Button secondary onClick={() => setOpen(false)}>Cancel</Button>
-          <Button filled onClick={() => setOpen(false)}>Publish post</Button>
-        </Row>
-      }
-    >
-      <Text>Readers see the post on your blog right away.</Text>
-    </Modal>
-  </>
-);
-```
+Use the `title`, `footer`, and `withCloseButton` shorthand props to compose a structured modal without writing sub-components. A close button is shown by default regardless of `title` (toggle with `withCloseButton`): with a title it sits in the header, without one it floats top-right. A plain-text `title` renders as a `Title`. Children become the body. The [first example](#basic-usage) uses `title` and `footer`.
 
 ## Confirmation dialog
 
@@ -224,53 +213,9 @@ return (
 );
 ```
 
-## Shape, variant and appearance
-
-These apply to the modal panel, not the backdrop. Modal is `squircle`, `outline` and `primary` by default.
-
-```tsx
-const [shape, setShape] = useState('');
-const close = () => setShape('');
-
-return (
-  <>
-    <Row flexWrap>
-      <Button onClick={() => setShape('sharp')}>sharp</Button>
-      <Button onClick={() => setShape('pill')}>pill</Button>
-      <Button onClick={() => setShape('filled')}>filled secondary</Button>
-      <Button onClick={() => setShape('danger')}>danger border</Button>
-    </Row>
-    <Modal sharp aria-label="Sharp modal" open={shape === 'sharp'} onClose={close}>
-      <ModalBody><Text>Sharp corners</Text></ModalBody>
-    </Modal>
-    <Modal pill aria-label="Pill modal" open={shape === 'pill'} onClose={close}>
-      <ModalBody><Text>Pill corners</Text></ModalBody>
-    </Modal>
-    <Modal
-      filled
-      secondary
-      aria-label="Filled secondary modal"
-      open={shape === 'filled'}
-      onClose={close}
-    >
-      <ModalBody><Text>Filled secondary panel</Text></ModalBody>
-    </Modal>
-    <Modal
-      danger
-      border
-      aria-label="Danger border modal"
-      open={shape === 'danger'}
-      onClose={close}
-    >
-      <ModalBody><Text>Danger border</Text></ModalBody>
-    </Modal>
-  </>
-);
-```
-
 ## Sizes
 
-Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it: the parts pad on the [Card curve](./card.md#sizes), 12, 16, 24, 32 and 40px from `xs` to `xl` on a desktop, with 8, 10, 12, 14 and 16px corners. The text inside follows the [type sizes inside a Card](./card.md#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 26.4 and Firefox 146) shows the page sizes there.
+Size props control modal content width via `--modal-width`. Padding, gap, and border-radius scale with it: the parts pad on the [Card curve](./card.md#sizes), 12, 16, 24, 32 and 40px from `xs` to `xl` on a desktop, with 8, 10, 12, 14 and 16px corners. The text inside follows the [type sizes inside a Card](./card.md#type-sizes-inside-a-card): a `Title` in the `ModalHeader` is 18px and an unsized `Text` in the `ModalBody` 14px, at every Modal size. That holds inside `Col`, `Stack`, `Row` and `Grid` wrappers at any depth from `@vaneui/ui` 1.8.6 (earlier releases stopped at four wrappers). A browser without `@scope` (before Safari 17.4 and Firefox 146) shows the page sizes there.
 
 ```tsx
 const [size, setSize] = useState('');
@@ -345,6 +290,50 @@ return (
       filled
     >
       Danger modal
+    </Modal>
+  </>
+);
+```
+
+## Variants and shapes
+
+These apply to the modal panel, not the backdrop. Modal is `outline` and `squircle` by default.
+
+```tsx
+const [shape, setShape] = useState('');
+const close = () => setShape('');
+
+return (
+  <>
+    <Row flexWrap>
+      <Button onClick={() => setShape('sharp')}>sharp</Button>
+      <Button onClick={() => setShape('pill')}>pill</Button>
+      <Button onClick={() => setShape('filled')}>filled secondary</Button>
+      <Button onClick={() => setShape('danger')}>danger border</Button>
+    </Row>
+    <Modal sharp aria-label="Sharp modal" open={shape === 'sharp'} onClose={close}>
+      <ModalBody><Text>Sharp corners</Text></ModalBody>
+    </Modal>
+    <Modal pill aria-label="Pill modal" open={shape === 'pill'} onClose={close}>
+      <ModalBody><Text>Pill corners</Text></ModalBody>
+    </Modal>
+    <Modal
+      filled
+      secondary
+      aria-label="Filled secondary modal"
+      open={shape === 'filled'}
+      onClose={close}
+    >
+      <ModalBody><Text>Filled secondary panel</Text></ModalBody>
+    </Modal>
+    <Modal
+      danger
+      border
+      aria-label="Danger border modal"
+      open={shape === 'danger'}
+      onClose={close}
+    >
+      <ModalBody><Text>Danger border</Text></ModalBody>
     </Modal>
   </>
 );
@@ -450,6 +439,34 @@ Because everything outside the top layer paints under an open overlay, an elemen
 
 Browsers without the popover API (before Chrome 114, Firefox 125 and Safari 17) stack the overlays by `z-index`, as earlier releases did. The `--z-index` stacking variable and the `zIndex` style an overlay accepts still apply there.
 
+## Other props
+
+These props control focus, the page behind the dialog, mounting and animation.
+
+| Prop | Default | Description |
+|------|---------|-------------|
+| `scrollLock` | `true` | Lock body scroll when modal is open |
+| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
+| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
+| `returnFocus` | `true` | Return focus to the trigger element on close |
+| `initialFocus` |   | Ref to the element that should receive focus on open |
+| `portal` | `true` | Render via portal into `document.body` |
+| `keepMounted` | `false` | Keep DOM node mounted when closed |
+| `noAnimation` | `false` | Disable enter/exit transitions |
+| `transitionDuration` | `200` | Animation duration in ms |
+
+```tsx
+{/* Custom focus target */}
+<Modal open={open} onClose={onClose} aria-label="Search" initialFocus={inputRef}>
+  <Input ref={inputRef} aria-label="Search projects" />
+</Modal>
+
+{/* Keep mounted for animation or state preservation */}
+<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
+  <Text>Stays in DOM when closed</Text>
+</Modal>
+```
+
 ## Modal do and don't
 
 **Do:** name a destructive action in the title and on the confirm button, make the safe choice a `secondary` Button and give it focus with `initialFocus`, as in [Confirmation dialog](#confirmation-dialog).
@@ -481,31 +498,7 @@ What you add:
 - A name. A `ModalHeader` with title content provides it, and so does the `title` prop on a Modal without sub-components. A compound Modal does not render `title`, so put the title in its `ModalHeader`. A Modal with no visible title, like the bare examples on this page, takes `aria-label` or `aria-labelledby`. A development build logs a console warning when a Modal opens with none of these.
 - `initialFocus` on the safe choice of a destructive confirmation, a visible label on every field (`Field`), and `type="button"` on the buttons of a form that do not submit (see the [FAQ](#why-does-the-cancel-button-in-my-form-modal-submit-the-form)).
 
-These props change the focus and page behavior. The [Accessibility](../guides/accessibility.md) page lists the checks for every screen.
-
-| Prop | Default | Description |
-|------|---------|-------------|
-| `scrollLock` | `true` | Lock body scroll when modal is open |
-| `focusTrap` | `true` | Trap `Tab` / `Shift+Tab` focus inside the modal |
-| `inertBackground` | `true` | Make the rest of the page inert while the modal is open |
-| `returnFocus` | `true` | Return focus to the trigger element on close |
-| `initialFocus` |   | Ref to the element that should receive focus on open |
-| `portal` | `true` | Render via portal into `document.body` |
-| `keepMounted` | `false` | Keep DOM node mounted when closed |
-| `noAnimation` | `false` | Disable enter/exit transitions |
-| `transitionDuration` | `200` | Animation duration in ms |
-
-```tsx
-{/* Custom focus target */}
-<Modal open={open} onClose={onClose} aria-label="Search" initialFocus={inputRef}>
-  <Input ref={inputRef} aria-label="Search projects" />
-</Modal>
-
-{/* Keep mounted for animation or state preservation */}
-<Modal open={open} onClose={onClose} aria-label="Details" keepMounted transitionDuration={300}>
-  <Text>Stays in DOM when closed</Text>
-</Modal>
-```
+The [Accessibility](../guides/accessibility.md) page lists the checks for every screen.
 
 ## Customizing
 
@@ -542,7 +535,9 @@ Inside a `<form>`, a Button without a `type` is a submit button, Cancel included
 
 ## All props
 
-Boolean props by category. `*` marks a default; pass at most one value per category.
+Boolean props by category, one list for each of `Modal`, `ModalHeader`, `ModalBody`, `ModalFooter`, `ModalCloseButton`. `*` marks a default; pass at most one value per category.
+
+### Modal
 
 - **Appearance**: `primary`*, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
 - **Flex**: `flex1`, `flexAuto`, `flexNone`
@@ -577,3 +572,106 @@ Boolean props by category. `*` marks a default; pass at most one value per categ
 - **Transparent**: `transparent`
 - **Width**: `wFull`*, `wFit`, `wAuto`, `wScreen`
 - **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`
+
+### ModalHeader
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Variant**: `filled`, `outline`, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`*, `column`, `rowReverse`, `columnReverse`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`*, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`
+
+### ModalBody
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Scroll Fade**: `scrollFade`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Variant**: `filled`, `outline`, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`, `column`*, `rowReverse`, `columnReverse`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`*, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`
+
+### ModalFooter
+
+- **Appearance**: `primary`, `accent`, `secondary`, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Flex**: `flex1`, `flexAuto`, `flexNone`
+- **Padding**: `padding`*, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`
+- **Shrink**: `noShrink`
+- **Size**: `xs`, `sm`, `md`, `lg`, `xl`
+- **Skeleton**: `skeleton`
+- **Variant**: `filled`, `outline`, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Display**: `inline`, `block`, `inlineBlock`, `flex`*, `inlineFlex`, `grid`, `inlineGrid`, `contents`, `table`, `tableCell`, `hidden`
+- **Flex Direction**: `row`*, `column`, `rowReverse`, `columnReverse`
+- **Gap**: `gap`*, `gapXs`, `gapSm`, `gapMd`, `gapLg`, `gapXl`, `noGap`
+- **Height**: `hFit`, `hFull`, `hAuto`, `hScreen`, `hDvh`
+- **Hide**: `laptopHide`, `tabletHide`, `mobileHide`
+- **Items**: `itemsStart`, `itemsEnd`, `itemsCenter`*, `itemsBaseline`, `itemsStretch`
+- **Justify**: `justifyStart`, `justifyEnd`*, `justifyCenter`, `justifyBetween`, `justifyAround`, `justifyEvenly`, `justifyStretch`, `justifyBaseline`
+- **Overflow**: `overflowAuto`, `overflowHidden`, `overflowClip`, `overflowVisible`, `overflowScroll`, `overflowXAuto`, `overflowYAuto`, `overflowXHidden`, `overflowYHidden`, `overflowXClip`, `overflowYClip`, `overflowXVisible`, `overflowYVisible`, `overflowXScroll`, `overflowYScroll`
+- **Position**: `relative`, `absolute`, `fixed`, `sticky`, `static`
+- **Responsive Sizing**: `responsiveSizing`*
+- **Responsive Width**: `laptopWFull`, `tabletWFull`, `mobileWFull`
+- **Ring**: `insetRing`, `noInsetRing`
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`
+- **Show**: `laptopShow`, `tabletShow`, `mobileShow`
+- **Transparent**: `transparent`
+- **Width**: `wFull`, `wFit`, `wAuto`, `wScreen`
+- **Wrap**: `flexWrap`, `flexNowrap`, `flexWrapReverse`
+
+### ModalCloseButton
+
+- **Appearance**: `primary`, `accent`, `secondary`*, `tertiary`, `success`, `danger`, `warning`, `info`, `inheritAppearance`
+- **Padding**: `padding`, `paddingX`, `paddingY`, `noPadding`
+- **Shape**: `pill`, `sharp`, `rounded`, `squircle`
+- **Size**: `xs`, `sm`*, `md`, `lg`, `xl`
+- **Variant**: `filled`, `outline`*, `ghost`
+- **Border**: `border`, `borderT`, `borderB`, `borderL`, `borderR`, `borderX`, `borderY`, `borderStart`, `borderEnd`, `noBorder`
+- **Cursor**: `cursorPointer`, `cursorDefault`, `cursorNotAllowed`, `cursorNone`, `cursorText`, `cursorMove`, `cursorWait`
+- **Focus Visible**: `focusVisible`, `noFocusVisible`
+- **Responsive Sizing**: `responsiveSizing`
+- **Ring**: `insetRing`, `noInsetRing`*
+- **Shadow**: `shadow`, `shadowXs`, `shadowSm`, `shadowMd`, `shadowLg`, `shadowXl`, `noShadow`*
+- **Transparent**: `transparent`*

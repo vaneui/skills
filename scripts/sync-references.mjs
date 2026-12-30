@@ -158,9 +158,15 @@ for (const m of mapping.matchAll(/^\| `(\w+)` \| `([^`]+)`/gm)) {
 const mappedProps = new Set(Object.values(classes));
 /** @type {Record<string, { defaults: string[], props: string[] }>} */
 const components = {};
+// A part table on another page (the Field's `Col` row) never stands in for the component's own page.
+const ownNames = new Set(Object.keys(props).flatMap(jsxNames));
 for (const [key, entries] of Object.entries(props).sort(([a], [b]) => a.localeCompare(b))) {
+  const own = jsxNames(key);
   for (const [component, rows] of byComponent(entries)) {
-    for (const name of component ? [component] : jsxNames(key)) {
+    // A table named in words (`Grid2 to Grid6`) stands for the page's own components.
+    const names = component && /^[A-Z]\w*$/.test(component) ? [component] : own;
+    for (const name of names) {
+      if (!own.includes(name) && ownNames.has(name)) continue;
       components[name] = {
         defaults: rows.filter((p) => p.isDefault).map((p) => p.prop).sort(),
         props: [...new Set(rows.map((p) => p.prop).filter((p) => mappedProps.has(p)))].sort(),

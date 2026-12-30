@@ -148,7 +148,7 @@ To recolor a component that has its own appearance, set the variable on that com
 
 ## When to use VaneUI props instead
 
-VaneUI provides [boolean props](./core-concepts.md) for most common styling needs. Always prefer props over Tailwind classes when a prop exists. This ensures the styling integrates with the size system, responds to theme changes, and works with `ThemeProvider` overrides.
+VaneUI provides [boolean props](./core-concepts.md) for most common styling needs. Always prefer props over Tailwind classes [when a prop exists](./tailwind-to-props.md). This ensures the styling integrates with the size system, responds to theme changes, and works with `ThemeProvider` overrides.
 
 | Instead of Tailwind | Use VaneUI Prop |
 |---------------------|-----------------|
